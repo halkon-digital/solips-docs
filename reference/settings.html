@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Settings · Tabterm docs</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="../index.html">Welcome to Tabterm</a></li>
+<li><a href="../install.html">Install</a></li>
+<li><a href="../quick-start.html">Quick start</a></li>
+<li><a href="../first-run.html">First run</a></li>
+<li><a href="../tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="../panes.html">The side pane</a></li>
+<li><a href="../preview.html">Preview</a></li>
+<li><a href="../file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="../shell-integration.html">Shell integration</a></li>
+<li><a href="../zellij.html">zellij tabs</a></li>
+<li><a href="../notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="../copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="../settings-and-files.html">Settings and files</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+<li><a href="../testing-guide.html">Testing guide</a></li>
+<li><a href="../faq.html">Questions and answers</a></li>
+<li><a href="../developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="command-line.html">Command line</a></li>
+<li><a href="environment.html">Environment variables</a></li>
+<li><a href="settings.html" aria-current="page">Settings</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a href="preview-types.html">Preview file types</a></li>
+<li><a href="terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="settings">Settings</h1>
+<p>Tabterm has no settings file and no settings window. The few choices it has (tabs on top or on the side, collapsed or not, new tabs as zellij or shell, word wrap and line numbers in the preview) are made from its menus and keys, and saved in its session with your tabs, their folders and text, as you go: every 5 seconds and when it quits. They come back when it starts. Everything else is <a href="#built-in-values">built in</a>.</p>
+<h2 id="where">Where</h2>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>&lt;config&gt;/tabterm/session.json</code></td><td>The session (below).</td></tr>
+<tr><td><code>&lt;config&gt;/tabterm/notes.txt</code></td><td>The Scratchpad's text.</td></tr>
+<tr><td><code>&lt;cache&gt;/tabterm/bin/preview</code></td><td>A link to Tabterm: the <code>preview</code> command every tab finds first on its <code>PATH</code>.</td></tr>
+<tr><td><code>$TMPDIR/tabterm-&lt;uid&gt;/preview.sock</code></td><td>Where <code>preview</code> reaches Tabterm (<code>/tmp/tabterm-&lt;uid&gt;/</code> when <code>$TMPDIR</code> is too deep for a socket).</td></tr>
+</tbody></table></div>
+<p><code>&lt;config&gt;</code> is <code>~/Library/Application Support</code> on macOS, <code>$XDG_CONFIG_HOME</code> or <code>~/.config</code> on Linux, and <code>%APPDATA%</code> on Windows. Set <code>TABTERM_CONFIG_DIR</code> to use another folder (<a href="environment.html">Environment variables</a>). <code>&lt;cache&gt;</code> is <code>~/Library/Caches</code> on macOS, <code>$XDG_CACHE_HOME</code> or <code>~/.cache</code> on Linux, and <code>%LOCALAPPDATA%</code> on Windows.</p>
+<h2 id="sessionjson">session.json</h2>
+<p>JSON, written whole each time (to a temporary file first, so a crash never leaves half of it). Keys a file doesn't have get their defaults, so older files still load.</p>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>What it holds</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>The file's format, so a newer Tabterm reads an older file.</td></tr>
+<tr><td><code>tabs</code></td><td>The open tabs, in the tab bar's order.</td></tr>
+<tr><td><code>active</code></td><td>Which tab was in front, counted from 0.</td></tr>
+<tr><td><code>recently_closed</code></td><td>Recently closed tabs, newest first, to reopen.</td></tr>
+<tr><td><code>groups</code></td><td>Tab groups; older files have none.</td></tr>
+<tr><td><code>closed_groups</code></td><td>Closed groups, newest first, to reopen.</td></tr>
+<tr><td><code>side_pane_open</code></td><td>The side pane was open.</td></tr>
+<tr><td><code>side_pane_notes</code></td><td>The side pane showed the Scratchpad, not the preview.</td></tr>
+<tr><td><code>preview_layout</code></td><td>How the side pane is laid out; older files have none: docked.</td></tr>
+<tr><td><code>preview_layout_restore</code></td><td>The layout a maximized pane goes back to (docked or floating).</td></tr>
+<tr><td><code>preview_float_rect</code></td><td>Where the floating pane was, <code>[x, y, width, height]</code> in points from the window's corner.</td></tr>
+<tr><td><code>tab_bar_width</code></td><td>Width of the tab bar in px; absent or <code>null</code>: the default.</td></tr>
+<tr><td><code>tab_bar_orientation</code></td><td>Tabs on the side or on top; older files have none: on the side.</td></tr>
+<tr><td><code>tab_bar_collapsed</code></td><td>The tab bar collapsed to icons; older files have none: expanded.</td></tr>
+<tr><td><code>tab_bar_hover_expand</code></td><td>Hovering the collapsed bar slides the full list out; absent or <code>null</code>: on.</td></tr>
+<tr><td><code>new_tabs</code></td><td>What new tabs open as, <code>shell</code> or <code>zellij</code>, once the person chose; absent: never chosen, so a zellij session when a usable zellij is installed, else the shell.</td></tr>
+<tr><td><code>preview_wrap</code></td><td>Text previews wrap long lines at the pane's width; absent: the default, on.</td></tr>
+<tr><td><code>preview_line_numbers</code></td><td>Text previews show line numbers; absent: the default, off.</td></tr>
+</tbody></table></div>
+<h3 id="each-tab">Each tab</h3>
+<p>The entries of <code>tabs</code> and <code>recently_closed</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>What it holds</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name the user gave the tab, if any.</td></tr>
+<tr><td><code>title</code></td><td>Last title the program set (OSC), for display only.</td></tr>
+<tr><td><code>cwd</code></td><td>The tab's folder: a new shell starts there.</td></tr>
+<tr><td><code>history</code></td><td>The tab's last lines of text.</td></tr>
+<tr><td><code>pinned</code></td><td>Pinned to the top of the tab bar; older files have none.</td></tr>
+<tr><td><code>group</code></td><td>The group the tab is in, by its <code>id</code> in <code>groups</code>; older files have none.</td></tr>
+<tr><td><code>zellij</code></td><td>The zellij session the tab attaches to: relaunching or reopening the tab attaches to it again. Older files have none.</td></tr>
+</tbody></table></div>
+<h2 id="built-in-values">Built-in values</h2>
+<p>These can't be changed yet. Tabterm's look and behaviour start from Wave Terminal's (its vertical tabs and terminal), measured value by value: 142 values, which Tabterm's tests check against the code (all but a few that can't be tested automatically). Where Tabterm does something else on purpose, both are shown.</p>
+<h3 id="tabs">Tabs</h3>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Tabterm</th><th>Wave</th></tr></thead><tbody>
+<tr><td>Tab bar position setting default</td><td>left (vertical); tabs on top with Opt+Cmd+B or the tab menu, kept in the session</td><td>top</td></tr>
+<tr><td>Vertical tab bar width</td><td>220 px</td><td>same</td></tr>
+<tr><td>Vertical tab bar min width</td><td>110 px</td><td>same</td></tr>
+<tr><td>Vertical tab bar max width</td><td>280 px</td><td>same</td></tr>
+<tr><td>Tab bar width persist debounce</td><td>5000 ms</td><td>300 ms</td></tr>
+<tr><td>Tab bar resize handle width</td><td>2 px</td><td>same</td></tr>
+<tr><td>Tab bar background</td><td>rgba(0,0,0,0.35)</td><td>same</td></tr>
+<tr><td>Tab bar backdrop blur</td><td>20 px</td><td>same</td></tr>
+<tr><td>MacOS top drag strip height</td><td>25 px</td><td>same</td></tr>
+<tr><td>Tab height</td><td>36 px</td><td>same</td></tr>
+<tr><td>Tab left padding</td><td>12 px</td><td>same</td></tr>
+<tr><td>Tab font size</td><td>12 px</td><td>same</td></tr>
+<tr><td>Tab font family</td><td>Inter</td><td>same</td></tr>
+<tr><td>Tab name right padding</td><td>12 px</td><td>same</td></tr>
+<tr><td>Tab name right padding on hover</td><td>24 px</td><td>same</td></tr>
+<tr><td>Tab highlight inset</td><td>4 px</td><td>same</td></tr>
+<tr><td>Tab highlight corner radius</td><td>4 px</td><td>same</td></tr>
+<tr><td>Tab divider hidden next to active or hovered tab</td><td>true</td><td>same</td></tr>
+<tr><td>Close button visible only on hover</td><td>true</td><td>same</td></tr>
+<tr><td>Close button right padding</td><td>12 px</td><td>same</td></tr>
+<tr><td>Badge area min width</td><td>16 px</td><td>same</td></tr>
+<tr><td>New tab button height</td><td>36 px</td><td>same</td></tr>
+<tr><td>New tab button label</td><td>New Tab</td><td>same</td></tr>
+<tr><td>New tab button plus icon size</td><td>10 px</td><td>same</td></tr>
+<tr><td>Dragged tab opacity</td><td>0.5</td><td>same</td></tr>
+<tr><td>Drop indicator line thickness</td><td>2 px</td><td>same</td></tr>
+<tr><td>Drag auto-scroll edge zone</td><td>60 px</td><td>same</td></tr>
+<tr><td>Drag auto-scroll max speed</td><td>12 px/frame</td><td>same</td></tr>
+<tr><td>Rename on double-click</td><td>true</td><td>same</td></tr>
+<tr><td>Rename select-all delay</td><td>50 ms</td><td>same</td></tr>
+<tr><td>Pinned tabs supported</td><td>true</td><td>false</td></tr>
+<tr><td>Default new tab name</td><td>none: the title the program in front sets, else &lt;program&gt; | &lt;folder&gt;, until renamed</td><td>T&lt;highest N + 1&gt; (T1 first)</td></tr>
+<tr><td>New tab appended at end</td><td>true</td><td>same</td></tr>
+</tbody></table></div>
+<h3 id="tab-colors">Tab colors</h3>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Tabterm</th><th>Wave</th></tr></thead><tbody>
+<tr><td>Active tab highlight color</td><td>rgba(247,247,247,0.10)</td><td>same</td></tr>
+<tr><td>Hovered tab highlight color</td><td>rgba(247,247,247,0.10)</td><td>same</td></tr>
+<tr><td>Active tab text color</td><td>#f7f7f7</td><td>same</td></tr>
+<tr><td>Inactive tab text color</td><td>#c3c8c2</td><td>same</td></tr>
+<tr><td>Tab divider height</td><td>1 px</td><td>same</td></tr>
+<tr><td>Tab divider inset</td><td>5 %</td><td>same</td></tr>
+<tr><td>Tab divider color</td><td>rgba(255,255,255,0.112)</td><td>same</td></tr>
+<tr><td>New tab button text color</td><td>rgba(195,200,194,0.6)</td><td>same</td></tr>
+<tr><td>New tab button hover fill</td><td>rgba(255,255,255,0.10)</td><td>same</td></tr>
+<tr><td>Drop indicator color</td><td>rgba(88,193,66,0.8)</td><td>same</td></tr>
+<tr><td>Rename edit background</td><td>rgba(255,255,255,0.15)</td><td>same</td></tr>
+<tr><td>Tab flag colors</td><td>#58C142,#00FFDB,#429DFF,#BF55EC,#FF453A,#FF9500,#FFE900</td><td>same</td></tr>
+</tbody></table></div>
+<h3 id="theme">Theme</h3>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Tabterm</th><th>Wave</th></tr></thead><tbody>
+<tr><td>Window background</td><td>#222222</td><td>same</td></tr>
+<tr><td>Main text color</td><td>#f7f7f7</td><td>same</td></tr>
+<tr><td>Secondary text color</td><td>#c3c8c2</td><td>same</td></tr>
+<tr><td>Muted text color</td><td>#8c918c</td><td>same</td></tr>
+<tr><td>Accent color</td><td>#58c142</td><td>same</td></tr>
+<tr><td>Accent hover color</td><td>#76df60</td><td>same</td></tr>
+<tr><td>Border color</td><td>rgba(255,255,255,0.16)</td><td>same</td></tr>
+<tr><td>Hover background</td><td>rgba(255,255,255,0.10)</td><td>same</td></tr>
+<tr><td>Highlight background</td><td>rgba(255,255,255,0.20)</td><td>same</td></tr>
+<tr><td>Modal background</td><td>#232323</td><td>same</td></tr>
+<tr><td>Error color</td><td>#e54d2e</td><td>same</td></tr>
+<tr><td>Warning color</td><td>#e0b956</td><td>same</td></tr>
+<tr><td>Ui base font size</td><td>14 px</td><td>same</td></tr>
+</tbody></table></div>
+<h3 id="terminal">Terminal</h3>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Tabterm</th><th>Wave</th></tr></thead><tbody>
+<tr><td>Block background</td><td>rgba(0,0,0,0.5)</td><td>same</td></tr>
+<tr><td>Block corner radius</td><td>8 px</td><td>same</td></tr>
+<tr><td>Block header height</td><td>30 px</td><td>same</td></tr>
+<tr><td>Block header font</td><td>Inter 700 11px</td><td>same</td></tr>
+<tr><td>Focused block border width</td><td>2 px</td><td>same</td></tr>
+<tr><td>Focused block border color</td><td>#58c142</td><td>same</td></tr>
+<tr><td>Tile gap</td><td>3 px</td><td>same</td></tr>
+<tr><td>Terminal margin top</td><td>5 px</td><td>same</td></tr>
+<tr><td>Terminal margin left</td><td>4 px</td><td>same</td></tr>
+<tr><td>Terminal font family</td><td>Hack</td><td>same</td></tr>
+<tr><td>Terminal font size</td><td>12 px</td><td>same</td></tr>
+<tr><td>Terminal font size min</td><td>4 px</td><td>same</td></tr>
+<tr><td>Terminal font size max</td><td>64 px</td><td>same</td></tr>
+<tr><td>Terminal line height</td><td>1</td><td>same</td></tr>
+<tr><td>Bold text in bright colors</td><td>false</td><td>same</td></tr>
+<tr><td>Scrollback lines default</td><td>2000 lines</td><td>same</td></tr>
+<tr><td>Scrollback lines max</td><td>50000 lines</td><td>same</td></tr>
+<tr><td>Terminal theme default</td><td>default-dark</td><td>same</td></tr>
+<tr><td>Terminal transparency default</td><td>0.5</td><td>same</td></tr>
+<tr><td>Cursor style</td><td>block</td><td>same</td></tr>
+<tr><td>Cursor blink</td><td>false</td><td>same</td></tr>
+<tr><td>Copy on select</td><td>true</td><td>same</td></tr>
+<tr><td>Trim trailing whitespace on copy</td><td>true</td><td>same</td></tr>
+<tr><td>Shift+enter sends newline</td><td>true</td><td>same</td></tr>
+<tr><td>Bell visual indicator</td><td>true</td><td>same</td></tr>
+<tr><td>Bell sound</td><td>false</td><td>same</td></tr>
+<tr><td>Backend default for term:scrollback / term:fontsize / tab:confirmclose</td><td>none (frontend defaults apply)</td><td>same</td></tr>
+</tbody></table></div>
+<h3 id="palette">Palette</h3>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Tabterm</th><th>Wave</th></tr></thead><tbody>
+<tr><td>Palette foreground</td><td>#c1c1c1</td><td>same</td></tr>
+<tr><td>Palette background</td><td>#000000</td><td>same</td></tr>
+<tr><td>Palette black</td><td>#757575</td><td>same</td></tr>
+<tr><td>Palette red</td><td>#cc685c</td><td>same</td></tr>
+<tr><td>Palette green</td><td>#76c266</td><td>same</td></tr>
+<tr><td>Palette yellow</td><td>#cbca9b</td><td>same</td></tr>
+<tr><td>Palette blue</td><td>#85aacb</td><td>same</td></tr>
+<tr><td>Palette magenta</td><td>#cc72ca</td><td>same</td></tr>
+<tr><td>Palette cyan</td><td>#74a7cb</td><td>same</td></tr>
+<tr><td>Palette white</td><td>#c1c1c1</td><td>same</td></tr>
+<tr><td>Palette bright black</td><td>#727272</td><td>same</td></tr>
+<tr><td>Palette bright red</td><td>#cc9d97</td><td>same</td></tr>
+<tr><td>Palette bright green</td><td>#a3dd97</td><td>same</td></tr>
+<tr><td>Palette bright yellow</td><td>#cbcaaa</td><td>same</td></tr>
+<tr><td>Palette bright blue</td><td>#9ab6cb</td><td>same</td></tr>
+<tr><td>Palette bright magenta</td><td>#cc8ecb</td><td>same</td></tr>
+<tr><td>Palette bright cyan</td><td>#b7b8cb</td><td>same</td></tr>
+<tr><td>Palette bright white</td><td>#f0f0f0</td><td>same</td></tr>
+<tr><td>Palette cursor color</td><td>#c1c1c1</td><td>same</td></tr>
+<tr><td>Palette selection background</td><td>rgba(255,255,255,0.3)</td><td>same</td></tr>
+</tbody></table></div>
+<h3 id="keys">Keys</h3>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Tabterm</th><th>Wave</th></tr></thead><tbody>
+<tr><td>New tab key</td><td>Cmd+T</td><td>same</td></tr>
+<tr><td>Close block or last-block tab key</td><td>Cmd+W</td><td>same</td></tr>
+<tr><td>Close tab key</td><td>Cmd+Shift+W</td><td>same</td></tr>
+<tr><td>Go to tab N keys</td><td>Cmd+1..Cmd+8 the Nth tab, Cmd+9 the last tab</td><td>Cmd+1..Cmd+9</td></tr>
+<tr><td>Next tab key</td><td>Cmd+] or Ctrl+Tab</td><td>Cmd+]</td></tr>
+<tr><td>Previous tab key</td><td>Cmd+[ or Ctrl+Shift+Tab</td><td>Cmd+[</td></tr>
+<tr><td>Tab switching wraps around</td><td>true</td><td>same</td></tr>
+<tr><td>Rename tab key</td><td>F2</td><td>same</td></tr>
+<tr><td>Clear terminal key</td><td>Cmd+K</td><td>same</td></tr>
+<tr><td>Search key</td><td>Cmd+F</td><td>same</td></tr>
+<tr><td>Copy key</td><td>Cmd+C</td><td>same</td></tr>
+<tr><td>Paste key</td><td>Cmd+V</td><td>same</td></tr>
+<tr><td>Line start key (mac)</td><td>Cmd+Left sends Ctrl+A</td><td>same</td></tr>
+<tr><td>Line end key (mac)</td><td>Cmd+Right sends Ctrl+E</td><td>same</td></tr>
+<tr><td>Scroll to top key</td><td>Shift+Home / Cmd+Home</td><td>same</td></tr>
+<tr><td>Scroll to bottom key</td><td>Shift+End / Cmd+End</td><td>same</td></tr>
+<tr><td>Page scroll keys</td><td>Shift+PageUp / Shift+PageDown</td><td>same</td></tr>
+</tbody></table></div>
+<h3 id="closerestore">Close/restore</h3>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Tabterm</th><th>Wave</th></tr></thead><tbody>
+<tr><td>Confirm before closing a tab</td><td>only while a program is running in the tab</td><td>false</td></tr>
+<tr><td>Tab x button confirms</td><td>only while a program is running in the tab</td><td>false</td></tr>
+<tr><td>Closed tab can be reopened</td><td>true</td><td>false</td></tr>
+<tr><td>Closing last tab closes window</td><td>false</td><td>true</td></tr>
+<tr><td>Keep last window on close</td><td>true</td><td>same</td></tr>
+<tr><td>Confirm closing window with tabs</td><td>only while a program is running in a tab</td><td>true</td></tr>
+<tr><td>Confirm quit</td><td>only while a program is running in a tab</td><td>true</td></tr>
+<tr><td>Restore windows and tabs on launch</td><td>true</td><td>same</td></tr>
+<tr><td>Terminal snapshot idle interval</td><td>5000 ms</td><td>same</td></tr>
+<tr><td>Terminal snapshot min new output</td><td>none: all text is saved at every autosave</td><td>102400 bytes</td></tr>
+<tr><td>Terminal snapshot file name</td><td>cache:term:full</td><td>same</td></tr>
+<tr><td>Local shell survives quit</td><td>false</td><td>same</td></tr>
+<tr><td>Stored terminal output file size</td><td>2097152 bytes</td><td>same</td></tr>
+<tr><td>Stored terminal output file is circular</td><td>true</td><td>same</td></tr>
+<tr><td>Terminal file setup timeout</td><td>2000 ms</td><td>same</td></tr>
+<tr><td>Terminal snapshot size cap</td><td>2097152</td><td>none</td></tr>
+<tr><td>Terminal snapshot state types</td><td>full,preview</td><td>same</td></tr>
+<tr><td>Stored files flush interval</td><td>5000 ms</td><td>same</td></tr>
+<tr><td>Backend truncates stored output on clear</td><td>also on Cmd+K: the saved text is emptied too</td><td>only with cmd:clearonstart, never on Cmd+K</td></tr>
+<tr><td>Durable sessions default</td><td>false</td><td>same</td></tr>
+</tbody></table></div>
+
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/session.rs"><code>src/session.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/theme.rs"><code>src/theme.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/ipc.rs"><code>src/ipc.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/mechanics.json"><code>mechanics.json</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

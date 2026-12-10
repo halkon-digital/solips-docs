@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Settings and files · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html" aria-current="page">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="settings-and-files">Settings and files</h1>
+<p>Tabterm has <strong>no settings file and no settings window</strong>. The few choices it has (tabs on top
+or on the side, new tabs as zellij or shell, wrap and line numbers in the preview...) are made
+from its menus and keys, and saved with your session. The values it is built with (colours,
+fonts, timings) are listed in the <a href="reference/settings.html">settings reference</a>.</p>
+<h2 id="the-settings-folder">The settings folder</h2>
+<p>Tabterm keeps its files in one folder:</p>
+<div class="table-wrap"><table><thead><tr><th>System</th><th>Folder</th></tr></thead><tbody>
+<tr><td>macOS</td><td><code>~/Library/Application Support/tabterm</code></td></tr>
+<tr><td>Linux</td><td><code>~/.config/tabterm</code> (or <code>$XDG_CONFIG_HOME/tabterm</code> if you set that)</td></tr>
+</tbody></table></div>
+<p>If the environment variable <code>TABTERM_CONFIG_DIR</code> is set, Tabterm uses that folder instead.
+This is handy for trying things without touching your real session:</p>
+<pre><code class="language-sh">TABTERM_CONFIG_DIR=/tmp/tabterm-test tabterm
+</code></pre>
+<p>On macOS, from a terminal, use the full path to the program:</p>
+<pre><code class="language-sh">TABTERM_CONFIG_DIR=/tmp/tabterm-test /Applications/Tabterm.app/Contents/MacOS/tabterm
+</code></pre>
+<h3 id="whats-in-it">What's in it</h3>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>What it holds</th><th>When it's written</th></tr></thead><tbody>
+<tr><td><code>session.json</code></td><td>Your tabs and everything about the window (below)</td><td>Every 5 seconds and when you quit</td></tr>
+<tr><td><code>notes.txt</code></td><td>The <a href="notes-scratchpad.html">Scratchpad</a> text</td><td>Within 5 seconds of a change and when you quit</td></tr>
+</tbody></table></div>
+<p>Both are written safely (to a temporary file that then replaces the old one), so a crash
+never leaves half a file.</p>
+<p>Neither is written when Tabterm runs with <code>-e &lt;program&gt;</code> or for a <code>--screenshot</code>.</p>
+<h3 id="what-sessionjson-remembers">What <code>session.json</code> remembers</h3>
+<ul>
+<li><strong>Tabs</strong>: each tab's name (if you gave one), title, folder, screen history (the last 2,000
+lines), pinned or not, its group, and its zellij session name for zellij tabs.</li>
+<li>Which tab was active, and <strong>Recently closed</strong> tabs.</li>
+<li><strong>Groups</strong>: their names, colours and folded state, and <strong>Closed groups</strong>.</li>
+<li><strong>The side pane</strong>: open or not, Preview or Scratchpad, docked / floating / maximized, and
+where the floating pane was.</li>
+<li><strong>The tab bar</strong>: its width, on the side or on top, folded to icons, and whether it shows
+on hover when folded.</li>
+<li><strong>New tabs open as</strong>: zellij session or shell, once you've chosen.</li>
+<li><strong>Preview</strong>: wrap and line numbers.</li>
+</ul>
+<p>It does <strong>not</strong> remember the previewed file (the pane comes back empty), the running
+programs (only their output), or the window's size and place.</p>
+<p>The file is plain JSON. You can read it, but edit it only while Tabterm is closed: Tabterm
+rewrites it every 5 seconds.</p>
+<h2 id="starting-fresh">Starting fresh</h2>
+<p>To start as if for the first time, keeping your old session:</p>
+<ol>
+<li>Quit Tabterm.</li>
+<li>Rename <code>session.json</code> in the settings folder, for example to <code>session.old.json</code>.</li>
+<li>Start Tabterm. It opens one new tab and a new <code>session.json</code>.</li>
+</ol>
+<p>To go back, quit Tabterm and rename the old file back to <code>session.json</code>.</p>
+<p>If <code>session.json</code> can't be read (for example after a bad edit), Tabterm also starts fresh,
+and <strong>replaces it</strong> at the next save. Keep a copy before you edit it by hand.</p>
+<h2 id="other-places-tabterm-uses">Other places Tabterm uses</h2>
+<div class="table-wrap"><table><thead><tr><th>Place</th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>&lt;cache&gt;/tabterm/bin/preview</code></td><td>A link to Tabterm itself, put first on each tab's <code>PATH</code> so the <code>preview</code> command works</td></tr>
+<tr><td><code>&lt;cache&gt;/tabterm/pipe-&lt;number&gt;</code>, <code>typed-&lt;number&gt;</code></td><td>Temporary files for piped input and previews (<code>&lt;number&gt;</code> is Tabterm's process id)</td></tr>
+<tr><td><code>$TMPDIR/tabterm-&lt;uid&gt;/preview.sock</code></td><td>The socket the <code>preview</code> command talks to (falls back to <code>/tmp/tabterm-&lt;uid&gt;/</code> when the path would be too long)</td></tr>
+</tbody></table></div>
+<p><code>&lt;cache&gt;</code> is <code>~/Library/Caches</code> on macOS and <code>~/.cache</code> on Linux. A second Tabterm running at
+the same time gets its own socket, <code>preview-&lt;pid&gt;.sock</code>.</p>
+<h2 id="environment-variables">Environment variables</h2>
+<p>What Tabterm reads:</p>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>TABTERM_CONFIG_DIR</code></td><td>Use this settings folder</td></tr>
+<tr><td><code>TABTERM_LOG</code></td><td>How much to log: <code>debug</code>, <code>trace</code>, <code>warn</code>, <code>error</code> or <code>off</code> (default: info)</td></tr>
+<tr><td><code>SHELL</code></td><td>The shell each tab runs, as a login shell (<code>/bin/zsh</code> if unset)</td></tr>
+</tbody></table></div>
+<p>What Tabterm sets in every tab: see <a href="first-run.html">First run</a>.</p>
+<h2 id="logs">Logs</h2>
+<p>Tabterm writes what it does to its standard error and to the system log: start-up (version
+and process id), the restored session, each tab's shell, whether a shell sends command marks
+(<a href="shell-integration.html">Shell integration</a>), which kind each new tab got, preview engines,
+and errors. It never logs file contents or the values of environment variables.</p>
+<p><strong>macOS</strong>: open <strong>Console.app</strong>, click <strong>Start</strong>, and search for <code>subsystem:com.tabterm.app</code>.
+Or, in a terminal, the last ten minutes:</p>
+<pre><code class="language-sh">/usr/bin/log show --last 10m --predicate 'subsystem == "com.tabterm.app"'
+</code></pre>
+<p>Use <code>log stream</code> instead of <code>log show --last 10m</code> to watch live, and add <code>--info</code> to include
+debug lines (when started with <code>TABTERM_LOG=debug</code>). The full path <code>/usr/bin/log</code> matters in
+zsh, which has its own <code>log</code> command.</p>
+<p><strong>Linux</strong>:</p>
+<pre><code class="language-sh">journalctl -t tabterm -f
+</code></pre>
+<p>Started from the desktop menu, it may go to your user journal instead:
+<code>journalctl --user -f -g tabterm</code>.</p>
+<p><strong>Any system</strong>: start Tabterm from another terminal and the lines appear there, each as
+<code>tabterm LEVEL category: message</code>. For more detail:</p>
+<pre><code class="language-sh">TABTERM_LOG=debug tabterm
+</code></pre>
+<p>(On macOS use the full path shown above.)</p>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/12-settings-and-files.md"><code>docs/user/12-settings-and-files.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>
