@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Testing guide · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html" aria-current="page">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="testing-guide">Testing guide</h1>
+<p>Thank you for testing Tabterm. This page gives you a list of things to try, what should
+happen, and how to tell us when something doesn't.</p>
+<p>You don't need to know how a terminal works inside. If something surprises you, confuses you,
+or looks wrong, that is worth reporting.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ol>
+<li>Install Tabterm (<a href="install.html">Install</a>) and note its version: <strong>About / Licenses</strong> at
+the foot of the tab list, or <code>tabterm --version</code>.</li>
+<li>Work through the <a href="quick-start.html">Quick start</a>; it takes a few minutes.</li>
+<li>Optional: to test without touching your own saved tabs, start Tabterm with its own
+settings folder (<a href="settings-and-files.html#the-settings-folder">Settings and files</a>).</li>
+</ol>
+<p>Keys below are for macOS; Linux keys are in the <a href="reference/keyboard.html">keyboard reference</a>.</p>
+<h2 id="checklist">Checklist</h2>
+<p>Tick each one off as you go. "Expect" says what should happen.</p>
+<h3 id="tabs">Tabs</h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+<strong>New tab</strong>: Cmd+T. Expect a new tab in the same folder as the active one.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Switch</strong>: Cmd+1, Cmd+2, Cmd+] and Cmd+[. Expect the right tab each time.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Rename</strong>: double-click a tab's name, type, Enter. Expect the new name to stay, even
+after you <code>cd</code> elsewhere.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Move</strong>: drag a tab up or down the list. Expect it to stay where you drop it.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Close and reopen</strong>: Cmd+W, then Cmd+Shift+T. Expect the tab back with its output.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Close a busy tab</strong>: run <code>sleep 60</code>, then Cmd+W. Expect a question first.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Pin</strong>: right-click a tab, <strong>Pin tab</strong>. Expect it at the top with a pin, and a question
+when you try to close it.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Hover card</strong>: rest the pointer on a tab. Expect its folder, program, age, memory and
+last lines.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Tab search</strong>: Shift+Cmd+A, type part of a folder name, Enter. Expect that tab shown.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Tabs on top</strong>: Opt+Cmd+B, then again. Expect the list to move to the top and back.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Folded to icons</strong>: Cmd+B, then again.</li>
+</ul>
+<h3 id="groups">Groups</h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+<strong>Make a group</strong>: right-click a tab, <strong>Add to new group</strong>, give it a name and colour.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Fold it</strong>: click the group's header. Expect its tabs hidden, then shown again.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Close the group</strong> and reopen it from <strong>Closed groups</strong> at the foot of the list.</li>
+</ul>
+<h3 id="signs">Signs</h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Run <code>sleep 3</code> in a tab and switch to another tab straight away. Expect a green dot while
+it runs, then a mark when it ends (a grey ring, or a green ✓ if your shell sends command
+marks, see <a href="shell-integration.html">Shell integration</a>).</li>
+<li><input disabled="" type="checkbox"/>
+Run <code>sleep 3; false</code> and switch away. With fish, or zsh/bash set up, expect a red <strong>!</strong>.</li>
+<li><input disabled="" type="checkbox"/>
+Run <code>sleep 3; printf '\a'</code> and switch away. Expect a bell sign.</li>
+<li><input disabled="" type="checkbox"/>
+With several marked tabs, press Shift+Cmd+J. Expect it to go to each in turn.</li>
+</ul>
+<h3 id="preview-and-scratchpad">Preview and Scratchpad</h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Cmd+P shows and hides the pane.</li>
+<li><input disabled="" type="checkbox"/>
+<code>preview README.md</code> (any Markdown file). Expect it formatted; <strong>Source</strong> shows the text.</li>
+<li><input disabled="" type="checkbox"/>
+<code>ls -la | preview</code>. Expect the listing in the pane.</li>
+<li><input disabled="" type="checkbox"/>
+Cmd+O, type part of a file name, arrow keys, Enter. Expect each file previewed as you
+move, and the pane to keep the one you chose.</li>
+<li><input disabled="" type="checkbox"/>
+Preview a picture, a PDF, a video and a document. Note any that show only a card.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Edit</strong> a text file in the pane, Cmd+S, then <code>cat</code> it in the terminal. Expect your
+change.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Float</strong> and <strong>Max</strong> buttons; move and resize the floating pane.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Scratchpad</strong>: type a command, click on its line, <strong>Send to terminal</strong>. Expect it to run.</li>
+</ul>
+<h3 id="copy-paste-links">Copy, paste, links</h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Select text in the terminal and paste it elsewhere. Expect the same text.</li>
+<li><input disabled="" type="checkbox"/>
+Double-click a word, triple-click a line.</li>
+<li><input disabled="" type="checkbox"/>
+<code>echo https://example.com</code>, then Cmd+click it. Expect your browser to open it.</li>
+<li><input disabled="" type="checkbox"/>
+<code>ls</code>, then Cmd+click a file name. Expect it in the preview.</li>
+</ul>
+<h3 id="zellij-if-installed">zellij (if installed)</h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Opt+Cmd+Z opens a zellij tab. Split it with zellij's own keys.</li>
+<li><input disabled="" type="checkbox"/>
+Quit Tabterm and start it again. Expect the zellij tab back with its panes.</li>
+<li><input disabled="" type="checkbox"/>
+Close the zellij tab, reopen it from <strong>Recently closed</strong>. Expect it to reattach.</li>
+</ul>
+<h3 id="quit-and-come-back">Quit and come back</h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Quit with a command running. Expect "Quit Tabterm?".</li>
+<li><input disabled="" type="checkbox"/>
+Start Tabterm again. Expect the same tabs, names, groups and pane, with the old output in
+grey above a "— restored —" line.</li>
+</ul>
+<h2 id="how-to-report-a-problem">How to report a problem</h2>
+<p>Send your report straight to the person who asked you to test, by the way you agreed (chat or
+email). Please include:</p>
+<ol>
+<li>
+<p><strong>Tabterm's version</strong> (About / Licenses, or <code>tabterm --version</code>).</p>
+</li>
+<li>
+<p><strong>Your system</strong>: macOS or Linux, and its version (for example macOS 15.2, Ubuntu 24.04).</p>
+</li>
+<li>
+<p><strong>What you did</strong>, step by step, so someone else can do the same.</p>
+</li>
+<li>
+<p><strong>What you expected</strong> to happen.</p>
+</li>
+<li>
+<p><strong>What happened instead</strong>, with the exact words of any message.</p>
+</li>
+<li>
+<p><strong>A screenshot</strong> if it shows the problem (macOS: Shift+Cmd+4 then Space, click the window).</p>
+</li>
+<li>
+<p><strong>The log</strong> around the time it happened:</p>
+<ul>
+<li>macOS, in Terminal:
+<code>/usr/bin/log show --last 10m --predicate 'subsystem == "com.tabterm.app"' &gt; tabterm-log.txt</code></li>
+<li>Linux: <code>journalctl -t tabterm --since "10 min ago" &gt; tabterm-log.txt</code></li>
+</ul>
+<p>Attach <code>tabterm-log.txt</code>. The log holds file and folder names and program names, but never
+file contents. Look it over before sending if that matters to you.</p>
+</li>
+</ol>
+<p>Also good to report: anything slow, anything that looked odd, any word you didn't
+understand, and anything you expected to find but couldn't.</p>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/14-testing-guide.md"><code>docs/user/14-testing-guide.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

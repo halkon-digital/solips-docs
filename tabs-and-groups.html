@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Tabs and groups · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html" aria-current="page">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="tabs-and-groups">Tabs and groups</h1>
+<p>Everything about tabs: opening, naming, moving, closing, pinning, grouping, and the small
+signs a tab shows. Keys are macOS first, Linux after.</p>
+<h2 id="the-tab-list">The tab list</h2>
+<p>Tabs are rows in a list on the left of the window. From the top:</p>
+<ol>
+<li>a header: <em>TABTERM</em>, the <strong>Pane</strong> button and the <strong>«</strong> button;</li>
+<li><strong>pinned tabs</strong>, if any, above a thin line (they never scroll away);</li>
+<li>the other tabs and <strong>groups</strong>, which scroll when there are more than fit;</li>
+<li><strong>+ New Tab</strong>;</li>
+<li>at the foot: <strong>CLOSED GROUPS</strong> (the newest 3), <strong>RECENTLY CLOSED</strong> (the newest 6) and
+<strong>About / Licenses</strong>.</li>
+</ol>
+<p>Drag the list's right edge to change its width (110 to 280 pixels). Drag it further in, or
+double-click the edge, and the list folds down to icons (below).</p>
+<h2 id="what-a-tab-is-called">What a tab is called</h2>
+<p>A tab you haven't named shows what runs in it and where:</p>
+<ul>
+<li><code>zsh | project</code>: the program in front (here the shell) and the folder's name; <code>~</code> means
+your home folder, <code>/</code> the root;</li>
+<li>the title a program sets for itself while it runs (zellij, for example, sets one);</li>
+<li>the folder alone, for a moment, while Tabterm is still finding out the program.</li>
+</ul>
+<p>It follows along as you <code>cd</code> and start programs.</p>
+<p><strong>To name a tab:</strong> double-click it, press <strong>F2</strong>, or right-click it and choose <strong>Rename…</strong>.
+Type the name and press Enter. Escape cancels. A name you give stays until you rename the
+tab again; an empty name keeps the old one.</p>
+<h2 id="opening-tabs">Opening tabs</h2>
+<div class="table-wrap"><table><thead><tr><th>How</th><th>Where it opens</th></tr></thead><tbody>
+<tr><td><strong>Cmd+T</strong> (Linux <strong>Ctrl+Shift+T</strong>), <strong>+ New Tab</strong>, or the <code>+</code></td><td>at the end, in the current tab's folder</td></tr>
+<tr><td>Right-click a tab → <strong>New tab below</strong></td><td>right under that tab, in its folder, pin and group</td></tr>
+<tr><td><strong>Shift+Cmd+D</strong> (Linux <strong>Ctrl+Shift+D</strong>), or right-click → <strong>Duplicate</strong></td><td>right under the current tab, in its folder</td></tr>
+<tr><td><strong>Opt+Cmd+S</strong> (Linux <strong>Ctrl+Alt+Shift+S</strong>), <strong>New shell tab</strong></td><td>a plain shell, whatever new tabs open as</td></tr>
+<tr><td><strong>Opt+Cmd+Z</strong> (Linux <strong>Ctrl+Alt+Shift+Z</strong>), <strong>New zellij tab</strong></td><td>a zellij session, whatever new tabs open as</td></tr>
+</tbody></table></div>
+<p>New tabs open as your shell or as zellij sessions depending on a setting
+(<a href="first-run.html#zellij-or-a-plain-shell">First run</a>). Duplicate keeps the tab's own kind.
+Duplicate copies the folder only: not the text, not the running program, not the name.</p>
+<p>Right-clicking <strong>+ New Tab</strong> (or the <code>+</code>) offers both kinds.</p>
+<h2 id="switching-tabs">Switching tabs</h2>
+<div class="table-wrap"><table><thead><tr><th>Keys</th><th>Goes to</th></tr></thead><tbody>
+<tr><td><strong>Cmd+1</strong> … <strong>Cmd+8</strong> (Linux <strong>Alt+1</strong> … <strong>Alt+8</strong>)</td><td>the 1st … 8th tab</td></tr>
+<tr><td><strong>Cmd+9</strong> (Linux <strong>Alt+9</strong>)</td><td>the last tab</td></tr>
+<tr><td><strong>Ctrl+Tab</strong> / <strong>Ctrl+Shift+Tab</strong></td><td>next / previous, wrapping round</td></tr>
+<tr><td><strong>Cmd+]</strong> / <strong>Cmd+[</strong> (Linux <strong>Ctrl+Shift+]</strong> / <strong>[</strong>)</td><td>next / previous, wrapping round</td></tr>
+<tr><td><strong>Cmd+Shift+J</strong> (Linux <strong>Ctrl+Shift+J</strong>)</td><td>the next tab that needs attention (below)</td></tr>
+<tr><td><strong>Cmd+Shift+A</strong> (Linux <strong>Ctrl+Shift+A</strong>)</td><td>tab search (<a href="file-picker-and-search.html">File picker and tab search</a>)</td></tr>
+</tbody></table></div>
+<p>Counting starts with the pinned tabs and skips tabs hidden inside a folded group.</p>
+<h2 id="moving-tabs">Moving tabs</h2>
+<ul>
+<li><strong>Drag</strong> a tab up or down. A faded copy follows the pointer and a green line marks where
+it will land. Tabs move as you drag, so the tab is already in its new place when you let
+go. Near the top or bottom of the list it scrolls. Escape ends the drag, leaving the tab
+where it had got to.</li>
+<li><strong>Opt+Shift+Cmd+↑ / ↓</strong> (Linux <strong>Ctrl+Shift+PageUp / PageDown</strong>) moves the current tab one
+place up or down. With tabs on top, <strong>Opt+Shift+Cmd+← / →</strong> do the same. Nothing wraps
+round at the ends.</li>
+</ul>
+<p>Moving by keys never pins or unpins a tab. Inside a group a tab moves among the group's tabs;
+one more press at the group's edge takes it out of the group.</p>
+<h2 id="the-right-click-menu">The right-click menu</h2>
+<p><img src="images/tab-menu.png" alt="A tab&#39;s right-click menu" /></p>
+<p>Right-click a tab (on a Mac, Ctrl+click works too). Items that would do nothing are left out.</p>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Does</th></tr></thead><tbody>
+<tr><td>New tab below</td><td>A new tab under this one (<em>New tab to the right</em> with tabs on top)</td></tr>
+<tr><td>New zellij tab / New shell tab</td><td>The other kind of tab, under this one</td></tr>
+<tr><td>Rename…</td><td>Name the tab (F2)</td></tr>
+<tr><td>Duplicate</td><td>A fresh tab in the same folder</td></tr>
+<tr><td>Restart</td><td>Stops what runs and starts a new shell in the same folder; the old text stays, dimmed (asks first if a program is running)</td></tr>
+<tr><td>Copy folder path</td><td>Copies the tab's folder to the clipboard</td></tr>
+<tr><td>Pin tab / Unpin tab</td><td>See <em>Pinned tabs</em></td></tr>
+<tr><td>Add to new group / Move to new group, Add to group ▸, Remove from group</td><td>See <em>Groups</em></td></tr>
+<tr><td>Close tab</td><td>Closes it (Cmd+W)</td></tr>
+<tr><td>Close other tabs</td><td>Closes all but this one and the pinned ones (Opt+Cmd+W; Linux Ctrl+Alt+Shift+W)</td></tr>
+<tr><td>Close tabs below</td><td>Closes the unpinned tabs under this one (<em>to the right</em> with tabs on top)</td></tr>
+<tr><td>Kill zellij session…</td><td>zellij tabs only: see <a href="zellij.html">zellij</a></td></tr>
+<tr><td>Tabs on top / Tabs on the side</td><td>Moves the tab bar</td></tr>
+<tr><td>Collapse to icons / Expand tab bar</td><td>Folds or unfolds the tab list</td></tr>
+</tbody></table></div>
+<p>Right-clicking the <strong>empty part</strong> of the tab list gives: new tab, <strong>Reopen closed tab</strong>,
+<strong>Recently closed ▸</strong>, <strong>Closed groups ▸</strong>, <strong>NEW TABS OPEN AS</strong>, and the tab bar items.</p>
+<h2 id="closing-tabs">Closing tabs</h2>
+<ul>
+<li><strong>Cmd+W</strong> or <strong>Cmd+Shift+W</strong> (Linux <strong>Ctrl+Shift+W</strong>) closes the current tab.</li>
+<li>Hover a tab and click its <strong>×</strong>, or middle-click the tab.</li>
+<li>If a program is running in the tab, Tabterm asks first, naming it. A tab sitting at its
+prompt closes at once.</li>
+<li>A <strong>pinned</strong> tab always asks first.</li>
+<li>When a tab's shell exits (you typed <code>exit</code>), the tab closes by itself.</li>
+</ul>
+<p>Every closed tab goes to <strong>RECENTLY CLOSED</strong> (the newest 20 are kept; the newest 6 show at
+the list's foot, all of them in the right-click menu). Click one, or press <strong>Cmd+Shift+T</strong>
+(Linux <strong>Ctrl+Alt+Shift+T</strong>) for the newest: it comes back at the end of the list with its
+name, folder and text, pinned again if it was, in its group again if the group still exists.
+The program that was running doesn't come back.</p>
+<p>Closing your last tab opens a fresh one, so the window stays.</p>
+<h2 id="clearing-a-tab">Clearing a tab</h2>
+<p><strong>Cmd+K</strong> (Linux <strong>Ctrl+Shift+K</strong>) clears the screen and the scrollback, keeping the line
+your prompt is on. The saved copy of the text is cleared too, so it doesn't come back next
+time. In a tab running zellij or tmux, their own scrollback is cleared as well.</p>
+<h2 id="pinned-tabs">Pinned tabs</h2>
+<p>Pin the tabs you always keep open: <strong>Opt+Cmd+P</strong> (Linux <strong>Ctrl+Alt+Shift+P</strong>), or right-click
+→ <strong>Pin tab</strong>.</p>
+<ul>
+<li>Pinned tabs sit at the top of the list, above a line, and stay there while the list
+scrolls. A small pin shows at their right.</li>
+<li>Drag a tab across the line to pin or unpin it.</li>
+<li><strong>Close other tabs</strong> and <strong>Close tabs below</strong> leave pinned tabs alone.</li>
+<li>Closing a pinned tab always asks; reopened, it comes back pinned.</li>
+<li>A pinned tab can't be in a group.</li>
+</ul>
+<h2 id="groups">Groups</h2>
+<p>A group is a set of tabs under a coloured header you can name and fold away.</p>
+<p><img src="images/window.png" alt="A group, &quot;api&quot;, with two tabs, under a pinned tab" /></p>
+<p><strong>Make one:</strong> select a tab and press <strong>Opt+Cmd+G</strong> (Linux <strong>Ctrl+Alt+Shift+G</strong>), or right-click
+it → <strong>Add to new group</strong>. The tab moves into a new group with the next unused colour, and the
+group editor opens.</p>
+<p><img src="images/group-editor.png" alt="The group editor" /></p>
+<p><strong>The group editor:</strong></p>
+<ul>
+<li>Type the group's name (up to 40 characters). The usual text keys work: select all, copy,
+paste, undo, word by word.</li>
+<li><strong>Tab</strong> moves to the row of colours; <strong>←/→</strong> pick a colour; <strong>Shift+Tab</strong> or typing goes back
+to the name. You can also click a colour.</li>
+<li><strong>↑/↓</strong> and <strong>Enter</strong> run the options below: <strong>Done</strong>, <strong>Collapse group</strong> / <strong>Expand group</strong>,
+<strong>New tab in group</strong>, <strong>Ungroup</strong>, <strong>Close group</strong>, <strong>Delete group</strong>.</li>
+<li><strong>Escape</strong> (or Opt+Cmd+G again) closes the editor and keeps the name.</li>
+</ul>
+<p>Pressing Opt+Cmd+G in a tab that's already grouped opens its group's editor.</p>
+<p><strong>The header:</strong> shows the colour, a ▸/▾ arrow, the name and how many tabs it has. Click it to
+fold or unfold the group; a folded header still shows its tabs' most urgent sign. Right-click
+it for <strong>Name and colour…</strong>, collapse/expand, <strong>New tab in group</strong>, <strong>Colour ▸</strong>, <strong>Ungroup</strong>,
+<strong>Close group</strong> and <strong>Delete group</strong>. <strong>Opt+Cmd+E</strong> (Linux <strong>Ctrl+Alt+Shift+E</strong>) folds or
+unfolds the current tab's group.</p>
+<p><strong>Adding and removing tabs:</strong></p>
+<ul>
+<li>Right-click a tab → <strong>Add to group ▸</strong> and pick one, or <strong>Remove from group</strong>.</li>
+<li>Drag a tab onto a tab in a group: it joins that group there. Drop it on the lower half of
+an open group's header to make it the group's first tab; on the upper half to put it just
+before the group, outside it.</li>
+</ul>
+<p><strong>Ungroup, Close, Delete:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>The tabs</th><th>The group</th></tr></thead><tbody>
+<tr><td>Ungroup</td><td>stay open, out of any group</td><td>goes</td></tr>
+<tr><td>Close group</td><td>close, into Recently closed</td><td>kept under <strong>CLOSED GROUPS</strong>; click it to reopen</td></tr>
+<tr><td>Delete group</td><td>close, into Recently closed</td><td>goes</td></tr>
+</tbody></table></div>
+<p>Reopening a closed group starts fresh shells in its tabs' folders, with the group's name and
+colour; the old text isn't brought back. Closing or deleting asks once if any tab is running
+something. A group whose last tab leaves disappears.</p>
+<p>Shortcuts that walk tabs (Cmd+1–9, Cmd+[ ]) skip a folded group's tabs; tab search and
+Cmd+Shift+J unfold it when they go to one of them.</p>
+<h2 id="signs-on-a-tab">Signs on a tab</h2>
+<p>A small sign left of a tab's name tells you what happened while you weren't looking. Only
+one shows, the most urgent:</p>
+<div class="table-wrap"><table><thead><tr><th>Sign</th><th>Means</th></tr></thead><tbody>
+<tr><td><strong>?</strong> in an amber circle</td><td>A program says it's waiting for you</td></tr>
+<tr><td>amber <strong>bell</strong></td><td>The program rang the terminal bell</td></tr>
+<tr><td>red circle with <strong>!</strong></td><td>A command that ran at least 1 second failed</td></tr>
+<tr><td>green <strong>✓</strong></td><td>A command that ran at least 1 second finished fine</td></tr>
+<tr><td>grey ring</td><td>A command ended, but the shell didn't say how (<a href="shell-integration.html">Shell integration</a>)</td></tr>
+<tr><td>green dot</td><td>A program is running in the tab now (shows on the current tab too)</td></tr>
+</tbody></table></div>
+<p>A separate <strong>dot at the right</strong> of the row means new output appeared while you were in
+another tab.</p>
+<p>Looking at the tab clears its signs (the green running dot stays while the program runs).
+Quick commands such as <code>ls</code> or <code>cd</code> leave no sign. Whether a command <em>failed</em> can only be
+known if your shell reports it: fish does this by itself, zsh and bash need a few lines of
+set-up (<a href="shell-integration.html">Shell integration</a>).</p>
+<p><strong>Cmd+Shift+J</strong> (Linux <strong>Ctrl+Shift+J</strong>) goes to the next tab whose bell rang, whose command
+finished or failed, or whose program is waiting for you. While Tabterm is in the
+background, a bell in any tab bounces its Dock icon once (on Linux the task bar flashes).</p>
+<h2 id="the-hover-card">The hover card</h2>
+<p>Rest the pointer on a tab and a card appears beside it after a moment:</p>
+<p><img src="images/hover-card.png" alt="A tab&#39;s hover card" /></p>
+<p>It shows the tab's full name, folder, the program in front and how long it has run (or <em>at
+the prompt</em>), how long the tab has been open, how the last command ended (if your shell
+reports it), the memory its programs use, the last few lines of its output, and its signs
+in words. For a zellij tab it lists the session and its panes. Moving the pointer away, a
+click, a key or the scroll wheel hides it.</p>
+<h2 id="tabs-on-top">Tabs on top</h2>
+<p><strong>Opt+Cmd+B</strong> (Linux <strong>Ctrl+Alt+Shift+B</strong>), or <strong>Tabs on top</strong> in a tab's right-click menu,
+moves the tabs to a strip across the top, like a browser. The same again puts them back on
+the side.</p>
+<p><img src="images/tabs-on-top.png" alt="Tabs on top" /></p>
+<p>On top, each tab is as wide as its name. When they don't fit, scroll the strip sideways.
+The <strong>▾</strong> at the right end has the other kind of new tab, the NEW TABS OPEN AS setting,
+recently closed tabs and closed groups, About / Licenses, and the tab bar options. Everything
+else (rename, drag, the menu, groups, signs) works as on the side.</p>
+<h2 id="folded-down-to-icons">Folded down to icons</h2>
+<p><strong>Cmd+B</strong> (Linux <strong>Ctrl+Shift+B</strong>), the <strong>«</strong> button, or <strong>Collapse to icons</strong> in the menus
+folds the side list into a narrow strip of icons, giving the terminal more room. Each icon
+is two letters from the tab's name, program or folder; signs sit on its corners; a grouped
+tab has its group's colour at its left edge.</p>
+<ul>
+<li>Rest the pointer on the strip and the full list slides out over the terminal; it goes
+again when the pointer leaves. Turn that off with <strong>Show the tabs on hover when
+collapsed</strong> in the strip's <strong>▾</strong> menu.</li>
+<li><strong>»</strong> at the top, or Cmd+B again, unfolds it.</li>
+<li>Clicking, dragging, right-clicking, middle-clicking and the hover card work on the icons.</li>
+</ul>
+<p>With tabs on top, Cmd+B turns each tab into a small icon chip instead.</p>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/04-tabs-and-groups.md"><code>docs/user/04-tabs-and-groups.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

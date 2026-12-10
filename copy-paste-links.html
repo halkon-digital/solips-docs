@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Copy, paste, scrolling and links · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html" aria-current="page">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="copy-paste-scrolling-and-links">Copy, paste, scrolling and links</h1>
+<h2 id="copy">Copy</h2>
+<p><strong>Selecting copies.</strong> Drag over text in the terminal and it is on the clipboard at once; there
+is nothing else to press.</p>
+<div class="table-wrap"><table><thead><tr><th>To select</th><th>Do this</th></tr></thead><tbody>
+<tr><td>Some text</td><td>Drag over it</td></tr>
+<tr><td>A word</td><td>Double-click it</td></tr>
+<tr><td>A whole line</td><td>Triple-click it</td></tr>
+</tbody></table></div>
+<p>Spaces at the end of each copied line are removed.</p>
+<p>You can also copy the selection with the copy key: <strong>Cmd+C</strong> on macOS, <strong>Ctrl+Shift+C</strong> on
+Linux. On Linux plain <strong>Ctrl+C</strong> is not copy: it goes to the program as usual (it stops the
+running command).</p>
+<h2 id="paste">Paste</h2>
+<p><strong>Cmd+V</strong> on macOS, <strong>Ctrl+Shift+V</strong> on Linux. On Linux plain <strong>Ctrl+V</strong> goes to the program,
+not the clipboard.</p>
+<p>When the program in the tab asks for it ("bracketed paste", which most shells and editors
+turn on), the pasted text is marked as a paste, so the program can tell it from typing.</p>
+<h2 id="scroll-back">Scroll back</h2>
+<p>Each tab keeps the last <strong>2,000 lines</strong> of output. Scroll with the mouse wheel or trackpad,
+or with these keys:</p>
+<div class="table-wrap"><table><thead><tr><th>To go</th><th>Keys</th></tr></thead><tbody>
+<tr><td>Up a page / down a page</td><td>Shift+Page Up / Shift+Page Down</td></tr>
+<tr><td>To the very top</td><td>Shift+Home (macOS also Cmd+Home)</td></tr>
+<tr><td>To the bottom</td><td>Shift+End (macOS also Cmd+End)</td></tr>
+</tbody></table></div>
+<p>To wipe the screen and the history, use <strong>Clear</strong>: Cmd+K (Linux: Ctrl+Shift+K). Cleared text
+also doesn't come back after a restart.</p>
+<h2 id="typing-keys-worth-knowing">Typing keys worth knowing</h2>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Sends</th></tr></thead><tbody>
+<tr><td><strong>Shift+Enter</strong></td><td>A newline instead of Enter, handy in tools that take several lines</td></tr>
+<tr><td><strong>Cmd+Left / Cmd+Right</strong> (macOS)</td><td>Start / end of the line (the same as Ctrl+A / Ctrl+E)</td></tr>
+<tr><td><strong>Option</strong> (macOS)</td><td>Acts as Meta: Option+B and Option+F jump a word back and forth in most shells</td></tr>
+</tbody></table></div>
+<p>Tabterm never takes a plain Ctrl+letter or Alt+letter for itself: those always reach the
+program in the tab. The full list of keys is in the <a href="reference/keyboard.html">keyboard reference</a>.</p>
+<h2 id="links">Links</h2>
+<p>Hold <strong>Cmd</strong> (Linux: <strong>Ctrl</strong>) and click. A plain click never opens anything, so selecting
+is never in the way.</p>
+<p>While you hold the key over a link, it is underlined and a tooltip shows where it goes.</p>
+<div class="table-wrap"><table><thead><tr><th>You click</th><th>What happens</th></tr></thead><tbody>
+<tr><td>A web address (<code>http://</code>, <code>https://</code>)</td><td>Opens in your web browser</td></tr>
+<tr><td>A file that exists, such as <code>README.md</code> or <code>/etc/hosts</code></td><td>Opens in the <a href="preview.html">preview</a></td></tr>
+<tr><td>A file with a line number, such as <code>src/main.rs:120</code> or <code>src/main.rs:120:7</code></td><td>Opens in the preview at that line, marked</td></tr>
+<tr><td>A folder that exists</td><td>Opens the <a href="file-picker-and-search.html">file picker</a> there</td></tr>
+<tr><td>A <code>file://</code> address on this computer</td><td>As a file or folder above</td></tr>
+<tr><td>A link a program printed (OSC 8, as from <code>ls --hyperlink</code>)</td><td>Its real target, as above</td></tr>
+<tr><td>Any other kind (<code>mailto:</code>, <code>ssh:</code>...)</td><td>Nothing; the tooltip says "Not opened"</td></tr>
+</tbody></table></div>
+<p>Notes:</p>
+<ul>
+<li>Relative paths are looked up from the tab's folder. A path that doesn't exist is not a link.</li>
+<li>A link broken over several lines still counts as one.</li>
+<li>The link opens when you let go of the button over the same link.</li>
+<li>Nothing is ever run or opened in another app from a click.</li>
+<li>In programs that use the mouse (vim, tmux, zellij), Cmd+click on a link still opens the
+link; other clicks go to the program as before.</li>
+</ul>
+<h2 id="copy-from-the-preview">Copy from the preview</h2>
+<p>In a text preview, select with the mouse (double-click a word, triple-click a line) and press
+the copy key, or right-click and choose <strong>Copy</strong>. See <a href="preview.html">The preview</a>.</p>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/11-copy-paste-links.md"><code>docs/user/11-copy-paste-links.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

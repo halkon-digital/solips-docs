@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Command line · Tabterm docs</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="../index.html">Welcome to Tabterm</a></li>
+<li><a href="../install.html">Install</a></li>
+<li><a href="../quick-start.html">Quick start</a></li>
+<li><a href="../first-run.html">First run</a></li>
+<li><a href="../tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="../panes.html">The side pane</a></li>
+<li><a href="../preview.html">Preview</a></li>
+<li><a href="../file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="../shell-integration.html">Shell integration</a></li>
+<li><a href="../zellij.html">zellij tabs</a></li>
+<li><a href="../notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="../copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="../settings-and-files.html">Settings and files</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+<li><a href="../testing-guide.html">Testing guide</a></li>
+<li><a href="../faq.html">Questions and answers</a></li>
+<li><a href="../developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="command-line.html" aria-current="page">Command line</a></li>
+<li><a href="environment.html">Environment variables</a></li>
+<li><a href="settings.html">Settings</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a href="preview-types.html">Preview file types</a></li>
+<li><a href="terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="command-line">Command line</h1>
+<pre><code class="language-text">usage: tabterm [--screenshot &lt;file.png&gt;] [--preview &lt;file or URL&gt;] [-e &lt;program&gt; [args...]]
+       tabterm --version
+       tabterm preview [--as TYPE] [FILE]   (in a TabTerm tab; also just `preview`)
+</code></pre>
+<h2 id="options">Options</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>-h</code>, <code>--help</code></td><td>Print how to use it and quit.</td></tr>
+<tr><td><code>--screenshot &lt;png&gt;</code></td><td>Draw a few frames, save a picture, quit.</td></tr>
+<tr><td><code>-e &lt;program&gt; [args...]</code>, <code>--command &lt;program&gt; [args...]</code></td><td>Run this in the first tab instead of the shell; the session is neither restored nor saved, and the window closes when the last tab's program exits.</td></tr>
+<tr><td><code>--preview &lt;file or URL&gt;</code></td><td>Open the side pane's preview on this at start.</td></tr>
+<tr><td><code>-V</code>, <code>--version</code></td><td>Print the name and version and exit.</td></tr>
+</tbody></table></div>
+<h2 id="the-preview-command">The <code>preview</code> command</h2>
+<p>In a Tabterm tab, <code>preview</code> (or <code>tabterm preview</code>) shows a file, or what a command prints, in the side pane. Every tab's <code>PATH</code> starts with a folder that holds it (see <a href="environment.html">Environment variables</a>).</p>
+<pre><code class="language-text">usage: preview [--as TYPE] [FILE]
+       some-command | preview [--as TYPE]
+       preview
+
+Show a file, or what a command prints, in TabTerm's preview pane.
+
+  preview FILE        show FILE (it reloads when the file changes)
+  cmd | preview       show cmd's output; it updates while the output streams in
+                      (e.g. tail -f app.log | preview)
+  preview             with nothing piped in: show or hide the pane
+  --as TYPE           show it as TYPE: md, html, json, xml, svg, text, png, pdf...
+                      (otherwise the type comes from the file name or the content)
+  -                   read the input even when it is a terminal
+  -h, --help          this help
+
+Works in any TabTerm tab, also inside zellij or tmux. Over ssh it does not work yet.
+</code></pre>
+<h2 id="options-for-tests-and-screenshots">Options for tests and screenshots</h2>
+<p><code>tabterm --help</code> doesn't list these: they exist for Tabterm's own checks, its screenshots and this documentation.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>For</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>--tabs &lt;n&gt;</code></td><td>for measurements</td><td>Open n tabs at start, each running <code>-e</code>'s program.</td></tr>
+<tr><td><code>--frame-stats</code></td><td>for measurements</td><td>Print frame timings to stderr on exit.</td></tr>
+<tr><td><code>--socket &lt;path&gt;</code></td><td>for tests</td><td>Listen for the <code>preview</code> command here, and keep the <code>preview</code> link and piped input in folders beside it, instead of the per-user places.</td></tr>
+<tr><td><code>--screenshot-delay &lt;secs&gt;</code></td><td>for tests</td><td>Take the screenshot no sooner than this.</td></tr>
+<tr><td><code>--picker &lt;folder&gt;</code></td><td>for screenshots</td><td>Open the file picker on this folder.</td></tr>
+<tr><td><code>--picker-filter &lt;text&gt;</code></td><td>for screenshots</td><td>Type this into the picker once its folder is read.</td></tr>
+<tr><td><code>--picker-enter</code></td><td>for screenshots</td><td>Then press Enter in the picker.</td></tr>
+<tr><td><code>--active-tab &lt;n&gt;</code></td><td>for screenshots with <code>--tabs</code></td><td>Start on the nth tab (1-based).</td></tr>
+<tr><td><code>--pane-layout docked|floating|maximized</code></td><td>for screenshots</td><td>The side pane's layout at start.</td></tr>
+<tr><td><code>--tab-bar-width &lt;px&gt;</code></td><td>for screenshots with <code>-e</code></td><td>The tab bar's width at start, kept inside 110-280 px.</td></tr>
+<tr><td><code>--tab-bar-orientation vertical|horizontal</code></td><td>for screenshots</td><td>Tabs on the side or on top at start.</td></tr>
+<tr><td><code>--tab-menu &lt;n&gt;</code></td><td>for screenshots</td><td>Open the nth tab's right-click menu (1-based).</td></tr>
+<tr><td><code>--tab-hover-card &lt;n&gt;</code></td><td>for screenshots</td><td>Show the nth tab's hover card (1-based) without hovering it.</td></tr>
+<tr><td><code>--hover-link &lt;col&gt;,&lt;row&gt;</code></td><td>for screenshots</td><td>The terminal's cell at that column and row (0-based) is shown as hovered with Cmd/Ctrl held: its link underlined, with its tooltip.</td></tr>
+<tr><td><code>--tab-bar-collapsed</code></td><td>for screenshots</td><td>Start with the tab bar collapsed to icons.</td></tr>
+<tr><td><code>--tab-bar-peek</code></td><td>for screenshots</td><td>With the bar collapsed, show the whole list over the terminal as hovering it does.</td></tr>
+<tr><td><code>--group-editor</code></td><td>for screenshots</td><td>Open the group editor on the first tab group.</td></tr>
+<tr><td><code>--minimized</code></td><td>for tests</td><td>Minimize the window at start, so a check can see that a measurement run still finishes while its window isn't shown.</td></tr>
+<tr><td><code>--preview-wrap on|off</code>, <code>--preview-line-numbers on|off</code></td><td>for screenshots</td><td>Text previews' word wrap and line numbers at start, over the session's.</td></tr>
+<tr><td><code>--preview-edit</code></td><td>for screenshots</td><td>Edit the <code>--preview</code> file in the pane at start.</td></tr>
+<tr><td><code>--mechanics-report &lt;file.json&gt;</code></td><td>for checks</td><td>Open three tabs running a probe, measure what the window draws against mechanics.json, write the report there and quit. Exits with an error when a measured value differs from the sheet.</td></tr>
+<tr><td><code>--write-docs &lt;folder&gt;</code></td><td>for <code>make docs</code></td><td>Write the user documentation site there and quit, opening no window. Only files it wrote before are replaced or removed; the folder's other files (<code>.git</code>, <code>README.md</code>) are left alone.</td></tr>
+<tr><td><code>--docs-guides &lt;folder&gt;</code></td><td>with <code>--write-docs</code></td><td>The hand-written guides, <code>docs/user</code> by default.</td></tr>
+<tr><td><code>--docs-commit &lt;sha&gt;</code></td><td>with <code>--write-docs</code></td><td>The solips commit each page names.</td></tr>
+<tr><td><code>--docs-version &lt;version&gt;</code></td><td>with <code>--write-docs</code></td><td>The version the pages name, instead of this program's.</td></tr>
+</tbody></table></div>
+
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/main.rs"><code>src/main.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/preview_cli.rs"><code>src/preview_cli.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

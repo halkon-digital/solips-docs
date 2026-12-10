@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>The side pane · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html" aria-current="page">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="the-side-pane">The side pane</h1>
+<p>The side pane is the panel that shows previews and the Scratchpad. There is one per window,
+shared by all tabs: switching tabs doesn't change what it shows.</p>
+<blockquote>
+<p><strong>Split panes.</strong> Tabterm itself doesn't split a tab into several terminals. To work with
+several terminals side by side in one tab, use zellij inside it (<a href="zellij.html">zellij</a>).</p>
+</blockquote>
+<h2 id="show-and-hide-it">Show and hide it</h2>
+<ul>
+<li><strong>Cmd+P</strong> (Linux <strong>Ctrl+Shift+P</strong>), the <strong>Pane</strong> / <strong>Hide pane</strong> button at the top of the
+tab list, or the <strong>×</strong> at the pane's top right.</li>
+<li>Typing <code>preview</code> alone in a tab also shows or hides it.</li>
+</ul>
+<p><strong>Hiding the pane closes what it showed.</strong> Showing it again gives the empty start:
+<em>Nothing open.</em> and an <strong>Open a file…</strong> button. (The Scratchpad's text is kept.)</p>
+<h2 id="its-two-pages">Its two pages</h2>
+<p>At the pane's top left: <strong>Preview</strong> (files, see <a href="preview.html">Preview</a>) and <strong>Scratchpad</strong>
+(a notepad, see <a href="notes-scratchpad.html">Scratchpad</a>). Tabterm remembers which one you were on.</p>
+<h2 id="three-layouts">Three layouts</h2>
+<p>The buttons at the pane's top right choose how it sits in the window:</p>
+<div class="table-wrap"><table><thead><tr><th>Button</th><th>Key (macOS)</th><th>Key (Linux)</th><th>Layout</th></tr></thead><tbody>
+<tr><td><strong>Dock</strong></td><td>—</td><td>—</td><td>A panel at the window's right edge; the terminal gets narrower. The start layout.</td></tr>
+<tr><td><strong>Float</strong></td><td><strong>Opt+Cmd+F</strong></td><td><strong>Ctrl+Alt+Shift+F</strong></td><td>A window inside Tabterm's window, over the terminal</td></tr>
+<tr><td><strong>Max</strong></td><td><strong>Shift+Cmd+Enter</strong></td><td><strong>Ctrl+Shift+Enter</strong></td><td>Over the whole terminal area; the tab list stays</td></tr>
+</tbody></table></div>
+<ul>
+<li>The Float key switches floating ⇄ docked; the Max key switches maximized ⇄ the layout you
+had before. Clicking the lit button does the same.</li>
+<li>Any of them shows the pane if it was hidden.</li>
+<li><strong>Docked:</strong> drag its left edge to resize it (220 to 900 pixels wide).</li>
+<li><strong>Floating:</strong> drag its header strip to move it; drag its left, right or bottom edge or the
+bottom-right corner to resize it. It stays inside the window.</li>
+<li>Floating and maximized panes cover the terminal without resizing it, so the program in the
+tab doesn't redraw.</li>
+</ul>
+<p><img src="images/floating.png" alt="The pane floating over the terminal" /></p>
+<p>Tabterm remembers the layout and where the floating pane was.</p>
+<h2 id="which-part-has-the-keys">Which part has the keys</h2>
+<p>Your typing goes either to the terminal or to the pane, never both.</p>
+<ul>
+<li><strong>Click anywhere on the pane</strong> and it has the keys: nothing you type reaches the shell.</li>
+<li><strong>Click the terminal</strong>, switch tabs, or hide the pane, and the terminal has them again.</li>
+</ul>
+<p>While the pane has the keys, a few shortcuts act on the pane instead of the tab:</p>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>With the pane focused</th></tr></thead><tbody>
+<tr><td><strong>Cmd+W</strong> (Linux <strong>Ctrl+Shift+W</strong>)</td><td>closes the <strong>pane</strong> (and its file), not the tab</td></tr>
+<tr><td><strong>Cmd+C</strong> (Linux <strong>Ctrl+Shift+C</strong>)</td><td>copies the text selected in the preview</td></tr>
+<tr><td><strong>Cmd+V</strong> (Linux <strong>Ctrl+Shift+V</strong>)</td><td>pastes into the Scratchpad or the editor; nothing in a preview</td></tr>
+<tr><td><strong>Cmd+K</strong></td><td>does nothing</td></tr>
+<tr><td>↑ ↓ ← →, Page Up/Down, Home/End</td><td>scroll the preview (← → only when lines don't wrap)</td></tr>
+</tbody></table></div>
+<p>All other shortcuts work the same whichever part has the keys.</p>
+<p>One limit: after you click inside a <strong>rendered</strong> web page or PDF in the pane, the page itself
+has the keyboard, and Tabterm sees none of your keys, not even its shortcuts. Click the
+terminal to type there again; if the shortcuts still don't respond, hide the pane with its
+<strong>×</strong>, which always hands the keyboard back to Tabterm.</p>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/05-panes.md"><code>docs/user/05-panes.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

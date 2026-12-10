@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Quick reference · Tabterm docs</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="../index.html">Welcome to Tabterm</a></li>
+<li><a href="../install.html">Install</a></li>
+<li><a href="../quick-start.html">Quick start</a></li>
+<li><a href="../first-run.html">First run</a></li>
+<li><a href="../tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="../panes.html">The side pane</a></li>
+<li><a href="../preview.html">Preview</a></li>
+<li><a href="../file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="../shell-integration.html">Shell integration</a></li>
+<li><a href="../zellij.html">zellij tabs</a></li>
+<li><a href="../notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="../copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="../settings-and-files.html">Settings and files</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+<li><a href="../testing-guide.html">Testing guide</a></li>
+<li><a href="../faq.html">Questions and answers</a></li>
+<li><a href="../developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="command-line.html">Command line</a></li>
+<li><a href="environment.html">Environment variables</a></li>
+<li><a href="settings.html">Settings</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a href="preview-types.html">Preview file types</a></li>
+<li><a href="terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="quick-reference.html" aria-current="page">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="quick-reference">Quick reference</h1>
+<p>Tabterm's keys and behaviour on one page, from its built-in help document (the sample Tabterm's own screenshots show in the preview pane). Every shortcut, on both platforms, is in <a href="keyboard.html">keyboard shortcuts</a>.</p>
+<p>The side pane shows files like Quick Look: <strong>Markdown</strong>, <code>HTML</code>, XML and <em>JSON</em> rendered (switch to Source above), pictures, SVG, video, PDF and plain text.</p>
+<h2 id="open-a-file">Open a file</h2>
+<ul>
+<li><code>Cmd+O</code> (<code>Ctrl+Shift+O</code> on Linux and Windows) opens a file picker in the tab's folder: type to filter (letters in order match, as in fish, the matched ones lit; a capital letter makes it case-sensitive), <code>↑</code>/<code>↓</code> or <code>Tab</code>/<code>Shift+Tab</code> move and the highlighted file previews in the pane, <code>Enter</code> keeps the file or goes into a folder, <code>Shift+Enter</code> keeps it and stays open, <code>←</code> or <code>Backspace</code> in an empty box goes up, <code>~</code> home, <code>/</code> the root, the filter takes the usual text keys (select all, copy, cut, paste, undo, by word), <code>Cmd+Shift+H</code> (<code>Ctrl+Shift+H</code> on Linux and Windows, <code>Ctrl+H</code> too) shows hidden files, <code>Esc</code> closes and puts back what the pane showed</li>
+</ul>
+<h2 id="from-any-tab">From any tab</h2>
+<ul>
+<li><code>preview notes.md</code> shows a file here (it reloads when the file changes)</li>
+<li><code>cmd | preview</code> shows what a command prints, live: <code>tail -f app.log | preview</code></li>
+<li><code>preview --as json</code> picks the type; <code>preview</code> alone shows or hides this pane</li>
+</ul>
+<h2 id="links-in-the-terminal">Links in the terminal</h2>
+<ul>
+<li>Hold <code>Cmd</code> (<code>Ctrl</code> on Linux and Windows) over a web address or a file path: it is underlined and a tooltip names where it goes. <code>Cmd+click</code> (<code>Ctrl+click</code>) opens it: a web address in the browser, a file here at its line (<code>src/app.rs:120</code>), a folder in the file picker. Relative paths follow the tab's folder; only files that exist count</li>
+<li>A plain click never opens anything, and programs that use the mouse (vim, zellij, tmux) never get a <code>Cmd+click</code> on a link. Only http, https and this computer's files are opened; other links show where they point and stay closed</li>
+</ul>
+<h2 id="text-code-and-source-views">Text, code and Source views</h2>
+<ul>
+<li><code>Opt+Cmd+L</code> (<code>Ctrl+Alt+Shift+L</code> on Linux and Windows) turns word wrap on or off: on, long lines wrap at the pane's width; off, they stay whole and scroll sideways</li>
+<li><code>Opt+Cmd+N</code> (<code>Ctrl+Alt+Shift+N</code>) shows or hides line numbers: a wrapped line has one number, and copying text never copies them</li>
+<li>The <strong>Wrap</strong> and <strong>Line #</strong> buttons above the text, and its right-click menu, do the same. Both settings apply to every text preview (plain text, code, logs, piped text and the Source view of Markdown, HTML, XML, JSON and SVG) and are kept: wrap starts on, line numbers off</li>
+<li>Right-click the text for <strong>Copy</strong> (what is selected), <strong>Select all</strong>, <strong>Open in editor</strong> (the file's default app) and <strong>Show in Finder</strong> (<strong>Show in folder</strong> on Linux and Windows). Piped text has no file to open or show</li>
+<li><strong>Edit</strong> (above the text, or in its right-click menu), or <code>Cmd+E</code> (<code>Ctrl+Shift+E</code> on Linux and Windows), edits the file right here as plain text; Markdown, HTML, JSON, XML and SVG as their source. <code>Cmd+S</code> (<code>Ctrl+Shift+S</code>) saves; <strong>Done</strong>, <code>Esc</code> or <code>Cmd+E</code> again goes back to the preview. Undo is <code>Cmd+Z</code>, redo <code>Cmd+Shift+Z</code> (<code>Ctrl+Z</code>, <code>Ctrl+Shift+Z</code>). A <code>•</code> after the file's name means unsaved changes: Done, closing the pane, opening another file or quitting then ask <strong>Save</strong>, <strong>Discard</strong> or <strong>Cancel</strong>. If another program changes the file meanwhile, saving asks <strong>Overwrite</strong> or <strong>Reload</strong>. Files over 5 MB, not UTF-8 or read-only can't be edited here, and piped text has no file to edit</li>
+<li>Click the pane to give it the keys: then <code>Cmd+W</code> (<code>Ctrl+Shift+W</code> on Linux and Windows) closes the pane, not the tab, <code>↑</code>/<code>↓</code>, <code>Page Up</code>/<code>Page Down</code> and <code>Home</code>/<code>End</code> scroll the text (<code>←</code>/<code>→</code> too when lines don't wrap) and nothing typed goes to the shell. Click the terminal or choose a tab to give the keys back</li>
+</ul>
+<h2 id="shortcuts">Shortcuts</h2>
+<ul>
+<li><code>Cmd+T</code> new tab, <code>Cmd+W</code> close (it goes to <em>Recently closed</em>)</li>
+<li><code>Cmd+Shift+T</code> reopen the last closed tab</li>
+<li><code>Cmd+]</code> or <code>Ctrl+Tab</code> next tab, <code>Cmd+[</code> or <code>Ctrl+Shift+Tab</code> previous tab (both wrap); <code>Cmd+1</code>–<code>8</code> the tab at that place, <code>Cmd+9</code> the last tab (on Linux and Windows <code>Ctrl+Shift+[</code>/<code>]</code> and <code>Alt+1</code>–<code>9</code>; <code>Ctrl+Tab</code> is the same everywhere)</li>
+<li><code>Cmd+K</code> clear the screen <strong>and</strong> the scrollback</li>
+<li><code>Cmd+P</code> toggle this pane</li>
+<li><code>Cmd+Shift+J</code> (<code>Ctrl+Shift+J</code> on Linux and Windows) goes to the next tab whose bell rang or whose command finished</li>
+<li><code>Opt+Shift+Cmd+↑</code> / <code>Opt+Shift+Cmd+↓</code> (<code>Ctrl+Shift+PageUp</code> / <code>Ctrl+Shift+PageDown</code> on Linux and Windows) moves the tab up or down one place; <code>←</code>/<code>→</code> with the same keys do too, for the tabs on top. It stops at the ends and at the pinned tabs' line, joins a group at its edge and leaves it at the other, and passes a collapsed group whole</li>
+<li><code>Opt+Cmd+B</code> (<code>Ctrl+Alt+Shift+B</code> on Linux and Windows) puts the tabs on top, or back on the side; so does <strong>Tabs on top</strong> near the bottom of a tab's right-click menu</li>
+<li><code>Cmd+B</code> (<code>Ctrl+Shift+B</code> on Linux and Windows) collapses the tab bar to icons, or expands it; so do the <code>«</code> / <code>»</code> buttons and <strong>Collapse to icons</strong> in a tab's right-click menu. Collapsed, rest the pointer on the icons to see the whole list over the terminal (turn that off in the <code>▾</code> menu at the strip's foot)</li>
+<li><code>Ctrl</code>+letter and <code>Alt</code>+letter (<code>Option</code>+letter on macOS, which acts as Meta) always go to the shell, zellij or tmux: TabTerm's own keys use <code>Cmd</code>, or <code>Ctrl+Shift</code> / <code>Ctrl+Alt+Shift</code> on Linux and Windows</li>
+</ul>
+<h2 id="pinned-tabs-and-groups">Pinned tabs and groups</h2>
+<ul>
+<li><code>Opt+Cmd+P</code> (<code>Ctrl+Alt+Shift+P</code> on Linux and Windows) pins the tab, or unpins it; so do <strong>Pin tab</strong> / <strong>Unpin tab</strong> in its right-click menu. Pinned tabs stay at the top above a line while the list scrolls, come first for <code>Cmd+1</code>–<code>9</code>, are left by <em>Close other tabs</em> and <em>Close tabs below</em>, and ask before <code>Cmd+W</code>. Drag a tab across the line to pin or unpin it</li>
+<li><code>Opt+Cmd+G</code> (<code>Ctrl+Alt+Shift+G</code>) puts the tab in a new group and opens the group editor (in a grouped tab it opens its group's): type a name (the usual text keys work: select all, copy, cut, paste, undo, by word, <code>←</code>/<code>→</code> move), <code>↑</code>/<code>↓</code> and <code>Enter</code> collapse, add a tab, ungroup, close or delete it, <code>Tab</code> goes to the colours (<code>Shift+Tab</code> back to the name), where <code>←</code>/<code>→</code> pick a colour and typing goes back to the name; <code>Esc</code> (or the shortcut again) closes the editor</li>
+<li><code>Opt+Cmd+E</code> (<code>Ctrl+Alt+Shift+E</code>) collapses the tab's group, or expands the collapsed group next to it; a click on a group's header does the same, right-click it for its menu</li>
+<li>A tab's menu also has <strong>Add to group</strong> and <strong>Remove from group</strong>. Dragged onto a group's tab (or the lower half of its header) a tab joins the group; onto an ungrouped tab or the upper half of a header it leaves it. <code>Cmd+[</code>/<code>]</code>, <code>Ctrl+Tab</code> and <code>Cmd+1</code>–<code>9</code> skip tabs hidden in a collapsed group (other ways to such a tab expand its group)</li>
+<li><strong>Close group</strong> keeps the group in <em>Closed groups</em> (at the bar's foot and in its <code>▾</code> menu): reopening it starts fresh shells in its tabs' folders. <strong>Delete group</strong> doesn't keep it. Either way its tabs go to <em>Recently closed</em></li>
+</ul>
+<h2 id="zellij-tabs">Zellij tabs</h2>
+<ul>
+<li>When zellij 0.46.1 or later is installed, new tabs (<code>Cmd+T</code>, <code>+</code>, <em>New tab below</em>, a fresh start) open as zellij sessions; without it they stay plain shells. To switch back, pick <strong>shell</strong> under <em>New tabs open as</em> in the <code>▾</code> menu or the menu on the empty part of the tab bar; TabTerm keeps the choice. <em>Duplicate</em> keeps the tab's own kind, and saved tabs reopen as they were</li>
+<li>The other kind is always at hand: <code>Opt+Cmd+S</code> (<code>Ctrl+Alt+Shift+S</code> on Linux and Windows) or <strong>New shell tab</strong> opens a plain shell, <code>Opt+Cmd+Z</code> (<code>Ctrl+Alt+Shift+Z</code>) or <strong>New zellij tab</strong> a zellij session, from a tab's right-click menu, the <code>▾</code> menu or a right-click on <code>+</code></li>
+<li>A zellij tab runs its own session in the tab's folder. It starts through your login shell (<code>$SHELL -l</code>), so zellij is found on your <code>PATH</code>; the session is named after the folder (like <code>projects-k3x9</code>)</li>
+<li>The session is saved with the tab: when TabTerm starts again the tab reattaches to it, and says so when it had to start a new one or bring an ended one back</li>
+<li><code>Cmd+W</code> only detaches: the session keeps running and the tab goes to <em>Recently closed</em> (as <em>zellij NAME</em>), where reopening it reattaches. When you detach or quit zellij inside the tab, the tab stays with <strong>Reattach</strong> (<code>Enter</code>) and <strong>Close tab</strong></li>
+<li><strong>Kill zellij session…</strong> in the tab's menu ends the session for good, after asking</li>
+<li>With zellij 0.46.1 or later, the tab's hover card lists its panes with their command, folder and how the last command ended, tab search finds them, and the tab's title and folder follow the pane in front</li>
+</ul>
+<h2 id="tab-hover-card">Tab hover card</h2>
+<p>Rest the pointer on a tab and, after a moment (Chrome's delay: shorter the narrower the tab bar), a card beside it shows the tab's full name, its folder, the program in front and how long it has been running, how long the tab has been open, how the last command ended, the memory its processes use and its last lines of output (a zellij tab's focused pane, and its panes). Move to another tab and it follows; click, type, scroll or leave the tab and it goes. It never takes the keys, and it doesn't show while you drag a tab or resize the pane.</p>
+<h2 id="tab-marks">Tab marks</h2>
+<p>Left of a tab's name: a green dot while a program runs; in a tab you aren't looking at, a bell when it rang, a green check or a red <code>!</code> when a command of 1 s or more finished (fish reports the exit status; other shells only show a grey ring: the program ended). A dot on the right means new output: text it printed after you left it. Looking at the tab clears them. In a tab running zellij or tmux, the multiplexer counts as the shell: no green dot for it and no check when it ends (what runs inside it can't be seen from outside), but the bell and new output still show.</p>
+<p>A <code>?</code> in an amber disc means a program waits for you (an approval, an answer, a login). Programs that report their status (OSC 7501, e.g. zellij 0.46 for panes you haven't seen) also show a red <code>!</code> when they failed, a check when done and the green dot while working; the tab's hover card says what they reported. zellij reports a command that ended well only once it ran 10 s (its <code>attention { done_threshold_secs }</code> setting).</p>
+<p>Programs that ask for it (vim, zellij, tmux) are told when their tab is shown or hidden and when the TabTerm window gains or loses focus.</p>
+<p>A tab's folder (its title, <em>Duplicate</em>, new tabs, the saved session) is the folder the shell or zellij's focused pane last reported (OSC 7; fish does it on its own), else the shell's own.</p>
+<h2 id="logs">Logs</h2>
+<p>TabTerm writes what it does (start-up, each tab's shell, whether a shell reports command status, preview engines, <code>preview</code> requests, errors) to stderr and to the system log. Set <code>TABTERM_LOG=debug</code> for more, <code>TABTERM_LOG=warn</code> for less.</p>
+<ul>
+<li>macOS: in Console.app click Start and search <code>subsystem:com.tabterm.app</code>; or in a terminal <code>/usr/bin/log stream --predicate 'subsystem == "com.tabterm.app"'</code> (add <code>--info</code> for debug messages), and for the last ten minutes <code>/usr/bin/log show --last 10m --predicate 'subsystem == "com.tabterm.app"'</code> (zsh has its own <code>log</code>, hence the full path)</li>
+<li>Linux: <code>journalctl -t tabterm -f</code> (started from the desktop: <code>journalctl --user -f -g tabterm</code>)</li>
+<li>Windows: stderr only, for now</li>
+</ul>
+
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/markdown.rs"><code>src/markdown.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

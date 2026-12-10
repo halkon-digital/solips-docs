@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>First run · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html" aria-current="page">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="first-run">First run</h1>
+<p>What Tabterm does the very first time you open it, and the few things worth knowing before
+you start.</p>
+<h2 id="what-you-see">What you see</h2>
+<ul>
+<li><strong>One tab</strong>, in your home folder, running your shell.</li>
+<li>The <strong>tab list</strong> on the left, 220 pixels wide. Drag its right edge to make it wider or
+narrower (110 to 280 pixels).</li>
+<li>At the top of the list: the word <em>TABTERM</em>, a <strong>Pane</strong> button (shows the side pane) and a
+<strong>«</strong> button (folds the list down to icons).</li>
+<li>Under the tabs: <strong>+ New Tab</strong>. At the very foot: <strong>About / Licenses</strong>.</li>
+<li>The <strong>side pane</strong> is hidden. <strong>Cmd+P</strong> (Linux: <strong>Ctrl+Shift+P</strong>) or the <strong>Pane</strong> button
+shows it. It starts empty, saying <em>Nothing open.</em> with an <strong>Open a file…</strong> button.</li>
+</ul>
+<p>The window's title follows the tab you're in, e.g. <code>zsh | ~ — Tabterm</code>.</p>
+<h2 id="which-shell-it-starts">Which shell it starts</h2>
+<p>Each tab runs your <strong>login shell</strong>: the program named in the <code>SHELL</code> environment variable
+(the shell you chose for your account: zsh on a new Mac, often bash on Linux), started as a
+login shell, so your usual start-up files run. If <code>SHELL</code> isn't set, Tabterm uses <code>/bin/zsh</code>.</p>
+<p>Tabterm tells programs in the tab what it is, through these environment variables:</p>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Value</th></tr></thead><tbody>
+<tr><td><code>TERM</code></td><td><code>xterm-256color</code></td></tr>
+<tr><td><code>COLORTERM</code></td><td><code>truecolor</code></td></tr>
+<tr><td><code>TERM_PROGRAM</code></td><td><code>Tabterm</code></td></tr>
+<tr><td><code>TABTERM_SOCKET</code></td><td>Where the <code>preview</code> command reaches Tabterm</td></tr>
+</tbody></table></div>
+<p>It also puts a <code>preview</code> command first on each tab's <code>PATH</code> (see <a href="preview.html">Preview</a>).</p>
+<h2 id="zellij-or-a-plain-shell">Zellij or a plain shell</h2>
+<p><a href="https://zellij.dev">zellij</a> is a terminal multiplexer: it splits one terminal into panes
+and keeps your work running after you close the window. Tabterm can make each tab its own
+named zellij session (more in <a href="zellij.html">zellij</a>).</p>
+<p>At start-up Tabterm checks, in the background, whether your login shell can find zellij:</p>
+<div class="table-wrap"><table><thead><tr><th>What it finds</th><th>What new tabs open as</th></tr></thead><tbody>
+<tr><td>zellij <strong>0.46.1 or later</strong></td><td>a zellij session</td></tr>
+<tr><td>zellij older than 0.46.1, or no zellij, or the check fails</td><td>your plain shell</td></tr>
+</tbody></table></div>
+<p>Nothing is shown when zellij is missing: you simply get shell tabs. While the check is still
+running, a new tab may say <em>Starting…</em> for a moment.</p>
+<p><strong>You can choose.</strong> Right-click the empty part of the tab list (below <strong>+ New Tab</strong>). Under
+<strong>NEW TABS OPEN AS</strong> pick <strong>zellij session</strong> or <strong>shell</strong>. Tabterm remembers your choice from
+then on. If zellij can't be used, the zellij item says why: <em>(zellij not found)</em> or
+<em>(zellij 0.46.1 or later)</em>.</p>
+<p>Whatever the setting, the other kind is one key away:</p>
+<ul>
+<li><strong>Opt+Cmd+Z</strong> (Linux: <strong>Ctrl+Alt+Shift+Z</strong>): a new zellij tab;</li>
+<li><strong>Opt+Cmd+S</strong> (Linux: <strong>Ctrl+Alt+Shift+S</strong>): a new plain shell tab.</li>
+</ul>
+<h2 id="where-your-things-are-kept">Where your things are kept</h2>
+<p>Tabterm has no settings window and no settings file to edit. What you set up (tabs, groups,
+pins, tab list width and position, the pane's layout, the zellij choice, wrap and line
+numbers) is saved for you in one file, <code>session.json</code>, every 5 seconds and when you quit.
+The Scratchpad is saved next to it in <code>notes.txt</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>System</th><th>Folder</th></tr></thead><tbody>
+<tr><td>macOS</td><td><code>~/Library/Application Support/tabterm/</code></td></tr>
+<tr><td>Linux</td><td><code>~/.config/tabterm/</code> (or <code>$XDG_CONFIG_HOME/tabterm/</code>)</td></tr>
+</tbody></table></div>
+<p>Details, and how to start over with a clean slate, are in
+<a href="settings-and-files.html">Settings and files</a>.</p>
+<h2 id="coming-back-restored-sessions">Coming back: restored sessions</h2>
+<p>The next time you open Tabterm:</p>
+<ul>
+<li>Every tab comes back, in order, with its name, folder, pin and group, and the tab you were
+in is chosen again.</li>
+<li>Each tab's earlier text (up to its last 2000 lines) is shown in grey, followed by a green
+line <strong>— restored —</strong>, then a fresh prompt from a new shell.</li>
+<li>If a full-screen program such as <code>vim</code> or <code>top</code> was running, its screen isn't replayed;
+the tab says <em>— vim was running —</em> instead.</li>
+<li>Programs that were running don't come back: only what they printed.</li>
+<li>The <strong>Recently closed</strong> list and closed groups come back too.</li>
+<li>The side pane comes back open or hidden as you left it, but <strong>empty</strong>: the file it showed
+isn't reopened.</li>
+<li>zellij tabs reattach to their sessions, which kept running meanwhile.</li>
+</ul>
+<h2 id="the-two-keys-worth-learning-first">The two keys worth learning first</h2>
+<div class="table-wrap"><table><thead><tr><th>Key (macOS)</th><th>Key (Linux)</th><th>Does</th></tr></thead><tbody>
+<tr><td><strong>Cmd+Shift+A</strong></td><td><strong>Ctrl+Shift+A</strong></td><td>Search tabs by name, folder or program</td></tr>
+<tr><td><strong>Cmd+O</strong></td><td><strong>Ctrl+Shift+O</strong></td><td>Pick a file to preview</td></tr>
+</tbody></table></div>
+<p>Everything else is in the <a href="quick-start.html">Quick start</a> and the
+<a href="reference/keyboard.html">keyboard reference</a>.</p>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/03-first-run.md"><code>docs/user/03-first-run.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

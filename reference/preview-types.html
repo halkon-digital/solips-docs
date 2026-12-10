@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Preview file types · Tabterm docs</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="../index.html">Welcome to Tabterm</a></li>
+<li><a href="../install.html">Install</a></li>
+<li><a href="../quick-start.html">Quick start</a></li>
+<li><a href="../first-run.html">First run</a></li>
+<li><a href="../tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="../panes.html">The side pane</a></li>
+<li><a href="../preview.html">Preview</a></li>
+<li><a href="../file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="../shell-integration.html">Shell integration</a></li>
+<li><a href="../zellij.html">zellij tabs</a></li>
+<li><a href="../notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="../copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="../settings-and-files.html">Settings and files</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+<li><a href="../testing-guide.html">Testing guide</a></li>
+<li><a href="../faq.html">Questions and answers</a></li>
+<li><a href="../developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="command-line.html">Command line</a></li>
+<li><a href="environment.html">Environment variables</a></li>
+<li><a href="settings.html">Settings</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a href="preview-types.html" aria-current="page">Preview file types</a></li>
+<li><a href="terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="preview-file-types">Preview file types</h1>
+<p>Open a file with <code>preview FILE</code> in any tab, with the file picker, or with a Cmd+click on its path. The type comes from the file's extension; a file whose name says nothing (or something its content doesn't bear out) goes by its content. <code>preview --as TYPE</code> picks the type: any extension below, or <code>plain</code> for text.</p>
+<p>When one way of showing a file fails, the next is tried, down to the card with the file's details. Text files up to 5.0 MB (5,000,000 bytes) can be edited in the pane (Edit, or Cmd+E).</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Extensions</th><th>How it is shown</th><th>Edit in the pane</th></tr></thead><tbody>
+<tr><td>Markdown</td><td><code>md</code> <code>markdown</code> <code>mdown</code> <code>mkd</code> <code>mkdn</code></td><td>Rendered by the system's web engine; <strong>Source</strong> shows the text</td><td>yes</td></tr>
+<tr><td>HTML page</td><td><code>html</code> <code>htm</code> <code>xhtml</code></td><td>Rendered by the system's web engine; <strong>Source</strong> shows the text</td><td>yes</td></tr>
+<tr><td>XML</td><td><code>xml</code> <code>xsd</code> <code>xsl</code> <code>xslt</code> <code>rss</code> <code>atom</code> <code>plist</code> <code>csproj</code> <code>storyboard</code> <code>xib</code></td><td>Rendered by the system's web engine; <strong>Source</strong> shows the text</td><td>yes</td></tr>
+<tr><td>JSON</td><td><code>json</code> <code>geojson</code> <code>webmanifest</code> <code>har</code></td><td>Rendered by the system's web engine; <strong>Source</strong> shows the text</td><td>yes</td></tr>
+<tr><td>SVG image</td><td><code>svg</code></td><td>Rendered by the system's web engine; <strong>Source</strong> shows the text</td><td>yes</td></tr>
+<tr><td>Image</td><td><code>png</code> <code>jpg</code> <code>jpeg</code> <code>jpe</code> <code>webp</code> <code>bmp</code></td><td>Drawn by Tabterm</td><td>—</td></tr>
+<tr><td>Image</td><td><code>gif</code> <code>tif</code> <code>tiff</code> <code>heic</code> <code>heif</code> <code>avif</code> <code>ico</code></td><td>By the system's web engine</td><td>—</td></tr>
+<tr><td>Video</td><td><code>mp4</code> <code>m4v</code> <code>mov</code> <code>webm</code> <code>ogv</code></td><td>By the system's web engine</td><td>—</td></tr>
+<tr><td>Audio</td><td><code>mp3</code> <code>m4a</code> <code>aac</code> <code>wav</code> <code>ogg</code> <code>oga</code> <code>flac</code> <code>opus</code></td><td>By the system's web engine</td><td>—</td></tr>
+<tr><td>PDF document</td><td><code>pdf</code></td><td>By the system's web engine</td><td>—</td></tr>
+<tr><td>Text</td><td><code>txt</code> <code>text</code> <code>log</code> <code>csv</code> <code>tsv</code> <code>ini</code> <code>cfg</code> <code>conf</code> <code>toml</code> <code>yaml</code> <code>yml</code> <code>jsonl</code> <code>ndjson</code> <code>rs</code> <code>py</code> <code>js</code> <code>mjs</code> <code>cjs</code> <code>ts</code> <code>tsx</code> <code>jsx</code> <code>css</code> <code>scss</code> <code>sh</code> <code>bash</code> <code>zsh</code> <code>fish</code> <code>c</code> <code>h</code> <code>cpp</code> <code>hpp</code> <code>cc</code> <code>go</code> <code>java</code> <code>kt</code> <code>swift</code> <code>rb</code> <code>php</code> <code>pl</code> <code>lua</code> <code>sql</code> <code>diff</code> <code>patch</code> <code>lock</code> <code>env</code> <code>gitignore</code> <code>dockerfile</code> <code>mk</code></td><td>As text, code in colour</td><td>yes</td></tr>
+<tr><td>Document</td><td><code>doc</code> <code>docx</code> <code>docm</code> <code>dot</code> <code>dotx</code> <code>rtf</code> <code>rtfd</code> <code>pages</code> <code>odt</code></td><td>By the system's previewer (Quick Look on macOS), else a card with the file's details</td><td>—</td></tr>
+<tr><td>Spreadsheet</td><td><code>xls</code> <code>xlsx</code> <code>xlsm</code> <code>xlt</code> <code>xltx</code> <code>numbers</code> <code>ods</code></td><td>By the system's previewer (Quick Look on macOS), else a card with the file's details</td><td>—</td></tr>
+<tr><td>Presentation</td><td><code>ppt</code> <code>pptx</code> <code>pptm</code> <code>pps</code> <code>ppsx</code> <code>pot</code> <code>potx</code> <code>key</code> <code>odp</code></td><td>By the system's previewer (Quick Look on macOS), else a card with the file's details</td><td>—</td></tr>
+<tr><td>Archive</td><td><code>zip</code> <code>tar</code> <code>gz</code> <code>tgz</code> <code>bz2</code> <code>tbz</code> <code>xz</code> <code>txz</code> <code>zst</code> <code>7z</code> <code>rar</code> <code>xar</code> <code>jar</code> <code>apk</code> <code>cpio</code></td><td>By the system's previewer (Quick Look on macOS), else a card with the file's details</td><td>—</td></tr>
+<tr><td>Font</td><td><code>ttf</code> <code>otf</code> <code>ttc</code> <code>otc</code> <code>woff</code> <code>woff2</code> <code>dfont</code></td><td>By the system's previewer (Quick Look on macOS), else a card with the file's details</td><td>—</td></tr>
+<tr><td>3D model</td><td><code>usdz</code> <code>usd</code> <code>usda</code> <code>usdc</code> <code>obj</code> <code>stl</code> <code>ply</code> <code>dae</code> <code>scn</code> <code>abc</code> <code>reality</code></td><td>By the system's previewer (Quick Look on macOS), else a card with the file's details</td><td>—</td></tr>
+<tr><td>File</td><td>anything else</td><td>By the system's previewer (Quick Look on macOS), else a card with the file's details</td><td>—</td></tr>
+</tbody></table></div>
+<h2 id="text-files-known-by-name">Text files known by name</h2>
+<p>These are shown as text whatever their content looks like: <code>makefile</code> <code>gnumakefile</code> <code>bsdmakefile</code> <code>justfile</code> <code>dockerfile</code> <code>containerfile</code> <code>vagrantfile</code> <code>gemfile</code> <code>rakefile</code> <code>podfile</code> <code>brewfile</code> <code>fastfile</code> <code>guardfile</code> <code>capfile</code> <code>procfile</code> <code>jenkinsfile</code> <code>pipfile</code> <code>build</code> <code>workspace</code> <code>codeowners</code> <code>owners</code> <code>license</code> <code>licence</code> <code>unlicense</code> <code>copying</code> <code>copyright</code> <code>readme</code> <code>authors</code> <code>contributors</code> <code>changelog</code> <code>changes</code> <code>news</code> <code>notice</code> <code>todo</code> <code>install</code> <code>history</code> <code>version</code> <code>maintainers</code> <code>patents</code> <code>.gitignore</code> <code>.gitattributes</code> <code>.gitmodules</code> <code>.gitconfig</code> <code>.gitkeep</code> <code>.dockerignore</code> <code>.npmignore</code> <code>.npmrc</code> <code>.editorconfig</code> <code>.env</code> <code>.bashrc</code> <code>.zshrc</code> <code>.profile</code> <code>.bash_profile</code> <code>.bash_aliases</code> <code>.bash_logout</code> <code>.zshenv</code> <code>.zprofile</code> <code>.zlogin</code> <code>.inputrc</code> <code>.vimrc</code>, and names beginning <code>license-…</code> <code>licence-…</code> <code>dockerfile.…</code> <code>containerfile.…</code> <code>.env.…</code>.</p>
+
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/quicklook.rs"><code>src/quicklook.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/theme.rs"><code>src/theme.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

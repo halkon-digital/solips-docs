@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Preview · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html" aria-current="page">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="preview">Preview</h1>
+<p>The <strong>Preview</strong> page of the side pane shows a file the way the Mac's Quick Look would:
+Markdown and web pages rendered, pictures, PDFs, sound and video playing, code coloured,
+anything else as a card with its name, size and date. Plain text files can be edited right
+there.</p>
+<p><img src="images/window.png" alt="A Markdown file in the preview" /></p>
+<h2 id="opening-something">Opening something</h2>
+<div class="table-wrap"><table><thead><tr><th>How</th><th>Notes</th></tr></thead><tbody>
+<tr><td><code>preview FILE</code> in any tab</td><td>The pane opens on the file. It reloads by itself when the file changes.</td></tr>
+<tr><td><code>some-command | preview</code></td><td>Shows what the command prints, updating while it streams in, e.g. <code>tail -f app.log | preview</code></td></tr>
+<tr><td><strong>Cmd+O</strong> (Linux <strong>Ctrl+Shift+O</strong>)</td><td>The file picker (<a href="file-picker-and-search.html">File picker and tab search</a>)</td></tr>
+<tr><td><strong>Open a file…</strong> button</td><td>In the empty pane; opens the same picker</td></tr>
+<tr><td>Drag a file onto the window</td><td>From Finder or your file manager</td></tr>
+<tr><td><strong>Cmd+click</strong> a file name in the terminal (Linux <strong>Ctrl+click</strong>)</td><td>Opens it at the line, if the name ends in <code>:line</code> (<a href="copy-paste-links.html">Copy, paste and links</a>)</td></tr>
+<tr><td><code>tabterm --preview FILE-OR-URL</code></td><td>When starting Tabterm from a terminal</td></tr>
+</tbody></table></div>
+<p>One file at a time: opening another replaces it. Hiding the pane closes it.</p>
+<h3 id="the-preview-command">The <code>preview</code> command</h3>
+<pre><code class="language-text">preview FILE           show FILE
+cmd | preview          show cmd's output as it streams in
+preview                (nothing piped in) show or hide the pane
+preview --as TYPE ...  show it as TYPE: md, html, json, xml, svg, text, png, pdf...
+preview -              read input even from the keyboard (end with Ctrl+D)
+preview --help         the help
+</code></pre>
+<p>Without <code>--as</code>, the type comes from the file's name, or from its content when the name says
+nothing (a <code>Makefile</code>, <code>LICENSE</code>, or a PDF saved without <code>.pdf</code>). Piped text that looks like
+Markdown or JSON is shown as such.</p>
+<p><code>preview</code> works in every Tabterm tab, also inside zellij or tmux. It doesn't work over
+<code>ssh</code> yet, and it can only reach the Tabterm that opened the tab.</p>
+<h3 id="web-addresses">Web addresses</h3>
+<p>Start Tabterm with <code>tabterm --preview https://example.com</code> to fetch a web address: the
+pane shows the reply's status line, how long it took, its headers (click <strong>Headers</strong> to
+unfold them) and the page. (<code>preview</code> inside a tab takes files only.)</p>
+<h2 id="what-you-see">What you see</h2>
+<p>The pane's header, from the top:</p>
+<ol>
+<li>A hint line: <strong>Cmd+O</strong> pick a file · <code>preview &lt;file&gt;</code> or <code>cmd | preview</code> from any tab.
+The <strong>Cmd+O</strong> is clickable.</li>
+<li><strong>Rendered | Source</strong> (for Markdown, HTML, XML, JSON and SVG), then the kind of file and
+its size (and a picture's size in pixels).</li>
+<li>A green line naming what draws the file (<code>built-in</code>, <code>web</code>, <code>Quick Look</code>...), and, when
+one way failed and the next was tried, why. At its right, for text: <strong>Edit</strong>, <strong>Wrap</strong>
+and <strong>Line #</strong>.</li>
+<li>The file's name.</li>
+</ol>
+<h3 id="how-each-kind-is-shown">How each kind is shown</h3>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Shown by</th><th>Falls back to</th></tr></thead><tbody>
+<tr><td>Text and code</td><td>Tabterm itself, coloured by language</td><td>—</td></tr>
+<tr><td>Pictures (PNG, JPEG, GIF, BMP...)</td><td>Tabterm itself, fitted to the pane</td><td>Quick Look, then the info card</td></tr>
+<tr><td>Markdown, HTML, XML, JSON, SVG</td><td>The system's web engine, <strong>Rendered</strong></td><td>Quick Look, then the coloured source</td></tr>
+<tr><td>WebP/AVIF/HEIC, video, PDF</td><td>The web engine</td><td>Quick Look, then the info card</td></tr>
+<tr><td>Sound</td><td>Quick Look</td><td>The web engine, then the info card</td></tr>
+<tr><td>Word, Excel, Keynote, archives, fonts...</td><td>Quick Look</td><td>The info card</td></tr>
+</tbody></table></div>
+<p>Markdown, HTML, XML, JSON and SVG open <strong>Rendered</strong>; click <strong>Source</strong> for the text.</p>
+<p><strong>Quick Look</strong> is macOS only. On Linux the web engine is WebKitGTK, and files that would need
+Quick Look end at the <strong>info card</strong>: name, kind, size, modified date and, under <em>Tried</em>,
+each way that was tried and why it failed.</p>
+<p>Limits: text files show their first 8 MiB (about 8 MB), pictures up to 64 MiB are decoded,
+and piped input stops being read after 64 MiB. The pane says so when it cuts something.</p>
+<h3 id="safe-by-design">Safe by design</h3>
+<p>Previewing a file never runs code from it. Scripts in a local HTML or SVG file are blocked,
+the page can't reach the network or leave its folder, and clicked web links open in your
+browser instead. Pictures that a Markdown file links from the web do show.</p>
+<h3 id="sound-and-video">Sound and video</h3>
+<p>Playback is yours to start. Tabterm pauses whatever plays as soon as you can't see it (pane
+hidden, Source or Scratchpad shown, another file opened, a dialog over it, the window
+minimized) and never presses play again. In Quick Look a paused clip starts over from the
+beginning.</p>
+<h2 id="wrap-and-line-numbers">Wrap and line numbers</h2>
+<p>For everything the pane shows as text (plain text, code, logs, piped text, and the Source
+view):</p>
+<div class="table-wrap"><table><thead><tr><th>Switch</th><th>Key (macOS)</th><th>Key (Linux)</th><th>Starts</th></tr></thead><tbody>
+<tr><td><strong>Wrap</strong>: long lines wrap at the pane's width; off, they scroll sideways</td><td><strong>Opt+Cmd+L</strong></td><td><strong>Ctrl+Alt+Shift+L</strong></td><td>on</td></tr>
+<tr><td><strong>Line #</strong>: line numbers down the left</td><td><strong>Opt+Cmd+N</strong></td><td><strong>Ctrl+Alt+Shift+N</strong></td><td>off</td></tr>
+</tbody></table></div>
+<p><img src="images/text-preview.png" alt="Code with line numbers" /></p>
+<p>They are one setting for every file, remembered between runs. Line numbers are never copied
+with the text.</p>
+<h2 id="selecting-copying-right-click">Selecting, copying, right-click</h2>
+<p>Select text with the mouse (drag, double-click a word, triple-click a line, Shift+click to
+extend). Copy with <strong>Cmd+C</strong> while the pane has the keys, or right-click:</p>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Does</th></tr></thead><tbody>
+<tr><td>Copy</td><td>Copies the selection (greyed out with nothing selected)</td></tr>
+<tr><td>Select all</td><td>Selects all the text</td></tr>
+<tr><td>Edit</td><td>Edits the file here, as plain text (below)</td></tr>
+<tr><td>Open in editor</td><td>Opens the file in its <strong>default app</strong> (macOS <code>open</code>, Linux <code>xdg-open</code>)</td></tr>
+<tr><td>Show in Finder (Linux: Show in folder)</td><td>Shows the file in Finder, or opens its folder</td></tr>
+<tr><td>Wrap, Line #</td><td>The two switches</td></tr>
+</tbody></table></div>
+<p>Open, Show and Edit are greyed out for piped input, which has no file. Rendered web pages
+and Quick Look have their own right-click menus.</p>
+<h2 id="editing-a-file-edit-vs-open-in-editor">Editing a file: Edit vs Open in editor</h2>
+<ul>
+<li><strong>Open in editor</strong> hands the file to another app: whatever your system opens it with.</li>
+<li><strong>Edit</strong> edits it as plain text <strong>inside the pane</strong>, without leaving Tabterm.</li>
+</ul>
+<p><img src="images/edit.png" alt="Editing a text file in the pane" /></p>
+<p><strong>Start editing:</strong> click <strong>Edit</strong>, choose it in the right-click menu, or press <strong>Cmd+E</strong>
+(Linux <strong>Ctrl+Shift+E</strong>). It works for any file on this computer whose content is text,
+including Markdown, HTML, XML, JSON and SVG (as their source). The pane takes the keys, so
+nothing you type reaches the shell.</p>
+<p><strong>While editing:</strong> the header says <em>Editing · plain text</em>, with <strong>Save</strong> and <strong>Done</strong>.</p>
+<ul>
+<li><strong>Cmd+S</strong> (Linux <strong>Ctrl+Shift+S</strong>) or <strong>Save</strong> saves. The header then says <em>Saved</em>.</li>
+<li>A <strong>•</strong> after the file's name means unsaved changes.</li>
+<li><strong>Cmd+Z</strong> / <strong>Cmd+Shift+Z</strong> undo and redo (Linux <strong>Ctrl+Z</strong> / <strong>Ctrl+Shift+Z</strong>). Tab types a
+tab. Wrap and Line # work here too. There's no colouring, find or replace yet.</li>
+<li><strong>Done</strong>, <strong>Escape</strong> or <strong>Cmd+E</strong> goes back to the preview.</li>
+</ul>
+<p><strong>Unsaved changes are never lost by accident.</strong> Done, Escape, hiding the pane, opening
+another file, or quitting first asks in the pane: <strong>Save</strong>, <strong>Discard</strong> or <strong>Cancel</strong>
+(Escape cancels).</p>
+<p><strong>If another program changes the file</strong> while you edit: with no unsaved changes, the editor
+simply takes the new version. With unsaved changes, it keeps yours and says the file changed
+on disk; saving then asks <strong>Overwrite</strong> (your text wins) or <strong>Reload</strong> (the disk's wins, your
+changes are dropped).</p>
+<p><strong>Saving is safe:</strong> the file is written in full beside the old one and then swapped in, so a
+failed save leaves the old file as it was and says why. Line endings (Windows CRLF) and a
+byte-order mark are kept; a symbolic link is followed.</p>
+<p><strong>Files it won't edit,</strong> with the reason shown under the header: larger than 5 MB, not
+UTF-8 text, read-only for you, or not a plain file.</p>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/06-preview.md"><code>docs/user/06-preview.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

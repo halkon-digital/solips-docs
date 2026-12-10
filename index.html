@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Welcome to Tabterm · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html" aria-current="page">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="welcome-to-tabterm">Welcome to Tabterm</h1>
+<p>Tabterm is a terminal app for macOS and Linux. You type commands in it, as in Terminal or
+any other terminal. What it adds:</p>
+<ul>
+<li><strong>Tabs down the side.</strong> Every tab is a row in a list on the left, named after what runs in
+it and where (<code>zsh | project</code>). You can also put the tabs on top, like a browser.</li>
+<li><strong>Groups and pins.</strong> Gather tabs into coloured groups you can fold away, and pin the tabs
+you always want at the top.</li>
+<li><strong>Nothing is lost.</strong> Tabs, their folders and their text come back the next time you open
+Tabterm. Closed tabs go to a <em>Recently closed</em> list, where one click brings them back.</li>
+<li><strong>A preview pane.</strong> Show a file next to the terminal: Markdown, web pages, JSON, pictures,
+PDFs, video, code with colours. Edit plain text right there.</li>
+<li><strong>Signs on each tab.</strong> A tab shows when a long command finished (a green check or a red
+mark), when its program rang the bell, and when new output came in while you were away.</li>
+<li><strong>zellij built in.</strong> If you use the zellij terminal multiplexer, each tab can be its own
+zellij session that survives a restart.</li>
+</ul>
+<p><img src="images/window.png" alt="The Tabterm window: tabs on the left, the terminal in the middle, the preview pane on the right" /></p>
+<h2 id="who-this-is-for">Who this is for</h2>
+<ul>
+<li><strong>Testers</strong> who have never used Tabterm: start with <a href="install.html">Install</a>, then the
+<a href="quick-start.html">Quick start</a>, then the <a href="testing-guide.html">Testing guide</a>.</li>
+<li><strong>Everyday users</strong> of a terminal: the <a href="quick-start.html">Quick start</a> and the topic guides.</li>
+<li><strong>Developers</strong> who want to build or change Tabterm: <a href="developer-start.html">Developer start</a>.</li>
+</ul>
+<p>You don't need to know how to program to test Tabterm. You do need to type a few commands,
+and the guides give you each one to copy.</p>
+<h2 id="map-of-the-guides">Map of the guides</h2>
+<div class="table-wrap"><table><thead><tr><th>Guide</th><th>What it covers</th></tr></thead><tbody>
+<tr><td><a href="install.html">Install</a></td><td>Getting Tabterm onto a Mac or a Debian/Ubuntu PC</td></tr>
+<tr><td><a href="quick-start.html">Quick start</a></td><td>Five minutes: tabs, the preview, search, close</td></tr>
+<tr><td><a href="first-run.html">First run</a></td><td>What you see the first time and why</td></tr>
+<tr><td><a href="tabs-and-groups.html">Tabs and groups</a></td><td>Everything about tabs, pins, groups and their signs</td></tr>
+<tr><td><a href="panes.html">The side pane</a></td><td>Showing, docking, floating and maximizing the pane</td></tr>
+<tr><td><a href="preview.html">Preview</a></td><td>Showing and editing files in the pane</td></tr>
+<tr><td><a href="file-picker-and-search.html">File picker and tab search</a></td><td>Finding files and tabs from the keyboard</td></tr>
+<tr><td><a href="shell-integration.html">Shell integration</a></td><td>What your shell must send for the tab signs</td></tr>
+<tr><td><a href="zellij.html">zellij</a></td><td>Tabs that are zellij sessions</td></tr>
+<tr><td><a href="notes-scratchpad.html">Scratchpad</a></td><td>A notepad in the side pane</td></tr>
+<tr><td><a href="copy-paste-links.html">Copy, paste and links</a></td><td>Selecting text, pasting, clicking links</td></tr>
+<tr><td><a href="settings-and-files.html">Settings and files</a></td><td>Where Tabterm keeps things; the logs</td></tr>
+<tr><td><a href="troubleshooting.html">Troubleshooting</a></td><td>Common problems and how to look into them</td></tr>
+<tr><td><a href="testing-guide.html">Testing guide</a></td><td>What to try and how to report a bug</td></tr>
+<tr><td><a href="faq.html">FAQ</a></td><td>Short answers</td></tr>
+<tr><td><a href="developer-start.html">Developer start</a></td><td>Building and testing from source</td></tr>
+</tbody></table></div>
+<p>The reference pages list everything in full, generated from the code:</p>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+</ul>
+<h2 id="a-word-about-keys">A word about keys</h2>
+<p>The guides write macOS keys first and the Linux key after it, for example <strong>Cmd+T</strong>
+(Linux: <strong>Ctrl+Shift+T</strong>). On a Mac, <strong>Opt</strong> is the Option key (⌥). Tabterm never takes a
+plain Ctrl+letter or Alt+letter for itself: those always reach your shell and the programs
+in the tab.</p>
+<h2 id="in-these-docs">In these docs</h2>
+<h3 id="guides">Guides</h3>
+<ul>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h3 id="reference">Reference</h3>
+<p>Generated from Tabterm's source code, so they match this version.</p>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a>: every shortcut, on macOS and on Linux and Windows</li>
+<li><a href="reference/command-line.html">Command line</a>: the <code>tabterm</code> options and the <code>preview</code> command</li>
+<li><a href="reference/environment.html">Environment variables</a>: what Tabterm reads, and what every tab gets</li>
+<li><a href="reference/settings.html">Settings</a>: what Tabterm remembers, where it keeps it, and the values it is built with</li>
+<li><a href="reference/features.html">Features</a>: everything Tabterm does, one line each, each checked by the tests</li>
+<li><a href="reference/preview-types.html">Preview file types</a>: what the preview pane shows, and how</li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a>: the escape sequences Tabterm acts on</li>
+<li><a href="reference/quick-reference.html">Quick reference</a>: the keys and behaviour on one page</li>
+</ul>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/00-welcome.md"><code>docs/user/00-welcome.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>
