@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Environment variables · Tabterm docs</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="../index.html">Welcome to Tabterm</a></li>
+<li><a href="../install.html">Install</a></li>
+<li><a href="../quick-start.html">Quick start</a></li>
+<li><a href="../first-run.html">First run</a></li>
+<li><a href="../tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="../panes.html">The side pane</a></li>
+<li><a href="../preview.html">Preview</a></li>
+<li><a href="../file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="../shell-integration.html">Shell integration</a></li>
+<li><a href="../zellij.html">zellij tabs</a></li>
+<li><a href="../notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="../copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="../settings-and-files.html">Settings and files</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+<li><a href="../testing-guide.html">Testing guide</a></li>
+<li><a href="../faq.html">Questions and answers</a></li>
+<li><a href="../developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="command-line.html">Command line</a></li>
+<li><a href="environment.html" aria-current="page">Environment variables</a></li>
+<li><a href="settings.html">Settings</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a href="preview-types.html">Preview file types</a></li>
+<li><a href="terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="environment-variables">Environment variables</h1>
+<h2 id="read-by-tabterm">Read by Tabterm</h2>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>TABTERM_LOG</code></td><td>How much Tabterm logs: <code>error</code>, <code>warn</code>, <code>info</code> (the default), <code>debug</code>, <code>trace</code> or <code>off</code>. Where the log goes: <a href="quick-reference.html#logs">quick reference</a>.</td></tr>
+<tr><td><code>TABTERM_CONFIG_DIR</code></td><td>The folder Tabterm keeps its session and Scratchpad in, instead of the usual one (<a href="settings.html#where">Settings</a>).</td></tr>
+<tr><td><code>SHELL</code></td><td>The shell a new tab starts, as a login shell (<code>-l</code>); zsh when it isn't set (PowerShell on Windows). zellij tabs start through it too.</td></tr>
+</tbody></table></div>
+<h2 id="set-in-every-tab">Set in every tab</h2>
+<p>Every program in a tab finds these in its environment.</p>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Value</th><th>What it is for</th></tr></thead><tbody>
+<tr><td><code>TERM</code></td><td><code>xterm-256color</code></td><td>The terminal type programs should expect.</td></tr>
+<tr><td><code>COLORTERM</code></td><td><code>truecolor</code></td><td>24-bit colour works.</td></tr>
+<tr><td><code>TERM_PROGRAM</code></td><td><code>Tabterm</code></td><td>Which terminal this is.</td></tr>
+<tr><td><code>TABTERM_TAB</code></td><td>the tab's own tag</td><td>Marks the processes started from the tab, so Tabterm finds the zellij or tmux session running in it.</td></tr>
+<tr><td><code>TABTERM_SOCKET</code></td><td>a socket's path</td><td>Where the <code>preview</code> command reaches the Tabterm that started the tab.</td></tr>
+<tr><td><code>PATH</code></td><td>yours, with a folder first</td><td>The first folder holds the <code>preview</code> command.</td></tr>
+</tbody></table></div>
+
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/logging.rs"><code>src/logging.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/session.rs"><code>src/session.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/terminal.rs"><code>src/terminal.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/ipc.rs"><code>src/ipc.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/mux.rs"><code>src/mux.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

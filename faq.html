@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Questions and answers · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html" aria-current="page">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="questions-and-answers">Questions and answers</h1>
+<p><strong>What is Tabterm, in one line?</strong>
+A terminal app whose tabs sit in a list down the side, with a pane beside it that shows files.
+See <a href="index.html">Welcome</a>.</p>
+<p><strong>Which systems does it run on?</strong>
+macOS 11 or later on Apple silicon, and 64-bit Debian and Ubuntu. There's no release for
+Intel Macs, Windows or ARM Linux yet (<a href="install.html">Install</a>).</p>
+<p><strong>Does it cost anything or need an account?</strong>
+No account. Tabterm runs on your computer and doesn't sign in anywhere.</p>
+<p><strong>Can I split a tab into several terminals?</strong>
+Not in Tabterm itself. Use a zellij tab and split it with zellij
+(<a href="zellij.html">zellij tabs</a>).</p>
+<p><strong>Can I open a second window?</strong>
+No, Tabterm has one window for now. Use tabs and groups instead.</p>
+<p><strong>Where are the settings?</strong>
+There is no settings file or window. The choices Tabterm has are in its menus (right-click an
+empty part of the tab list; with tabs on top, the <strong>▾</strong> at the strip's right end) and are
+saved with your session
+(<a href="settings-and-files.html">Settings and files</a>).</p>
+<p><strong>Can I change the colours, the font or the font size?</strong>
+Not yet. They are built in; the <a href="reference/settings.html">settings reference</a> lists them.</p>
+<p><strong>Can I change the keyboard shortcuts?</strong>
+Not without rebuilding Tabterm from source. The full list is in the
+<a href="reference/keyboard.html">keyboard reference</a>.</p>
+<p><strong>Why does my new tab start zellij?</strong>
+Because zellij 0.46.1 or later is installed, and new tabs use it then unless you choose
+otherwise. To get plain shells, right-click an empty part of the tab list and choose <strong>shell</strong>
+under NEW TABS OPEN AS (<a href="zellij.html#which-kind-a-new-tab-is">zellij tabs</a>).</p>
+<p><strong>Do my programs keep running after I quit?</strong>
+In a plain shell tab, no: quitting ends them. Tabterm brings back the tab, its folder and its
+last output, but not the program. In a zellij tab, yes: the zellij session keeps running and
+the tab reattaches.</p>
+<p><strong>How do I get rid of a name I gave a tab?</strong>
+You can rename it, but not clear it: an empty name keeps the old one. Closing the tab and
+opening a new one in the same folder gives an unnamed tab.</p>
+<p><strong>Why does a tab show a grey ring instead of a green check?</strong>
+Your shell doesn't tell Tabterm whether commands worked. See
+<a href="shell-integration.html">Shell integration</a>.</p>
+<p><strong>Does <code>preview</code> work over ssh?</strong>
+No. <code>preview</code> only works in a tab on the computer running Tabterm. The terminal itself works
+fine over <code>ssh</code>.</p>
+<p><strong>Is it safe to preview a file I don't trust?</strong>
+Previewing never runs code from the file: scripts in HTML and SVG files are blocked and pages
+can't reach the network (<a href="preview.html#safe-by-design">Preview</a>).</p>
+<p><strong>What does Tabterm send over the internet?</strong>
+Nothing of its own. A web address is fetched only when you start it with
+<code>tabterm --preview &lt;address&gt;</code>, pictures linked from a Markdown file you preview are loaded,
+and links you Cmd+click open in your browser.</p>
+<p><strong>What does Tabterm keep about me?</strong>
+Your tabs' folders, names and recent output in <code>session.json</code>, and the Scratchpad in
+<code>notes.txt</code>, both in your own settings folder. The log has file, folder and program names but
+never file contents.</p>
+<p><strong>How do I uninstall it?</strong>
+macOS: drag Tabterm from Applications to the Bin. Linux: <code>sudo apt remove tabterm</code>. To remove
+your tabs and Scratchpad too, delete the settings folder
+(<a href="settings-and-files.html#the-settings-folder">Settings and files</a>).</p>
+<p><strong>Where do I report a bug or ask for a feature?</strong>
+See <a href="testing-guide.html#how-to-report-a-problem">How to report a problem</a>.</p>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/15-faq.md"><code>docs/user/15-faq.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

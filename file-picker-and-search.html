@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>File picker and tab search · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html" aria-current="page">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="file-picker-and-tab-search">File picker and tab search</h1>
+<p>Two lists you drive from the keyboard: the <strong>file picker</strong> finds a file to preview, <strong>tab
+search</strong> finds a tab. While either is open, every key goes to it and none reaches the
+terminal.</p>
+<h2 id="the-file-picker">The file picker</h2>
+<p>Press <strong>Cmd+O</strong> (Linux <strong>Ctrl+Shift+O</strong>), click <strong>Open a file…</strong> in the empty pane, or click
+the <strong>Cmd+O</strong> hint at the top of the pane. A box opens over the terminal, on the current
+tab's folder (your home folder if that isn't known).</p>
+<p><img src="images/picker.png" alt="The file picker" /></p>
+<p>Each row shows a name (folders in blue with a <code>/</code>), its size (files) and how long ago it
+changed (<em>just now</em>, <em>5 min ago</em>, <em>yesterday</em>...). The count at the bottom right says how many
+match of how many were read.</p>
+<h3 id="filtering">Filtering</h3>
+<p>Type to filter. The letters you type must appear in the name <strong>in that order</strong>, not
+necessarily side by side: <code>mrs</code> finds <code>main.rs</code>. The best matches come first: the whole name,
+then names starting with what you typed, then a word inside the name (after <code>.</code>, <code>-</code>, <code>_</code> or a
+space), and so on. The matched letters light up in green.</p>
+<p>Lower-case letters match either case; type a capital letter and the filter becomes
+case-sensitive.</p>
+<p>The filter box is a real text box: select all, copy, cut, paste, undo and redo, word by word,
+Home/End all work.</p>
+<h3 id="keys">Keys</h3>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody>
+<tr><td>↑ / ↓, Ctrl+P / Ctrl+N</td><td>Move up and down (stops at the ends)</td></tr>
+<tr><td>Tab / Shift+Tab</td><td>Move down and up, wrapping round</td></tr>
+<tr><td>Page Up / Page Down</td><td>Move a page</td></tr>
+<tr><td><strong>Enter</strong></td><td>On a file: show it and close the picker. On a folder: go into it</td></tr>
+<tr><td><strong>Shift+Enter</strong></td><td>Show the file and keep the picker open</td></tr>
+<tr><td>→ (at the end of the text) or <code>/</code></td><td>Go into the highlighted folder</td></tr>
+<tr><td>← or Backspace (in an empty box)</td><td>Go up one folder</td></tr>
+<tr><td><code>~</code> (in an empty box)</td><td>Go to your home folder</td></tr>
+<tr><td><code>/</code> (in an empty box)</td><td>Go to the root of the disk</td></tr>
+<tr><td><strong>Cmd+Shift+H</strong> (Linux <strong>Ctrl+Shift+H</strong>), or <strong>Ctrl+H</strong></td><td>Show or hide hidden files (names starting with <code>.</code>)</td></tr>
+<tr><td><strong>Escape</strong></td><td>Close, and put back what the pane showed before</td></tr>
+</tbody></table></div>
+<p>Clicking a row highlights it; double-clicking opens it.</p>
+<h3 id="live-preview">Live preview</h3>
+<p>Rest on a file for a moment (0.15 s) and it shows in the pane, which opens if it was hidden;
+the picker stays open and keeps the keys, so you can browse file after file. Escape puts the
+pane back as it was. Folders don't preview, and nothing previews while you're editing a file
+in the pane.</p>
+<h3 id="big-folders">Big folders</h3>
+<p>Tabterm reads every name in the folder (up to 100,000) in the background. The list shows the
+500 best matches, then <em>…and N more — keep typing to narrow</em>.</p>
+<h2 id="tab-search">Tab search</h2>
+<p>Press <strong>Cmd+Shift+A</strong> (Linux <strong>Ctrl+Shift+A</strong>). A list opens over the top of the tab list
+(under the left end of the strip, with tabs on top), with your current tab highlighted.</p>
+<ul>
+<li>Type to filter by a tab's <strong>name, folder or program</strong>; for zellij tabs also the session's
+name and its panes' commands and folders. Letters match in order, as in the file picker.</li>
+<li>Each row shows the tab's name and folder, with its sign and new-output dot.</li>
+<li>Under <strong>RECENTLY CLOSED</strong>, matching closed tabs are listed too.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody>
+<tr><td>↑ / ↓, Ctrl+P / Ctrl+N</td><td>Move</td></tr>
+<tr><td><strong>Enter</strong></td><td>Go to the tab (reopen it, for a closed one)</td></tr>
+<tr><td><strong>Cmd+W</strong> (Linux <strong>Ctrl+Shift+W</strong>)</td><td>Close the highlighted tab; the list stays open</td></tr>
+<tr><td><strong>Escape</strong>, or Cmd+Shift+A again</td><td>Close the search</td></tr>
+</tbody></table></div>
+<p>Hovering a row shows an <strong>×</strong> that closes that tab. A tab inside a folded group is unfolded
+when you go to it.</p>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/07-file-picker-and-search.md"><code>docs/user/07-file-picker-and-search.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

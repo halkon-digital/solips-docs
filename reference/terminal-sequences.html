@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Terminal sequences · Tabterm docs</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="../index.html">Welcome to Tabterm</a></li>
+<li><a href="../install.html">Install</a></li>
+<li><a href="../quick-start.html">Quick start</a></li>
+<li><a href="../first-run.html">First run</a></li>
+<li><a href="../tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="../panes.html">The side pane</a></li>
+<li><a href="../preview.html">Preview</a></li>
+<li><a href="../file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="../shell-integration.html">Shell integration</a></li>
+<li><a href="../zellij.html">zellij tabs</a></li>
+<li><a href="../notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="../copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="../settings-and-files.html">Settings and files</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+<li><a href="../testing-guide.html">Testing guide</a></li>
+<li><a href="../faq.html">Questions and answers</a></li>
+<li><a href="../developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="command-line.html">Command line</a></li>
+<li><a href="environment.html">Environment variables</a></li>
+<li><a href="settings.html">Settings</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a href="preview-types.html">Preview file types</a></li>
+<li><a href="terminal-sequences.html" aria-current="page">Terminal sequences</a></li>
+<li><a href="quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="terminal-sequences">Terminal sequences</h1>
+<p>Programs talk to the terminal with escape sequences (<code>ESC</code> is byte 27, <code>OSC</code> is <code>ESC ]</code>, <code>CSI</code> is <code>ESC [</code>; an OSC ends with <code>BEL</code> or <code>ESC \</code>). Tabterm is built on alacritty_terminal, which handles the usual xterm sequences; these are the ones Tabterm itself acts on. Each tab tells programs <code>TERM=xterm-256color</code> and <code>COLORTERM=truecolor</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Sequence</th><th>Name</th><th>What Tabterm does</th></tr></thead><tbody>
+<tr><td>OSC 0 / OSC 2</td><td>Window title</td><td>An unnamed tab shows the title the program in front sets (not a shell's own prompt title), else <code>&lt;program&gt; | &lt;folder&gt;</code>.</td></tr>
+<tr><td>OSC 7</td><td>Working folder</td><td>The tab's folder: its title, Duplicate, new tabs and the saved session use it. fish sends it on its own; zellij passes on its focused pane's.</td></tr>
+<tr><td>OSC 8</td><td>Hyperlink</td><td>Cmd+click (Ctrl+click off macOS) opens it: http and https in the browser, a file on this computer in the preview pane. Other schemes are shown, not opened.</td></tr>
+<tr><td>OSC 133 ; A</td><td>Prompt start (shell integration)</td><td>A new prompt begins.</td></tr>
+<tr><td>OSC 133 ; C</td><td>Command start (shell integration)</td><td>A command starts running: the tab shows its running dot.</td></tr>
+<tr><td>OSC 133 ; D ; status</td><td>Command end (shell integration)</td><td>A command ended: in a tab you aren't looking at, a check (status 0) or a red <code>!</code> when it ran 1 s or more; a grey ring when the shell gives no status.</td></tr>
+<tr><td>OSC 7501</td><td>Program status</td><td>A program says it is idle, working, done, blocked on you or failed, and why: the tab shows a mark and its hover card the message. Tabterm answers the <code>?</code> query.</td></tr>
+<tr><td>ESC c</td><td>Full reset (RIS)</td><td>Resets the terminal and forgets the program status records.</td></tr>
+<tr><td>BEL</td><td>Bell</td><td>In a tab you aren't looking at, a bell mark until you look.</td></tr>
+<tr><td>CSI ? 1 h</td><td>Application cursor keys</td><td>Arrow keys, Home and End are sent as <code>ESC O</code> sequences.</td></tr>
+<tr><td>CSI ? 1000 / 1002 / 1003 h</td><td>Mouse reporting</td><td>Clicks, drags and the wheel go to the program. Hold Shift to select text instead.</td></tr>
+<tr><td>CSI ? 1006 h</td><td>SGR mouse encoding</td><td>Mouse reports use the SGR form (<code>ESC [ &lt; b ; x ; y M</code>).</td></tr>
+<tr><td>CSI ? 1004 h</td><td>Focus reporting</td><td>The program is told (<code>ESC [ I</code> / <code>ESC [ O</code>) when its tab is shown or hidden and when the window gains or loses focus.</td></tr>
+<tr><td>CSI ? 1007 h</td><td>Alternate scroll</td><td>On the alternate screen, the wheel sends arrow keys.</td></tr>
+<tr><td>CSI ? 1049 h</td><td>Alternate screen</td><td>Full-screen programs (vim, less). Cmd+K there only empties the screen.</td></tr>
+<tr><td>CSI ? 2004 h</td><td>Bracketed paste</td><td>Pasted text is wrapped in <code>ESC [ 200 ~</code> … <code>ESC [ 201 ~</code>; an end marker inside it is removed.</td></tr>
+</tbody></table></div>
+
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/terminal.rs"><code>src/terminal.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/osc7.rs"><code>src/osc7.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/links.rs"><code>src/links.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/osc133.rs"><code>src/osc133.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/program_status.rs"><code>src/program_status.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/keys.rs"><code>src/keys.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/term_view.rs"><code>src/term_view.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/app.rs"><code>src/app.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

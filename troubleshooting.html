@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Troubleshooting · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="troubleshooting">Troubleshooting</h1>
+<p>Start with the log: it often says what went wrong. See <a href="settings-and-files.html#logs">Logs</a>
+for where to find it. In short:</p>
+<ul>
+<li>macOS: <code>/usr/bin/log show --last 10m --predicate 'subsystem == "com.tabterm.app"'</code>, or
+Console.app searching <code>subsystem:com.tabterm.app</code>.</li>
+<li>Linux: <code>journalctl -t tabterm</code> (or <code>journalctl --user -g tabterm</code>).</li>
+<li>For more detail, start Tabterm with <code>TABTERM_LOG=debug</code> from another terminal.</li>
+</ul>
+<h2 id="installing-and-starting">Installing and starting</h2>
+<p><strong>macOS says Tabterm "can't be opened" or is from an unidentified developer.</strong>
+Tabterm isn't notarised yet. In Applications, right-click Tabterm, choose <strong>Open</strong>, then
+<strong>Open</strong> again. You only need to do this once. See <a href="install.html#macos-apple-silicon">Install</a>.</p>
+<p><strong><code>tabterm: command not found</code> on a Mac.</strong> The app doesn't put <code>tabterm</code> on your <code>PATH</code>. Use
+the full path: <code>/Applications/Tabterm.app/Contents/MacOS/tabterm</code>.</p>
+<p><strong>Tabterm opens with my old tabs and I want a clean start.</strong> See
+<a href="settings-and-files.html#starting-fresh">Starting fresh</a>.</p>
+<p><strong>My tabs didn't come back.</strong> Tabterm restores only what it saved, every 5 seconds and when it
+quit. A Tabterm started with <code>-e</code> saves nothing. If <code>session.json</code> couldn't be read, Tabterm
+started fresh; the log then says <code>no saved session: starting with new tabs</code>.</p>
+<p><strong>My programs didn't come back.</strong> Only a tab's output and folder are restored, not the
+programs that ran in it. Use <a href="zellij.html">zellij tabs</a> for sessions that keep running.</p>
+<h2 id="the-preview-command">The <code>preview</code> command</h2>
+<p><strong><code>preview: not running inside TabTerm (TABTERM_SOCKET is not set)</code></strong>
+You ran <code>preview</code> outside a Tabterm tab (another terminal app, or over <code>ssh</code>). It only works
+in a Tabterm tab.</p>
+<p><strong><code>preview: can't reach TabTerm at …</code></strong>
+The Tabterm that opened this tab is no longer running. Open a new Tabterm tab and run it
+there.</p>
+<p><strong><code>preview: command not found</code></strong> in a Tabterm tab.
+Tabterm puts the folder with <code>preview</code> first on each tab's <code>PATH</code>, but a shell start-up file
+that sets <code>PATH</code> from scratch removes it. Either fix the start-up file to add to <code>PATH</code>
+rather than replace it, or use the full path:</p>
+<ul>
+<li>macOS: <code>~/Library/Caches/tabterm/bin/preview</code></li>
+<li>Linux: <code>~/.cache/tabterm/bin/preview</code></li>
+</ul>
+<p><strong>A web address doesn't work with <code>preview</code>.</strong> <code>preview</code> takes files. Start Tabterm with
+<code>tabterm --preview https://…</code> instead (<a href="preview.html#web-addresses">Preview</a>).</p>
+<h2 id="the-preview-pane">The preview pane</h2>
+<p><strong>A file shows only a card with its name and size.</strong> No viewer could draw it. The card lists,
+under <em>Tried</em>, each way that was tried and why it failed. On Linux there is no Quick Look,
+so documents such as Word or Excel files always end on the card.</p>
+<p><strong>The shortcuts stopped working after I clicked a web page or PDF in the pane.</strong> The page has
+the keyboard. Click the terminal; if that's not enough, hide the pane with its <strong>×</strong>
+(<a href="panes.html#which-part-has-the-keys">The side pane</a>).</p>
+<p><strong>I typed and nothing reached the shell.</strong> The pane has the keys. Click the terminal.</p>
+<h2 id="tab-signs">Tab signs</h2>
+<p><strong>No green ✓ or red ! after commands, only a grey ring.</strong> Your shell doesn't send command
+marks. fish 4 does; zsh and bash need a few lines in their start-up file
+(<a href="shell-integration.html">Shell integration</a>).</p>
+<p><strong>No sign at all after a quick command.</strong> Commands that take under a second never get a sign.</p>
+<p><strong>In a zellij tab, no ✓ after a command that worked.</strong> zellij reports success only for
+commands of 10 seconds or more (<a href="zellij.html#signs-on-a-zellij-tab">zellij tabs</a>).</p>
+<h2 id="zellij">zellij</h2>
+<p><strong>"zellij was not found. Install it (https://zellij.dev) so your login shell finds it, then
+use Reattach."</strong> Install zellij, and make sure your <strong>login</strong> shell's <code>PATH</code> includes it (for
+fish, outside <code>status is-interactive</code> blocks; for zsh, in <code>~/.zprofile</code> or <code>~/.zshenv</code>; for
+bash, in <code>~/.bash_profile</code> or <code>~/.profile</code>). Then press <strong>Reattach</strong>.</p>
+<p><strong>New tabs are shells, but I have zellij.</strong> Tabterm uses zellij by default only from version
+0.46.1. Check with <code>zellij --version</code>. Or choose <strong>zellij session</strong> under NEW TABS OPEN AS
+(right-click an empty part of the tab list).</p>
+<p><strong>I want plain shells, not zellij.</strong> Right-click an empty part of the tab list and choose
+<strong>shell</strong> under NEW TABS OPEN AS.</p>
+<p><strong><code>zellij ls</code> doesn't list Tabterm's sessions.</strong> You probably set <code>ZELLIJ_SOCKET_DIR</code> only for
+interactive shells. Set it for login shells too (<a href="zellij.html#limits">zellij tabs</a>).</p>
+<h2 id="keys">Keys</h2>
+<p><strong>A key does something in Tabterm that I wanted my program to get.</strong> Tabterm takes Ctrl+Tab,
+Ctrl+Shift+Tab and F2 on every system, and Alt+1 to Alt+9 on Linux. Everything else with a
+plain Ctrl or Alt goes to the program. The full list is in the
+<a href="reference/keyboard.html">keyboard reference</a>.</p>
+<p><strong>Ctrl+C / Ctrl+V don't copy and paste on Linux.</strong> In a terminal those belong to the program.
+Use <strong>Ctrl+Shift+C</strong> and <strong>Ctrl+Shift+V</strong> (<a href="copy-paste-links.html">Copy and paste</a>).</p>
+<h2 id="still-stuck">Still stuck</h2>
+<p>Send a report as described in the <a href="testing-guide.html#how-to-report-a-problem">testing guide</a>.</p>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/13-troubleshooting.md"><code>docs/user/13-troubleshooting.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

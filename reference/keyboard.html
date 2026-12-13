@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Keyboard shortcuts · Tabterm docs</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="../index.html">Welcome to Tabterm</a></li>
+<li><a href="../install.html">Install</a></li>
+<li><a href="../quick-start.html">Quick start</a></li>
+<li><a href="../first-run.html">First run</a></li>
+<li><a href="../tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="../panes.html">The side pane</a></li>
+<li><a href="../preview.html">Preview</a></li>
+<li><a href="../file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="../shell-integration.html">Shell integration</a></li>
+<li><a href="../zellij.html">zellij tabs</a></li>
+<li><a href="../notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="../copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="../settings-and-files.html">Settings and files</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+<li><a href="../testing-guide.html">Testing guide</a></li>
+<li><a href="../faq.html">Questions and answers</a></li>
+<li><a href="../developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keyboard.html" aria-current="page">Keyboard shortcuts</a></li>
+<li><a href="command-line.html">Command line</a></li>
+<li><a href="environment.html">Environment variables</a></li>
+<li><a href="settings.html">Settings</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a href="preview-types.html">Preview file types</a></li>
+<li><a href="terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="keyboard-shortcuts">Keyboard shortcuts</h1>
+<p>Tabterm's own keys use <strong>Cmd</strong> on macOS and <strong>Ctrl+Shift</strong> or <strong>Ctrl+Alt+Shift</strong> on Linux and Windows. A plain Ctrl+letter or Alt+letter (Option+letter on macOS, which acts as Meta) always goes to the program in the tab: the shell, zellij, tmux, vim. The exceptions are Tabterm's own boxes (the file picker, tab search and the group editor): while one is open it has the keyboard and takes the usual text-editing keys, and Ctrl+H, Ctrl+P and Ctrl+N as listed below.</p>
+<p>The keys inside the file picker, the group editor and the editor in the preview pane are described in the <a href="quick-reference.html">quick reference</a>.</p>
+<h2 id="tabs">Tabs</h2>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>macOS</th><th>Linux and Windows</th></tr></thead><tbody>
+<tr><td>New tab</td><td><code>Cmd+T</code></td><td><code>Ctrl+Shift+T</code></td></tr>
+<tr><td>Close the tab (it goes to Recently closed); with the preview pane clicked, close the pane</td><td><code>Cmd+W</code> or <code>Shift+Cmd+W</code></td><td><code>Ctrl+Shift+W</code></td></tr>
+<tr><td>Reopen the last closed tab</td><td><code>Shift+Cmd+T</code></td><td><code>Ctrl+Alt+Shift+T</code></td></tr>
+<tr><td>Next tab (wraps; skips tabs hidden in a collapsed group)</td><td><code>Cmd+]</code> or <code>Shift+Cmd+]</code> or <code>Ctrl+Tab</code></td><td><code>Ctrl+Shift+]</code> or <code>Ctrl+Tab</code></td></tr>
+<tr><td>Previous tab (wraps; skips tabs hidden in a collapsed group)</td><td><code>Cmd+[</code> or <code>Shift+Cmd+[</code> or <code>Ctrl+Shift+Tab</code></td><td><code>Ctrl+Shift+[</code> or <code>Ctrl+Shift+Tab</code></td></tr>
+<tr><td>Go to the tab at that place (pinned tabs first)</td><td><code>Cmd+1–8</code></td><td><code>Alt+1–8</code></td></tr>
+<tr><td>Go to the last tab</td><td><code>Cmd+9</code></td><td><code>Alt+9</code></td></tr>
+<tr><td>Rename the tab</td><td><code>F2</code></td><td><code>F2</code></td></tr>
+<tr><td>Duplicate the tab: a new tab below it, in the same folder</td><td><code>Shift+Cmd+D</code></td><td><code>Ctrl+Shift+D</code></td></tr>
+<tr><td>Close every other tab (pinned tabs stay)</td><td><code>Opt+Cmd+W</code></td><td><code>Ctrl+Alt+Shift+W</code></td></tr>
+<tr><td>Move the tab one place up (left, with the tabs on top)</td><td><code>Opt+Shift+Cmd+↑</code> or <code>Opt+Shift+Cmd+←</code></td><td><code>Ctrl+Shift+PageUp</code></td></tr>
+<tr><td>Move the tab one place down (right, with the tabs on top)</td><td><code>Opt+Shift+Cmd+↓</code> or <code>Opt+Shift+Cmd+→</code></td><td><code>Ctrl+Shift+PageDown</code></td></tr>
+<tr><td>Pin or unpin the tab</td><td><code>Opt+Cmd+P</code></td><td><code>Ctrl+Alt+Shift+P</code></td></tr>
+<tr><td>Put the tab in a new group and open the group editor (in a grouped tab: edit its group)</td><td><code>Opt+Cmd+G</code></td><td><code>Ctrl+Alt+Shift+G</code></td></tr>
+<tr><td>Collapse the tab's group, or expand the collapsed group next to it</td><td><code>Opt+Cmd+E</code></td><td><code>Ctrl+Alt+Shift+E</code></td></tr>
+<tr><td>Find a tab by name, folder or program (open and recently closed tabs)</td><td><code>Shift+Cmd+A</code></td><td><code>Ctrl+Shift+A</code></td></tr>
+<tr><td>Go to the next tab whose bell rang or whose command finished</td><td><code>Shift+Cmd+J</code></td><td><code>Ctrl+Shift+J</code></td></tr>
+<tr><td>New zellij-session tab</td><td><code>Opt+Cmd+Z</code></td><td><code>Ctrl+Alt+Shift+Z</code></td></tr>
+<tr><td>New plain shell tab</td><td><code>Opt+Cmd+S</code></td><td><code>Ctrl+Alt+Shift+S</code></td></tr>
+</tbody></table></div>
+<h2 id="tab-bar">Tab bar</h2>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>macOS</th><th>Linux and Windows</th></tr></thead><tbody>
+<tr><td>Tabs on top, or back on the side</td><td><code>Opt+Cmd+B</code></td><td><code>Ctrl+Alt+Shift+B</code></td></tr>
+<tr><td>Collapse the tab bar to icons, or expand it</td><td><code>Cmd+B</code></td><td><code>Ctrl+Shift+B</code></td></tr>
+</tbody></table></div>
+<h2 id="terminal">Terminal</h2>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>macOS</th><th>Linux and Windows</th></tr></thead><tbody>
+<tr><td>Clear the screen and the scrollback</td><td><code>Cmd+K</code></td><td><code>Ctrl+Shift+K</code></td></tr>
+<tr><td>Copy the selection</td><td><code>Cmd+C</code></td><td><code>Ctrl+Shift+C</code></td></tr>
+<tr><td>Paste</td><td><code>Cmd+V</code></td><td><code>Ctrl+Shift+V</code></td></tr>
+<tr><td>Scroll to the top of the history</td><td><code>Shift+Home</code> or <code>Cmd+Home</code></td><td><code>Shift+Home</code></td></tr>
+<tr><td>Scroll to the bottom</td><td><code>Shift+End</code> or <code>Cmd+End</code></td><td><code>Shift+End</code></td></tr>
+<tr><td>Scroll up one page</td><td><code>Shift+PageUp</code></td><td><code>Shift+PageUp</code></td></tr>
+<tr><td>Scroll down one page</td><td><code>Shift+PageDown</code></td><td><code>Shift+PageDown</code></td></tr>
+<tr><td>Go to the start of the line (sends Ctrl+A)</td><td><code>Cmd+←</code></td><td>—</td></tr>
+<tr><td>Go to the end of the line (sends Ctrl+E)</td><td><code>Cmd+→</code></td><td>—</td></tr>
+<tr><td>Send a newline instead of a return</td><td><code>Shift+Enter</code></td><td><code>Shift+Enter</code></td></tr>
+</tbody></table></div>
+<h2 id="preview-pane">Preview pane</h2>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>macOS</th><th>Linux and Windows</th></tr></thead><tbody>
+<tr><td>Show or hide the preview pane</td><td><code>Cmd+P</code></td><td><code>Ctrl+Shift+P</code></td></tr>
+<tr><td>Float the pane over the terminal, or dock it again</td><td><code>Opt+Cmd+F</code></td><td><code>Ctrl+Alt+Shift+F</code></td></tr>
+<tr><td>Maximize the pane, or put it back</td><td><code>Shift+Cmd+Enter</code></td><td><code>Ctrl+Shift+Enter</code></td></tr>
+<tr><td>Word wrap in text previews on or off</td><td><code>Opt+Cmd+L</code></td><td><code>Ctrl+Alt+Shift+L</code></td></tr>
+<tr><td>Line numbers in text previews on or off</td><td><code>Opt+Cmd+N</code></td><td><code>Ctrl+Alt+Shift+N</code></td></tr>
+<tr><td>Edit the previewed file as plain text, or end editing</td><td><code>Cmd+E</code></td><td><code>Ctrl+Shift+E</code></td></tr>
+<tr><td>Save the file being edited</td><td><code>Cmd+S</code></td><td><code>Ctrl+Shift+S</code></td></tr>
+</tbody></table></div>
+<h2 id="file-picker-and-tab-search">File picker and tab search</h2>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>macOS</th><th>Linux and Windows</th></tr></thead><tbody>
+<tr><td>Open the file picker in the tab's folder</td><td><code>Cmd+O</code></td><td><code>Ctrl+Shift+O</code></td></tr>
+<tr><td>In the file picker: show or hide hidden files</td><td><code>Shift+Cmd+H</code> or <code>Ctrl+H</code></td><td><code>Ctrl+Shift+H</code> or <code>Ctrl+H</code></td></tr>
+<tr><td>In the file picker or tab search: move up the list</td><td><code>Ctrl+P</code></td><td><code>Ctrl+P</code></td></tr>
+<tr><td>In the file picker or tab search: move down the list</td><td><code>Ctrl+N</code></td><td><code>Ctrl+N</code></td></tr>
+</tbody></table></div>
+
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/theme.rs"><code>src/theme.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/src/keys.rs"><code>src/keys.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

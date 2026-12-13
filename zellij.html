@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>zellij tabs · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html" aria-current="page">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="zellij-tabs">zellij tabs</h1>
+<p><a href="https://zellij.dev">zellij</a> is a separate program that keeps terminal sessions running in the
+background and splits one terminal into panes. Tabterm can open each tab as its own <strong>zellij
+session</strong>. That gives you two things a plain shell tab can't:</p>
+<ul>
+<li><strong>Split panes</strong> inside a tab (Tabterm itself has no split panes).</li>
+<li><strong>Sessions that outlive Tabterm.</strong> Quit Tabterm, start it again, and each zellij tab
+reattaches to its session with your programs still running.</li>
+</ul>
+<p>zellij is optional. Without it, every tab is a plain shell.</p>
+<h2 id="which-kind-a-new-tab-is">Which kind a new tab is</h2>
+<div class="table-wrap"><table><thead><tr><th>Your choice</th><th>New tabs open as</th></tr></thead><tbody>
+<tr><td>Never chosen (the start)</td><td>A zellij session if zellij <strong>0.46.1 or later</strong> is installed, else a shell</td></tr>
+<tr><td><strong>zellij session</strong></td><td>A zellij session, unless zellij can't be found</td></tr>
+<tr><td><strong>shell</strong></td><td>A shell</td></tr>
+</tbody></table></div>
+<p>To choose, right-click an empty part of the tab list (with tabs on top, open the <strong>▾</strong> at the
+strip's right end) and pick under
+<strong>NEW TABS OPEN AS</strong>. Tabterm remembers the choice.</p>
+<p>The rule covers Cmd+T, <strong>+</strong>, New Tab, New tab below, a new tab in a group, the tab that
+replaces the last one you close, and the first tab of a fresh start. Two exceptions:</p>
+<ul>
+<li><strong>Duplicate</strong> keeps the tab's own kind; a zellij tab's copy gets a new session of its own.</li>
+<li>Restored and reopened tabs keep the kind they had.</li>
+</ul>
+<p>The other kind is always one key away:</p>
+<div class="table-wrap"><table><thead><tr><th>To open</th><th>macOS</th><th>Linux</th></tr></thead><tbody>
+<tr><td>A zellij tab</td><td>Opt+Cmd+Z</td><td>Ctrl+Alt+Shift+Z</td></tr>
+<tr><td>A shell tab</td><td>Opt+Cmd+S</td><td>Ctrl+Alt+Shift+S</td></tr>
+</tbody></table></div>
+<p>Menus offer the kind new tabs don't open as: <strong>New zellij tab</strong> or <strong>New shell tab</strong> in a
+tab's right-click menu, the ▾ menu, the empty-bar menu, and a right-click on <strong>+</strong> / New Tab.</p>
+<h2 id="how-tabterm-finds-zellij">How Tabterm finds zellij</h2>
+<p>At launch Tabterm asks your <strong>login shell</strong> for zellij (<code>command -v zellij</code>, <code>zellij --version</code>
+and <code>zellij ls -n</code>, given up after 8 seconds). So zellij must be on the <code>PATH</code> your login shell
+sets up. A tab opened before the answer comes shows "Starting…" and turns into a shell tab if
+zellij can't be used.</p>
+<p>To install zellij, follow <a href="https://zellij.dev">https://zellij.dev</a>. Then open a new zellij tab (Opt+Cmd+Z).</p>
+<p>The log says which kind each new tab got and why, for example
+<code>new tab: zellij session (zellij 0.46.1 is installed)</code>
+(<a href="settings-and-files.html#logs">Settings and files</a>).</p>
+<h2 id="sessions-and-their-names">Sessions and their names</h2>
+<p>Each zellij tab starts in the active tab's folder and runs, through your login shell:</p>
+<pre><code class="language-sh">zellij attach -c &lt;name&gt; options --show-setup-screen false --show-startup-tips false --show-release-notes false
+</code></pre>
+<p>The options skip zellij's first-run screens; the rest of your own zellij settings still apply.</p>
+<p>The session's name is the folder's last part plus <code>-</code> and four random letters or digits, for
+example <code>projects-4kq9</code>; a tab in your home folder gets <code>home-…</code>. Tabterm never picks a name <code>zellij ls</code>
+already shows. The name is saved with the tab.</p>
+<h2 id="closing-reattaching-and-killing">Closing, reattaching and killing</h2>
+<ul>
+<li><strong>Closing a zellij tab detaches</strong> from the session: it keeps running, nothing is asked, and
+the tab goes to <strong>Recently closed</strong> as "… (zellij <em>name</em>)". Reopening it reattaches.</li>
+<li><strong>When zellij ends inside the tab</strong> (you detach, quit zellij, or the session is killed) the
+tab stays open with a message, "Detached from zellij session <em>name</em>." or "Zellij session
+<em>name</em> ended.", and two buttons: <strong>Reattach</strong> (or press Enter) and <strong>Close tab</strong>.
+<strong>Restart</strong> in the tab's menu reads <strong>Reattach</strong>.</li>
+<li><strong>Kill zellij session…</strong> in the tab's right-click menu (zellij tabs only) asks "Kill this
+zellij session?", then closes the tab, drops it from Recently closed and ends the session
+(<code>zellij delete-session --force &lt;name&gt;</code>).</li>
+</ul>
+<p>When Tabterm starts again, each zellij tab reattaches and a note at the top right of the
+terminal says what happened, for about 8 seconds:</p>
+<div class="table-wrap"><table><thead><tr><th>Note</th><th>Means</th></tr></thead><tbody>
+<tr><td>Reattached to zellij session <em>name</em>.</td><td>The session was still running</td></tr>
+<tr><td>Zellij session <em>name</em> was gone, so a new one was started.</td><td>It had ended; you have a fresh one with the same name</td></tr>
+<tr><td>Resurrected zellij session <em>name</em>: its commands wait behind Press ENTER.</td><td>zellij brought back an ended session; press Enter in the pane to rerun each command</td></tr>
+</tbody></table></div>
+<p>Note: Tabterm doesn't save a zellij tab's screen history; zellij draws its panes again when
+it reattaches.</p>
+<h2 id="pane-details">Pane details</h2>
+<p>With zellij 0.46.1 or later, Tabterm follows each zellij tab's session:</p>
+<ul>
+<li>The tab's <strong>hover card</strong> lists every pane: <code>▸</code> marks the one in front, then its command, its
+folder, and <code>✓</code> or <code>✗ exit N</code> for how its last command ended.</li>
+<li><strong>Tab search</strong> (Shift+Cmd+A) also matches those commands, folders and the session name.</li>
+<li>The tab's folder and program follow the pane in front.</li>
+<li>Renaming a zellij tab or session inside zellij is followed.</li>
+</ul>
+<p>With an older zellij the hover card says "Pane details need zellij 0.46.1 or later."</p>
+<h2 id="signs-on-a-zellij-tab">Signs on a zellij tab</h2>
+<ul>
+<li>
+<p>A <strong>failed command</strong> in a pane you aren't looking at turns the tab red (zellij reports it).</p>
+</li>
+<li>
+<p>A <strong>bell</strong> inside zellij reaches the tab.</p>
+</li>
+<li>
+<p>The green <strong>✓</strong> for a command that worked comes only from zellij, and only for commands
+that ran at least 10 seconds (zellij's <code>done_threshold_secs</code>). To get it for shorter ones,
+add this to zellij's own <code>config.kdl</code>:</p>
+<pre><code class="language-kdl">attention {
+    done_threshold_secs 1
+}
+</code></pre>
+</li>
+<li>
+<p>zellij itself never shows the green running dot.</p>
+</li>
+</ul>
+<h2 id="keys">Keys</h2>
+<p>None of Tabterm's keys are among zellij's default keys, so both work side by side.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>A session that falls off the end of Recently closed (it keeps 20) keeps running until you
+end it in zellij (<code>zellij ls</code>, <code>zellij delete-session &lt;name&gt;</code>).</li>
+<li>csh and tcsh as your login shell are not supported for zellij tabs.</li>
+<li>If you set <code>ZELLIJ_SOCKET_DIR</code> only for interactive shells (for example in fish's
+<code>config.fish</code> outside <code>status is-login</code>), Tabterm's sessions use zellij's default socket
+folder and your own <code>zellij ls</code> won't list them. Set it for login shells too.</li>
+<li>Inside zellij, a relative path you Cmd+click in a pane that isn't in front is looked up
+from the front pane's folder.</li>
+</ul>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/09-zellij.md"><code>docs/user/09-zellij.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Quick start · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html" aria-current="page">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="quick-start">Quick start</h1>
+<p>Five minutes, one step at a time. Keys are written for macOS, with the Linux key after it.</p>
+<h2 id="1-open-tabterm">1. Open Tabterm</h2>
+<p>Open it from Applications (macOS) or your applications menu (Linux). You get one window
+with:</p>
+<ul>
+<li>the <strong>tab list</strong> down the left side, headed <em>TABTERM</em>;</li>
+<li>the <strong>terminal</strong> in the middle, where your shell's prompt waits for you;</li>
+<li>the <strong>side pane</strong> on the right, if you open it (it starts hidden).</li>
+</ul>
+<p><img src="images/window.png" alt="The window: tab list, terminal, preview pane" /></p>
+<p>Type a command, for example <code>ls</code>, and press Enter. It works like any terminal.</p>
+<h2 id="2-open-a-new-tab">2. Open a new tab</h2>
+<p>Press <strong>Cmd+T</strong> (Linux: <strong>Ctrl+Shift+T</strong>), or click <strong>+ New Tab</strong> under the last tab.</p>
+<p>The new tab opens in the same folder as the tab you were in. Its name is made for you from
+what runs in it and where: <code>zsh | project</code> means the zsh shell, in a folder called
+<code>project</code>. Run <code>cd /tmp</code> and watch the name change to <code>zsh | tmp</code> within a second or two.</p>
+<p>If you use zellij, new tabs may open as zellij sessions instead: see
+<a href="first-run.html#zellij-or-a-plain-shell">First run</a>.</p>
+<h2 id="3-switch-between-tabs">3. Switch between tabs</h2>
+<p>Any of these work:</p>
+<ul>
+<li>click a tab;</li>
+<li><strong>Cmd+1</strong> to <strong>Cmd+8</strong> go to that tab, <strong>Cmd+9</strong> to the last one
+(Linux: <strong>Alt+1</strong> to <strong>Alt+9</strong>);</li>
+<li><strong>Ctrl+Tab</strong> and <strong>Ctrl+Shift+Tab</strong> go to the next and previous tab (both systems);</li>
+<li><strong>Cmd+]</strong> and <strong>Cmd+[</strong> too (Linux: <strong>Ctrl+Shift+]</strong> and <strong>Ctrl+Shift+[</strong>).</li>
+</ul>
+<p>To give a tab your own name, double-click it (or press <strong>F2</strong>), type, and press Enter.
+Escape cancels.</p>
+<h2 id="4-show-a-file-in-the-preview-pane">4. Show a file in the preview pane</h2>
+<p>In a tab, go to a folder with a file in it and type:</p>
+<pre><code class="language-sh">preview README.md
+</code></pre>
+<p>(use any file you have: a <code>.md</code>, <code>.json</code>, <code>.png</code>, <code>.pdf</code>, a text file). The side pane opens
+on the right and shows it. Markdown and web pages show <strong>Rendered</strong>; click <strong>Source</strong> to see
+the text behind them. The preview reloads by itself when the file changes.</p>
+<p>Two more ways:</p>
+<ul>
+<li><strong>Cmd+O</strong> (Linux: <strong>Ctrl+Shift+O</strong>) opens a file picker over the terminal. Type a few
+letters of the name, move with the arrow keys (the file shows in the pane as you rest on
+it), and press Enter.</li>
+<li>Drag a file from Finder or your file manager onto the Tabterm window.</li>
+</ul>
+<p><strong>Cmd+P</strong> (Linux: <strong>Ctrl+Shift+P</strong>) shows or hides the pane. Hiding it also closes the file.</p>
+<h2 id="5-find-a-tab-by-searching">5. Find a tab by searching</h2>
+<p>With several tabs open, press <strong>Cmd+Shift+A</strong> (Linux: <strong>Ctrl+Shift+A</strong>). A list opens over
+the tabs. Type part of a tab's name, folder or program, use Up/Down, and press Enter to go
+there. Tabs you closed recently are listed too; Enter reopens one. Escape closes the search.</p>
+<h2 id="6-close-a-tab-and-get-it-back">6. Close a tab, and get it back</h2>
+<p>Press <strong>Cmd+W</strong> (Linux: <strong>Ctrl+Shift+W</strong>), or hover a tab and click its <strong>×</strong>, or click it
+with the middle mouse button.</p>
+<p>If a program is still running in the tab (say <code>top</code>), Tabterm asks first. Otherwise it
+closes at once.</p>
+<p>Closed tabs are never thrown away: they appear under <strong>RECENTLY CLOSED</strong> at the foot of the
+tab list. Click one to bring it back, with its folder and its text, or press
+<strong>Cmd+Shift+T</strong> (Linux: <strong>Ctrl+Alt+Shift+T</strong>) to reopen the last one. Closing your very
+last tab opens a fresh one, so the window never disappears.</p>
+<h2 id="7-quit-and-come-back">7. Quit, and come back</h2>
+<p>Close the window to quit. If a program is still running in a tab, Tabterm lists it and asks
+<strong>Quit anyway</strong>; otherwise it just quits.</p>
+<p>Open Tabterm again: your tabs come back in the same order, in the same folders, with their
+earlier text shown dimmed above a fresh prompt. The programs that were running don't come
+back (a terminal can't restore a running program), but everything you saw does.</p>
+<h2 id="where-next">Where next</h2>
+<ul>
+<li><a href="first-run.html">First run</a>: what Tabterm does the first time, and the zellij choice.</li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a>: pins, groups, the tab signs, dragging.</li>
+<li><a href="preview.html">Preview</a>: every kind of file, editing, wrap and line numbers.</li>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a>: the full list.</li>
+</ul>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/02-quick-start.md"><code>docs/user/02-quick-start.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

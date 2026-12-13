@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Developer start · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html" aria-current="page">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="developer-start">Developer start</h1>
+<p>How to build Tabterm from source, run it, and test a change. The rules for branches, pull
+requests and releases are in
+<a href="https://github.com/halkon-digital/solips/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>; this
+page gets you to a first build.</p>
+<h2 id="1-install-the-tools">1. Install the tools</h2>
+<p><strong>Everywhere:</strong> Rust, through rustup (<a href="https://rustup.rs">https://rustup.rs</a>). Tabterm is a normal Cargo project
+(Rust edition 2021); there is no pinned toolchain file, so the current stable Rust is what to
+use. You also need <code>git</code>, <code>make</code>, and the GitHub <code>gh</code> tool for the private repository.</p>
+<p><strong>macOS:</strong> Apple's Command Line Tools (<code>xcode-select --install</code>).</p>
+<p><strong>Debian or Ubuntu:</strong> the packages CI installs:</p>
+<pre><code class="language-sh">sudo apt install build-essential curl pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev
+</code></pre>
+<h2 id="2-get-the-code">2. Get the code</h2>
+<p>The repository is private; you need access to <code>halkon-digital/solips</code>.</p>
+<pre><code class="language-sh">gh auth login
+gh repo clone halkon-digital/solips
+cd solips
+</code></pre>
+<h2 id="3-build-and-run">3. Build and run</h2>
+<pre><code class="language-sh">make build
+make run
+</code></pre>
+<p><code>make</code> alone (or <code>make help</code>) lists every target. The common ones:</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Runs</th><th>Use it to</th></tr></thead><tbody>
+<tr><td><code>make build</code></td><td><code>cargo build --locked</code></td><td>Build a debug binary, <code>target/debug/tabterm</code></td></tr>
+<tr><td><code>make run ARGS="..."</code></td><td><code>cargo run --locked -- ...</code></td><td>Build and start Tabterm with arguments</td></tr>
+<tr><td><code>make release</code></td><td><code>cargo build --release --locked</code></td><td>Build an optimised binary</td></tr>
+<tr><td><code>make test</code></td><td><code>cargo test --locked</code></td><td>Run the default tests, as CI does</td></tr>
+<tr><td><code>make test-system</code></td><td>adds <code>--features system-tests</code></td><td>Also run tests with real shells, zellij, tmux, fish and sockets</td></tr>
+<tr><td><code>make test-all</code></td><td>adds <code>desktop-tests</code> too</td><td>Also Quick Look, web views and windows; on your Mac only</td></tr>
+<tr><td><code>make lint</code></td><td><code>cargo clippy --locked --all-targets</code></td><td>Lint, as CI does</td></tr>
+<tr><td><code>make package-macos</code></td><td><code>scripts/package-macos.sh</code></td><td>Build the <code>.dmg</code> into <code>dist/</code> (macOS only)</td></tr>
+<tr><td><code>make package-deb</code></td><td><code>cargo deb --locked --output dist/</code></td><td>Build the <code>.deb</code> (Linux only; needs <code>cargo install cargo-deb --version 3.8.0 --locked</code> and <code>dpkg-dev</code>)</td></tr>
+<tr><td><code>make release-steps</code></td><td>prints text</td><td>Explain how CI versions and releases, and the next version</td></tr>
+</tbody></table></div>
+<p><code>make test-system</code> needs zellij, fish 4, tmux, zsh, bash and perl on your <code>PATH</code>; a test fails
+by name when one is missing.</p>
+<p>Two cautions:</p>
+<ul>
+<li><strong>Never run <code>cargo clean</code>.</strong> All worktrees share one build folder; cleaning empties it for
+all of them. There is no <code>make clean</code> on purpose.</li>
+<li><strong><code>make fmt</code> rewrites many files</strong> (the code isn't rustfmt-clean yet). Keep it to its own
+pull request.</li>
+</ul>
+<h2 id="4-run-without-touching-your-real-session">4. Run without touching your real session</h2>
+<p>A Tabterm you build saves to the same settings folder as the one you use every day. To keep
+them apart, give the test run its own folder:</p>
+<pre><code class="language-sh">TABTERM_CONFIG_DIR=/tmp/tt-dev make run
+</code></pre>
+<p>To take a screenshot of a build without showing anything you have open:</p>
+<pre><code class="language-sh">mkdir -p /tmp/tt-shot/home /tmp/tt-shot/cfg
+HOME=/tmp/tt-shot/home TABTERM_CONFIG_DIR=/tmp/tt-shot/cfg target/debug/tabterm --screenshot /tmp/tt-shot/shot.png
+</code></pre>
+<p>A <code>--screenshot</code> run never writes a session, never starts zellij, and opens three plain shell
+tabs and the preview pane when there is no saved session. <code>tabterm --help</code> lists the
+everyday options; the <a href="reference/command-line.html">command-line reference</a> lists all of them,
+including the hidden ones used for screenshots and measurements.</p>
+<p>For more output while you work: <code>TABTERM_LOG=debug make run</code>
+(<a href="settings-and-files.html#logs">Logs</a>).</p>
+<h2 id="5-make-a-change">5. Make a change</h2>
+<p>In short (the full version is in CONTRIBUTING.md):</p>
+<ol>
+<li>
+<p>From your main checkout, make a worktree and branch for the change, under
+<code>.claude/worktrees/</code>:</p>
+<pre><code class="language-sh">git fetch origin
+git worktree add .claude/worktrees/&lt;topic&gt; -b &lt;type&gt;/&lt;topic&gt; origin/main
+</code></pre>
+<p><code>&lt;type&gt;</code> is one of <code>feat</code>, <code>fix</code>, <code>docs</code>, <code>ci</code>, <code>refactor</code>, <code>test</code>, <code>chore</code>.</p>
+</li>
+<li>
+<p>Work there. Stage files by name (<code>git add &lt;file&gt;</code>), not everything.</p>
+</li>
+<li>
+<p>Push and open a pull request against <code>main</code>. The template asks for a summary, the Kaneo
+ticket (<code>TTERM-&lt;n&gt;</code>) and test evidence.</p>
+</li>
+<li>
+<p>CI must pass: clippy and <code>cargo test</code> on macOS (Apple silicon) and Linux (x64).</p>
+</li>
+<li>
+<p>Every merge to <code>main</code> is released automatically, as a patch version unless the pull
+request has the label <code>release:minor</code> or <code>release:major</code>. Nobody edits the version or
+pushes tags by hand.</p>
+</li>
+</ol>
+<p>Remove the worktree and branch after the merge.</p>
+<h2 id="where-to-read-next">Where to read next</h2>
+<ul>
+<li><code>MECHANICS.md</code>: Tabterm's behaviours, each with where it comes from and why. For a
+shorter list, see the <a href="reference/features.html">features reference</a>.</li>
+<li><code>docs/preview-engines.md</code>: how each file kind is previewed and the fallbacks.</li>
+<li><code>src/theme.rs</code>: every built-in value (colours, sizes, timings) and both platforms' keys.</li>
+</ul>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/16-developer-start.md"><code>docs/user/16-developer-start.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

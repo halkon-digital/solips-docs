@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Shell integration · Tabterm docs</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="index.html">Welcome to Tabterm</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="first-run.html">First run</a></li>
+<li><a href="tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="panes.html">The side pane</a></li>
+<li><a href="preview.html">Preview</a></li>
+<li><a href="file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="shell-integration.html" aria-current="page">Shell integration</a></li>
+<li><a href="zellij.html">zellij tabs</a></li>
+<li><a href="notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="settings-and-files.html">Settings and files</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="testing-guide.html">Testing guide</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference/keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="reference/command-line.html">Command line</a></li>
+<li><a href="reference/environment.html">Environment variables</a></li>
+<li><a href="reference/settings.html">Settings</a></li>
+<li><a href="reference/features.html">Features</a></li>
+<li><a href="reference/preview-types.html">Preview file types</a></li>
+<li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="shell-integration">Shell integration</h1>
+<p>Some of what Tabterm shows on a tab works with any shell; some needs your shell to tell
+Tabterm more. This page says which is which, and what to add for zsh and bash.</p>
+<h2 id="what-works-with-any-shell">What works with any shell</h2>
+<p>Nothing to set up for these:</p>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>How Tabterm knows</th></tr></thead><tbody>
+<tr><td>The tab's <strong>folder</strong> (its name, new tabs, the file picker, links)</td><td>Reads the shell's folder every 1.5 seconds</td></tr>
+<tr><td>The <strong>program</strong> in front (<code>vim</code>, <code>top</code>...) and the green <strong>running dot</strong></td><td>Asks the system which program has the terminal</td></tr>
+<tr><td>The <strong>bell</strong> sign and the <strong>new output</strong> dot</td><td>Watches the tab's output</td></tr>
+<tr><td>"Still running" questions when you close a tab or quit</td><td>The program in front isn't the shell</td></tr>
+<tr><td>A grey ring when a long command ended</td><td>The program gave the terminal back to the shell</td></tr>
+</tbody></table></div>
+<h2 id="what-needs-your-shells-help-command-marks">What needs your shell's help: command marks</h2>
+<p>To know <strong>whether a command succeeded</strong> (a green ✓ or a red <strong>!</strong> on the tab, <em>failed, exit 2</em>
+on the hover card), Tabterm needs the shell to mark where each command starts and ends, with
+its exit status. Those marks are the standard <strong>OSC 133</strong> escape codes ("semantic prompts"):</p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Sent</th><th>Means</th></tr></thead><tbody>
+<tr><td><code>ESC ] 133 ; A BEL</code></td><td>before each prompt</td><td>a prompt starts</td></tr>
+<tr><td><code>ESC ] 133 ; C BEL</code></td><td>before a command runs</td><td>the command starts</td></tr>
+<tr><td><code>ESC ] 133 ; D ; &lt;status&gt; BEL</code></td><td>after it ends</td><td>it ended with this exit status</td></tr>
+</tbody></table></div>
+<p>(<code>ST</code>, that is <code>ESC \</code>, works as well as <code>BEL</code> to end each one.)</p>
+<p>Without them, a finished command shows only the grey ring, and Tabterm never guesses
+success from the output. The log records, once per tab, whether its shell sends the marks
+(<a href="settings-and-files.html#logs">Settings and files</a>).</p>
+<h3 id="fish">fish</h3>
+<p><strong>fish 4 sends the marks by itself.</strong> Nothing to do.</p>
+<h3 id="zsh">zsh</h3>
+<p>zsh sends nothing by default. Add this to the end of your <code>~/.zshrc</code>, then open a new tab:</p>
+<pre><code class="language-zsh"># Tabterm command marks (OSC 133) for zsh
+_tabterm_preexec() {
+  _tabterm_ran=1
+  print -n '\e]133;C\a'
+}
+_tabterm_precmd() {
+  local status_code=$?
+  if [[ -n $_tabterm_ran ]]; then
+    print -n "\e]133;D;${status_code}\a"
+    _tabterm_ran=
+  fi
+  print -n '\e]133;A\a'
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook preexec _tabterm_preexec
+add-zsh-hook precmd _tabterm_precmd
+</code></pre>
+<p>This snippet isn't shipped with Tabterm; it is an example that prints the codes above.
+Other terminals' zsh integration scripts that send OSC 133 work too.</p>
+<h3 id="bash">bash</h3>
+<p>bash sends nothing by default. For <strong>bash 4.4 or later</strong> add this to the end of your
+<code>~/.bashrc</code>, then open a new tab:</p>
+<pre><code class="language-bash"># Tabterm command marks (OSC 133) for bash 4.4 or later
+_tabterm_ran=0
+PS0='\e]133;C\a${_tabterm_ran:0:$((_tabterm_ran=1,0))}'
+_tabterm_prompt() {
+  local status_code=$?
+  if [[ $_tabterm_ran == 1 ]]; then
+    printf '\e]133;D;%s\a' "$status_code"
+    _tabterm_ran=0
+  fi
+  printf '\e]133;A\a'
+}
+PROMPT_COMMAND="_tabterm_prompt${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+</code></pre>
+<p>The bash that comes with macOS is 3.2, which lacks <code>PS0</code>; this snippet needs a newer bash
+(for example from Homebrew). Like the zsh one, it is an example, not part of Tabterm.</p>
+<h3 id="check-that-it-works">Check that it works</h3>
+<ol>
+<li>Open a new tab and run <code>sleep 2; false</code>.</li>
+<li>Straight away, switch to another tab.</li>
+<li>About two seconds later the first tab shows a <strong>red circle with !</strong>. Rest the pointer on
+it: the card says the command failed, with exit status 1.</li>
+</ol>
+<p>If you see a grey ring instead, the marks aren't arriving.</p>
+<h2 id="folder-reports-osc-7">Folder reports: OSC 7</h2>
+<p>Programs can also report their folder with <strong>OSC 7</strong> (<code>ESC ] 7 ; file://&lt;host&gt;/&lt;path&gt; BEL</code>).
+When they do, Tabterm takes it at once instead of waiting for its next look. This matters
+mostly <strong>inside zellij</strong>, which reports the folder of the pane you're in: without it the tab
+would keep the folder zellij started in.</p>
+<ul>
+<li>fish 4.3 and later send it at every prompt.</li>
+<li>zellij sends it for the focused pane.</li>
+<li>Only folders on this computer count: a report from another machine (over <code>ssh</code>) or of a
+folder that doesn't exist here is ignored.</li>
+</ul>
+<p>You don't need OSC 7 for a plain shell tab; the folder is still read every 1.5 seconds.</p>
+<h2 id="program-status-osc-7501">Program status: OSC 7501</h2>
+<p>Programs can report their own state (working, done, failed, waiting for you) with the
+Program Status Protocol, OSC 7501. Tabterm shows these as the tab's signs: a program that
+says it's <strong>blocked</strong> shows the amber <strong>?</strong>. zellij 0.46 uses it to report a failed command in
+a pane you aren't looking at. Developers: the details are in <code>MECHANICS.md</code> in the source.</p>
+<h2 id="off-macos-and-linux">Off macOS and Linux</h2>
+<p>On Windows (not released yet) only the bell, new output and running signs work.</p>
+
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/08-shell-integration.md"><code>docs/user/08-shell-integration.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>

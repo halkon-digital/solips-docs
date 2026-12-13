@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tabterm --write-docs">
+<title>Features · Tabterm docs</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html">Tabterm</a>
+<span class="version">0.1.16-pr.47</span>
+<button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation">
+<h2>Guides</h2>
+<ul>
+<li><a href="../index.html">Welcome to Tabterm</a></li>
+<li><a href="../install.html">Install</a></li>
+<li><a href="../quick-start.html">Quick start</a></li>
+<li><a href="../first-run.html">First run</a></li>
+<li><a href="../tabs-and-groups.html">Tabs and groups</a></li>
+<li><a href="../panes.html">The side pane</a></li>
+<li><a href="../preview.html">Preview</a></li>
+<li><a href="../file-picker-and-search.html">File picker and tab search</a></li>
+<li><a href="../shell-integration.html">Shell integration</a></li>
+<li><a href="../zellij.html">zellij tabs</a></li>
+<li><a href="../notes-scratchpad.html">The Scratchpad</a></li>
+<li><a href="../copy-paste-links.html">Copy, paste, scrolling and links</a></li>
+<li><a href="../settings-and-files.html">Settings and files</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+<li><a href="../testing-guide.html">Testing guide</a></li>
+<li><a href="../faq.html">Questions and answers</a></li>
+<li><a href="../developer-start.html">Developer start</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keyboard.html">Keyboard shortcuts</a></li>
+<li><a href="command-line.html">Command line</a></li>
+<li><a href="environment.html">Environment variables</a></li>
+<li><a href="settings.html">Settings</a></li>
+<li><a href="features.html" aria-current="page">Features</a></li>
+<li><a href="preview-types.html">Preview file types</a></li>
+<li><a href="terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="quick-reference.html">Quick reference</a></li>
+</ul>
+</nav>
+<main id="main">
+<h1 id="features">Features</h1>
+<p>Everything Tabterm does beyond a plain terminal, one line each, from its behaviour sheet (<code>mechanics.json</code>), 85 lines. Tabterm's tests check them against the code (all but a few that can't be tested automatically), so the list matches this version. The <a href="../index.html">guides</a> explain them; the <a href="keyboard.html">keyboard shortcuts</a> list every key.</p>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Key or value</th></tr></thead><tbody>
+<tr><td>Cmd+K clears scrollback like macOS Terminal</td><td>yes</td></tr>
+<tr><td>Never lose work when a window or tab is closed</td><td>yes</td></tr>
+<tr><td>File previews markdown/html/xml/json</td><td>yes</td></tr>
+<tr><td>Curl-style URL preview</td><td>yes</td></tr>
+<tr><td>Every preview renders like Quick Look: html, markdown, xml, json, svg, pictures, video, pdf</td><td>yes</td></tr>
+<tr><td>Preview opens on the Rendered view, not Source</td><td>yes</td></tr>
+<tr><td>Preview text read limit</td><td>8388608 bytes</td></tr>
+<tr><td>Preview picture size limit</td><td>67108864 bytes</td></tr>
+<tr><td>Preview web view shown after at most</td><td>3 s</td></tr>
+<tr><td>Preview served byte-range chunk</td><td>8388608 bytes</td></tr>
+<tr><td><code>preview</code> command sends files and piped output from any tab to the pane</td><td>yes</td></tr>
+<tr><td>Preview piped input redrawn at most every</td><td>0.25 s</td></tr>
+<tr><td>Preview piped input size cap</td><td>67108864 bytes</td></tr>
+<tr><td>Every preview tries its engines in turn and falls back to the info card</td><td>yes</td></tr>
+<tr><td>Preview web view failed when nothing started showing within</td><td>10 s</td></tr>
+<tr><td>Preview system previewer list wait</td><td>10 s</td></tr>
+<tr><td>Preview Quick Look draw wait before a screenshot</td><td>2 s</td></tr>
+<tr><td>Preview Quick Look icon-only check wait</td><td>3 s</td></tr>
+<tr><td>Files whose name gives no type are typed from their content: known names (Makefile, LICENSE, Dockerfile...) as coloured text, other recognised content through a hard link named for it, so Quick Look and the web view can show it</td><td>yes</td></tr>
+<tr><td>Sound and video in the preview pause when it leaves sight (pane hidden, Scratchpad or Source shown, another file opened, a dialog over it, window minimized) and stay paused when it comes back</td><td>yes</td></tr>
+<tr><td>Keyboard file picker opens in the tab's folder; the type-a-path box is gone</td><td>Cmd+O (Ctrl+Shift+O off macOS)</td></tr>
+<tr><td>File picker rows listed; past them it says how many more match</td><td>500</td></tr>
+<tr><td>File picker live preview after the highlight rests for</td><td>0.15 s</td></tr>
+<tr><td>Preview clears the opened file when the pane is hidden or closed, and a restart does not bring it back</td><td>yes</td></tr>
+<tr><td>Text previews (plain text, code, logs, piped text, Source views) wrap long lines and show line numbers by switch: header buttons, the text's right-click menu and these keys; two settings for every file, kept in the session; wrap starts on, line numbers off</td><td>Opt+Cmd+L wrap, Opt+Cmd+N line numbers (Ctrl+Alt+Shift+L / Ctrl+Alt+Shift+N off macOS)</td></tr>
+<tr><td>Text previews' right-click menu: Copy (the selection; greyed out with none), Select all, Open in editor (the file's default app) and Show in Finder (Show in folder off macOS), the last two greyed out for piped input; then Wrap and Line #</td><td>Copy, Select all, Open in editor, Show in Finder</td></tr>
+<tr><td>Text previews of files can be edited in the pane as plain text: Edit in the header and the text's right-click menu, or the edit key; the save key saves atomically; unsaved changes (•) are asked about (Save, Discard, Cancel) before Done, Escape, closing the pane, opening another file or quitting, and a change on disk while there are some makes saving ask Overwrite or Reload</td><td>Cmd+E edit, Cmd+S save (Ctrl+Shift+E / Ctrl+Shift+S off macOS)</td></tr>
+<tr><td>Largest file edited in the pane; a larger one, and one not UTF-8 or read-only, is refused with the reason</td><td>5000000 bytes</td></tr>
+<tr><td>Links in the terminal (http and https addresses, files and folders that exist, with :line or :line:col, OSC 8 hyperlinks) open by this click: a web address in the browser, a file in the preview at its line, a folder in the file picker; the key held over one underlines it with a hand and a tooltip naming the real target; a plain click never opens anything, and a program reading the mouse never gets the click</td><td>Cmd+click (Ctrl+click off macOS)</td></tr>
+<tr><td>Terminal links open only http, https and files on this computer; other OSC 8 schemes (mailto, ssh...) are shown in the tooltip but never opened, and a file:// link to another host is no link</td><td>yes</td></tr>
+<tr><td>Longest OSC 8 link address read; a longer one is no link</td><td>2083 bytes</td></tr>
+<tr><td>Longest OSC 8 link id read; a longer one makes the link no link</td><td>250 bytes</td></tr>
+<tr><td>Tab rows mark activity: program running, new output, bell, command finished ok or failed</td><td>yes</td></tr>
+<tr><td>Go to the next tab whose bell rang or command finished</td><td>Cmd+Shift+J (Ctrl+Shift+J off macOS)</td></tr>
+<tr><td>A finished command is marked when it ran at least</td><td>1 s</td></tr>
+<tr><td>Output right after leaving a tab is not new output, for</td><td>0.3 s</td></tr>
+<tr><td>Output right after a tab's shell starts is not new output, until the tab is first shown, for</td><td>5 s</td></tr>
+<tr><td>Only output that changes the text a background tab shows counts as new output (not queries, probes, a hidden cursor or recolouring)</td><td>yes</td></tr>
+<tr><td>After a command starts, who is in front is looked at again this often until the program has the terminal</td><td>0.05 s</td></tr>
+<tr><td>A zellij or tmux client in front counts as the shell for the running and finished marks</td><td>yes</td></tr>
+<tr><td>Programs report their status with OSC 7501 (answered query; needs you, failed, done, working marks on the tab; zellij reports its unseen panes)</td><td>yes</td></tr>
+<tr><td>A tab's folder follows OSC 7 from this computer (zellij's focused pane, fish) over the shell process's unchanged folder, for its title, duplicate, new tab and the saved session</td><td>yes</td></tr>
+<tr><td>A program that turns on focus reporting (DEC mode 1004) hears CSI I / CSI O when its tab is shown or hidden and when the window gains or loses focus</td><td>yes</td></tr>
+<tr><td>A tab can run its own named zellij session, started through the login shell, saved in the session and reattached when Tabterm starts again</td><td>Opt+Cmd+Z (Ctrl+Alt+Shift+Z off macOS)</td></tr>
+<tr><td>Closing a zellij tab detaches it: the session keeps running and the tab goes to Recently closed to reattach; Kill zellij session in the tab menu ends it after asking</td><td>yes</td></tr>
+<tr><td>New tabs open as zellij sessions when zellij 0.46.1 or later is installed, else as shells, quietly; New tabs open as in the ▾ and empty-bar menus switches and is kept; Duplicate keeps the tab's kind, restored tabs keep theirs; this key opens a shell tab</td><td>Opt+Cmd+S (Ctrl+Alt+Shift+S off macOS)</td></tr>
+<tr><td>Longest generated zellij session name</td><td>24 characters</td></tr>
+<tr><td>A zellij check (installed, version, its sessions) is reused for</td><td>3 s</td></tr>
+<tr><td>A zellij tab's note (reattached, started again, resurrected) shows for</td><td>8 s</td></tr>
+<tr><td>A zellij tab's hover card and tab search list its panes (command, folder, how the last command ended) from zellij's own CLI, from this zellij version on</td><td>0.46.1</td></tr>
+<tr><td>Zellij panes are listed again this long after the first event of a burst</td><td>0.12 s</td></tr>
+<tr><td>Tabterm never binds a plain Ctrl+letter or Alt+letter (without Shift or Cmd) on any platform, and Option stays Meta; only its own overlays use Ctrl+H, Ctrl+P and Ctrl+N while open</td><td>yes</td></tr>
+<tr><td>Tabs on top or on the side, switched by shortcut or the tab menu, kept in the session</td><td>Opt+Cmd+B (Ctrl+Alt+Shift+B off macOS)</td></tr>
+<tr><td>Tab chip width with the tabs on top, narrowest</td><td>96 px</td></tr>
+<tr><td>Tab chip width with the tabs on top, widest</td><td>280 px</td></tr>
+<tr><td>Tab bar collapses to icons and expands again, by shortcut, the « / » buttons or the tab menus, kept in the session</td><td>Cmd+B (Ctrl+Shift+B off macOS)</td></tr>
+<tr><td>Collapsed tab bar width</td><td>40 px</td></tr>
+<tr><td>With the tabs on top and collapsed, each tab's icon chip is</td><td>44 px</td></tr>
+<tr><td>Resting the pointer on the collapsed bar shows the whole list over the terminal after</td><td>0.15 s</td></tr>
+<tr><td>The list over the terminal goes this long after the pointer leaves it</td><td>0.3 s</td></tr>
+<tr><td>Dragging the expanded bar's edge in collapses it once the bar would be narrower than</td><td>90 px</td></tr>
+<tr><td>Diagnostics go to stderr and the system log; macOS unified-log subsystem</td><td>com.tabterm.app</td></tr>
+<tr><td>Log level unless TABTERM_LOG says otherwise</td><td>info</td></tr>
+<tr><td>Pinned tabs sit above a divider, stay put while the list scrolls, are left by Close other tabs / Close tabs below, ask before closing and are kept in the session</td><td>Opt+Cmd+P (Ctrl+Alt+Shift+P off macOS)</td></tr>
+<tr><td>Space between the pinned tabs and the list</td><td>9 px</td></tr>
+<tr><td>Tab groups with a name, colour and collapse; closing one keeps it to reopen; kept in the session</td><td>new group Opt+Cmd+G, collapse or expand Opt+Cmd+E (Ctrl+Alt+Shift+G and Ctrl+Alt+Shift+E off macOS)</td></tr>
+<tr><td>Cmd+[ / Cmd+] and Cmd+1-9 skip the tabs of a collapsed group</td><td>yes</td></tr>
+<tr><td>A tab list keeps its length while the pointer is on it, so a group collapsed at its scrolled end stays under the pointer</td><td>yes</td></tr>
+<tr><td>With the tabs on top, a dragged chip takes a wider chip's place only once it would still be under the pointer</td><td>yes</td></tr>
+<tr><td>A tab dragged into a group outlines the group's header in the drop line's colour and thickness</td><td>yes</td></tr>
+<tr><td>Group colours to choose from</td><td>9</td></tr>
+<tr><td>A group's tabs are indented by</td><td>10 px</td></tr>
+<tr><td>Group colour stripe width</td><td>3 px</td></tr>
+<tr><td>Longest group name</td><td>40 characters</td></tr>
+<tr><td>Closed groups listed under the tab list</td><td>3</td></tr>
+<tr><td>Move the active tab one place up or down, stopping at the ends and at the pinned divider; at a group's edge it joins or leaves the group, a collapsed group is passed whole</td><td>Opt+Shift+Cmd+Up / Down, or Left / Right (Ctrl+Shift+PageUp / PageDown off macOS)</td></tr>
+<tr><td>Resting on a tab shows its hover card beside it: name, folder, the program in front and how long it has run, how long the tab is open, the last command's exit status, its processes' memory and its last lines of output; a press, a key, a drag or a resize hides it</td><td>yes</td></tr>
+<tr><td>Hover card delay, shortest (collapsed bar, icon chips)</td><td>0.3 s</td></tr>
+<tr><td>Hover card delay at the default bar width, before the wide-bar extra</td><td>0.8 s</td></tr>
+<tr><td>Hover card delay extra from the default bar width on</td><td>0.5 s</td></tr>
+<tr><td>A hover card shows at once this soon after the last one went</td><td>0.3 s</td></tr>
+<tr><td>Hover card width</td><td>340 px</td></tr>
+<tr><td>Hover card gap from the tab bar</td><td>6 px</td></tr>
+<tr><td>Lines of output on the hover card</td><td>5</td></tr>
+<tr><td>The hover card reads its tab's memory again while it shows, every</td><td>2 s</td></tr>
+</tbody></table></div>
+
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/mechanics.json"><code>mechanics.json</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+</main>
+</div>
+</body>
+</html>
