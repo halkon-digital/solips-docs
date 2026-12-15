@@ -13,7 +13,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="../index.html">Tabterm</a>
-<span class="version">0.1.16-pr.47</span>
+<span class="version">0.1.18</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -52,7 +52,7 @@
 </nav>
 <main id="main">
 <h1 id="features">Features</h1>
-<p>Everything Tabterm does beyond a plain terminal, one line each, from its behaviour sheet (<code>mechanics.json</code>), 85 lines. Tabterm's tests check them against the code (all but a few that can't be tested automatically), so the list matches this version. The <a href="../index.html">guides</a> explain them; the <a href="keyboard.html">keyboard shortcuts</a> list every key.</p>
+<p>Everything Tabterm does beyond a plain terminal, one line each, from its behaviour sheet (<code>mechanics.json</code>), 86 lines. Tabterm's tests check them against the code (all but a few that can't be tested automatically), so the list matches this version. The <a href="../index.html">guides</a> explain them; the <a href="keyboard.html">keyboard shortcuts</a> list every key.</p>
 <div class="table-wrap"><table><thead><tr><th>Feature</th><th>Key or value</th></tr></thead><tbody>
 <tr><td>Cmd+K clears scrollback like macOS Terminal</td><td>yes</td></tr>
 <tr><td>Never lose work when a window or tab is closed</td><td>yes</td></tr>
@@ -95,6 +95,7 @@
 <tr><td>After a command starts, who is in front is looked at again this often until the program has the terminal</td><td>0.05 s</td></tr>
 <tr><td>A zellij or tmux client in front counts as the shell for the running and finished marks</td><td>yes</td></tr>
 <tr><td>Programs report their status with OSC 7501 (answered query; needs you, failed, done, working marks on the tab; zellij reports its unseen panes)</td><td>yes</td></tr>
+<tr><td>The app icon's badge counts the tabs where a program waits for you, else shows one mark while a tab has a finished mark you haven't seen, and clears as those tab marks do (macOS Dock; not yet on Windows and Linux)</td><td>yes</td></tr>
 <tr><td>A tab's folder follows OSC 7 from this computer (zellij's focused pane, fish) over the shell process's unchanged folder, for its title, duplicate, new tab and the saved session</td><td>yes</td></tr>
 <tr><td>A program that turns on focus reporting (DEC mode 1004) hears CSI I / CSI O when its tab is shown or hidden and when the window gains or loses focus</td><td>yes</td></tr>
 <tr><td>A tab can run its own named zellij session, started through the login shell, saved in the session and reattached when Tabterm starts again</td><td>Opt+Cmd+Z (Ctrl+Alt+Shift+Z off macOS)</td></tr>
@@ -141,7 +142,7 @@
 <tr><td>The hover card reads its tab's memory again while it shows, every</td><td>2 s</td></tr>
 </tbody></table></div>
 
-<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/mechanics.json"><code>mechanics.json</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/mechanics.json"><code>mechanics.json</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
 </main>
 </div>
 </body>

@@ -13,7 +13,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.16-pr.47</span>
+<span class="version">0.1.18</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -224,6 +224,17 @@ set-up (<a href="shell-integration.html">Shell integration</a>).</p>
 <p><strong>Cmd+Shift+J</strong> (Linux <strong>Ctrl+Shift+J</strong>) goes to the next tab whose bell rang, whose command
 finished or failed, or whose program is waiting for you. While Tabterm is in the
 background, a bell in any tab bounces its Dock icon once (on Linux the task bar flashes).</p>
+<h3 id="the-dock-icons-badge">The Dock icon's badge</h3>
+<p>On macOS, Tabterm's Dock icon shows a badge, the way Slack and Discord do:</p>
+<div class="table-wrap"><table><thead><tr><th>Badge</th><th>Means</th></tr></thead><tbody>
+<tr><td>a number</td><td>That many tabs have a program waiting for you (the amber <strong>?</strong>)</td></tr>
+<tr><td><strong>•</strong></td><td>No tab is waiting for you, but a command finished or failed in a tab you haven't looked at since (the <strong>✓</strong>, red <strong>!</strong> or grey ring)</td></tr>
+<tr><td>none</td><td>Neither</td></tr>
+</tbody></table></div>
+<p>The bell and the running dot don't show on the Dock icon. The badge goes away as the tab signs
+do: look at the finished tab, or answer the program that waits for you (its sign stays until
+the program says it's done or your shell shows its prompt again). Closing the tab clears it
+too. On Windows and Linux there is no badge yet.</p>
 <h2 id="the-hover-card">The hover card</h2>
 <p>Rest the pointer on a tab and a card appears beside it after a moment:</p>
 <p><img src="images/hover-card.png" alt="A tab&#39;s hover card" /></p>
@@ -255,7 +266,7 @@ collapsed</strong> in the strip's <strong>▾</strong> menu.</li>
 </ul>
 <p>With tabs on top, Cmd+B turns each tab into a small icon chip instead.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/cacf554387e5f1f5f87a9b684d135fe717ad7da1/docs/user/04-tabs-and-groups.md"><code>docs/user/04-tabs-and-groups.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/cacf554387e5f1f5f87a9b684d135fe717ad7da1"><code>cacf554387e5</code></a> · Tabterm 0.1.16-pr.47</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/04-tabs-and-groups.md"><code>docs/user/04-tabs-and-groups.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
 </main>
 </div>
 </body>
