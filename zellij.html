@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="tabterm --write-docs">
 <title>zellij tabs · Tabterm docs</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 </head>
@@ -13,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.18</span>
+<span class="version">0.1.19</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -54,11 +56,14 @@
 <h1 id="zellij-tabs">zellij tabs</h1>
 <p><a href="https://zellij.dev">zellij</a> is a separate program that keeps terminal sessions running in the
 background and splits one terminal into panes. Tabterm can open each tab as its own <strong>zellij
-session</strong>. That gives you two things a plain shell tab can't:</p>
+session</strong>. That gives you:</p>
 <ul>
-<li><strong>Split panes</strong> inside a tab (Tabterm itself has no split panes).</li>
-<li><strong>Sessions that outlive Tabterm.</strong> Quit Tabterm, start it again, and each zellij tab
-reattaches to its session with your programs still running.</li>
+<li><strong>zellij's own panes</strong> inside a tab, with its keys and layouts. (Tabterm splits tabs too,
+with <strong>Cmd+D</strong>: then each pane of a zellij tab is a zellij session of its own. See <em>Split
+panes</em> in <a href="tabs-and-groups.html">Tabs and groups</a>.)</li>
+<li><strong>Sessions that outlive Tabterm</strong>, which a plain shell tab can't give you. Quit Tabterm,
+start it again, and each zellij tab reattaches to its session with your programs still
+running.</li>
 </ul>
 <p>zellij is optional. Without it, every tab is a plain shell.</p>
 <h2 id="which-kind-a-new-tab-is">Which kind a new tab is</h2>
@@ -85,9 +90,14 @@ replaces the last one you close, and the first tab of a fresh start. Two excepti
 tab's right-click menu, the ▾ menu, the empty-bar menu, and a right-click on <strong>+</strong> / New Tab.</p>
 <h2 id="how-tabterm-finds-zellij">How Tabterm finds zellij</h2>
 <p>At launch Tabterm asks your <strong>login shell</strong> for zellij (<code>command -v zellij</code>, <code>zellij --version</code>
-and <code>zellij ls -n</code>, given up after 8 seconds). So zellij must be on the <code>PATH</code> your login shell
-sets up. A tab opened before the answer comes shows "Starting…" and turns into a shell tab if
-zellij can't be used.</p>
+and <code>zellij ls -n</code>). So zellij must be on the <code>PATH</code> your login shell sets up. A tab opened
+before the answer comes shows "Starting…" and turns into a shell tab if zellij can't be used.</p>
+<p><strong>No tab waits more than 500 milliseconds for that answer.</strong> If your login shell takes longer
+to start and answer, Tabterm gives up on it: new tabs open as shells, and zellij tabs you
+already had attach anyway. A login shell with a lot of start-up setup can be that slow, every
+time or when the computer is busy. To get zellij tabs then, choose
+<strong>zellij session</strong> under <strong>NEW TABS OPEN AS</strong>, or open one with Opt+Cmd+Z: those attach even
+when the check gets no answer.</p>
 <p>To install zellij, follow <a href="https://zellij.dev">https://zellij.dev</a>. Then open a new zellij tab (Opt+Cmd+Z).</p>
 <p>The log says which kind each new tab got and why, for example
 <code>new tab: zellij session (zellij 0.46.1 is installed)</code>
@@ -159,6 +169,8 @@ add this to zellij's own <code>config.kdl</code>:</p>
 <li>A session that falls off the end of Recently closed (it keeps 20) keeps running until you
 end it in zellij (<code>zellij ls</code>, <code>zellij delete-session &lt;name&gt;</code>).</li>
 <li>csh and tcsh as your login shell are not supported for zellij tabs.</li>
+<li>A login shell that takes longer than 500 milliseconds to start gets no zellij tabs by
+default (<a href="#how-tabterm-finds-zellij">How Tabterm finds zellij</a>).</li>
 <li>If you set <code>ZELLIJ_SOCKET_DIR</code> only for interactive shells (for example in fish's
 <code>config.fish</code> outside <code>status is-login</code>), Tabterm's sessions use zellij's default socket
 folder and your own <code>zellij ls</code> won't list them. Set it for login shells too.</li>
@@ -166,7 +178,7 @@ folder and your own <code>zellij ls</code> won't list them. Set it for login she
 from the front pane's folder.</li>
 </ul>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/09-zellij.md"><code>docs/user/09-zellij.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/docs/user/09-zellij.md"><code>docs/user/09-zellij.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/98d8982521188b3be572d342594f12def7090ff5"><code>98d898252118</code></a> · Tabterm 0.1.19</footer>
 </main>
 </div>
 </body>

@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="tabterm --write-docs">
 <title>First run · Tabterm docs</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 </head>
@@ -13,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.18</span>
+<span class="version">0.1.19</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -86,9 +88,10 @@ named zellij session (more in <a href="zellij.html">zellij</a>).</p>
 <div class="table-wrap"><table><thead><tr><th>What it finds</th><th>What new tabs open as</th></tr></thead><tbody>
 <tr><td>zellij <strong>0.46.1 or later</strong></td><td>a zellij session</td></tr>
 <tr><td>zellij older than 0.46.1, or no zellij, or the check fails</td><td>your plain shell</td></tr>
+<tr><td>no answer within 500 milliseconds (a slow login shell)</td><td>your plain shell</td></tr>
 </tbody></table></div>
 <p>Nothing is shown when zellij is missing: you simply get shell tabs. While the check is still
-running, a new tab may say <em>Starting…</em> for a moment.</p>
+running, a new tab may say <em>Starting…</em>, for 500 milliseconds at most.</p>
 <p><strong>You can choose.</strong> Right-click the empty part of the tab list (below <strong>+ New Tab</strong>). Under
 <strong>NEW TABS OPEN AS</strong> pick <strong>zellij session</strong> or <strong>shell</strong>. Tabterm remembers your choice from
 then on. If zellij can't be used, the zellij item says why: <em>(zellij not found)</em> or
@@ -120,8 +123,9 @@ line <strong>— restored —</strong>, then a fresh prompt from a new shell.</l
 the tab says <em>— vim was running —</em> instead.</li>
 <li>Programs that were running don't come back: only what they printed.</li>
 <li>The <strong>Recently closed</strong> list and closed groups come back too.</li>
-<li>The side pane comes back open or hidden as you left it, but <strong>empty</strong>: the file it showed
-isn't reopened.</li>
+<li>The side pane comes back open or hidden as you left it, on the page you left it on
+(Preview or Scratchpad). The file it showed isn't reopened: the Preview page starts
+<strong>empty</strong>.</li>
 <li>zellij tabs reattach to their sessions, which kept running meanwhile.</li>
 </ul>
 <h2 id="the-two-keys-worth-learning-first">The two keys worth learning first</h2>
@@ -132,7 +136,7 @@ isn't reopened.</li>
 <p>Everything else is in the <a href="quick-start.html">Quick start</a> and the
 <a href="reference/keyboard.html">keyboard reference</a>.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/03-first-run.md"><code>docs/user/03-first-run.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/docs/user/03-first-run.md"><code>docs/user/03-first-run.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/98d8982521188b3be572d342594f12def7090ff5"><code>98d898252118</code></a> · Tabterm 0.1.19</footer>
 </main>
 </div>
 </body>

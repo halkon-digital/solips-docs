@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="tabterm --write-docs">
 <title>File picker and tab search · Tabterm docs</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 </head>
@@ -13,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.18</span>
+<span class="version">0.1.19</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -76,7 +78,7 @@ Home/End all work.</p>
 <div class="table-wrap"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody>
 <tr><td>↑ / ↓, Ctrl+P / Ctrl+N</td><td>Move up and down (stops at the ends)</td></tr>
 <tr><td>Tab / Shift+Tab</td><td>Move down and up, wrapping round</td></tr>
-<tr><td>Page Up / Page Down</td><td>Move a page</td></tr>
+<tr><td>Page Up / Page Down</td><td>Move 10 rows</td></tr>
 <tr><td><strong>Enter</strong></td><td>On a file: show it and close the picker. On a folder: go into it</td></tr>
 <tr><td><strong>Shift+Enter</strong></td><td>Show the file and keep the picker open</td></tr>
 <tr><td>→ (at the end of the text) or <code>/</code></td><td>Go into the highlighted folder</td></tr>
@@ -84,7 +86,7 @@ Home/End all work.</p>
 <tr><td><code>~</code> (in an empty box)</td><td>Go to your home folder</td></tr>
 <tr><td><code>/</code> (in an empty box)</td><td>Go to the root of the disk</td></tr>
 <tr><td><strong>Cmd+Shift+H</strong> (Linux <strong>Ctrl+Shift+H</strong>), or <strong>Ctrl+H</strong></td><td>Show or hide hidden files (names starting with <code>.</code>)</td></tr>
-<tr><td><strong>Escape</strong></td><td>Close, and put back what the pane showed before</td></tr>
+<tr><td><strong>Escape</strong>, or Cmd+O again</td><td>Close, and put back what the pane showed before</td></tr>
 </tbody></table></div>
 <p>Clicking a row highlights it; double-clicking opens it.</p>
 <h3 id="live-preview">Live preview</h3>
@@ -100,7 +102,9 @@ in the pane.</p>
 (under the left end of the strip, with tabs on top), with your current tab highlighted.</p>
 <ul>
 <li>Type to filter by a tab's <strong>name, folder or program</strong>; for zellij tabs also the session's
-name and its panes' commands and folders. Letters match in order, as in the file picker.</li>
+name and its panes' commands and folders. Letters match in order, as in the file picker,
+but always in either case, capital letters too.</li>
+<li>The search box is a real text box too, with the same editing keys as the file picker's.</li>
 <li>Each row shows the tab's name and folder, with its sign and new-output dot.</li>
 <li>Under <strong>RECENTLY CLOSED</strong>, matching closed tabs are listed too.</li>
 </ul>
@@ -113,7 +117,7 @@ name and its panes' commands and folders. Letters match in order, as in the file
 <p>Hovering a row shows an <strong>×</strong> that closes that tab. A tab inside a folded group is unfolded
 when you go to it.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/07-file-picker-and-search.md"><code>docs/user/07-file-picker-and-search.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/docs/user/07-file-picker-and-search.md"><code>docs/user/07-file-picker-and-search.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/98d8982521188b3be572d342594f12def7090ff5"><code>98d898252118</code></a> · Tabterm 0.1.19</footer>
 </main>
 </div>
 </body>

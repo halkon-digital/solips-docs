@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="tabterm --write-docs">
 <title>Command line · Tabterm docs</title>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../style.css">
 <script src="../theme.js"></script>
 </head>
@@ -13,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="../index.html">Tabterm</a>
-<span class="version">0.1.18</span>
+<span class="version">0.1.19</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -87,7 +89,8 @@ Works in any TabTerm tab, also inside zellij or tmux. Over ssh it does not work 
 <p><code>tabterm --help</code> doesn't list these: they exist for Tabterm's own checks, its screenshots and this documentation.</p>
 <div class="table-wrap"><table><thead><tr><th>Option</th><th>For</th><th>What it does</th></tr></thead><tbody>
 <tr><td><code>--tabs &lt;n&gt;</code></td><td>for measurements</td><td>Open n tabs at start, each running <code>-e</code>'s program.</td></tr>
-<tr><td><code>--frame-stats</code></td><td>for measurements</td><td>Print frame timings to stderr on exit.</td></tr>
+<tr><td><code>--frame-stats</code></td><td>for measurements</td><td>Print frame timings to stderr on exit: every frame's time, the first frame's and the startup's (from the program's start to the end of the first frame's egui pass), and the terminal's share of each frame.</td></tr>
+<tr><td><code>--key-latency &lt;n&gt;</code></td><td>for measurements</td><td>With <code>--frame-stats</code> (which it turns on), type n keys into the first tab, one at a time from 1.5 s after the start, and print the time from each key to the end of the frame that shows its echo.</td></tr>
 <tr><td><code>--socket &lt;path&gt;</code></td><td>for tests</td><td>Listen for the <code>preview</code> command here, and keep the <code>preview</code> link and piped input in folders beside it, instead of the per-user places.</td></tr>
 <tr><td><code>--screenshot-delay &lt;secs&gt;</code></td><td>for tests</td><td>Take the screenshot no sooner than this.</td></tr>
 <tr><td><code>--picker &lt;folder&gt;</code></td><td>for screenshots</td><td>Open the file picker on this folder.</td></tr>
@@ -113,7 +116,7 @@ Works in any TabTerm tab, also inside zellij or tmux. Over ssh it does not work 
 <tr><td><code>--docs-version &lt;version&gt;</code></td><td>with <code>--write-docs</code></td><td>The version the pages name, instead of this program's.</td></tr>
 </tbody></table></div>
 
-<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/src/main.rs"><code>src/main.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/src/preview_cli.rs"><code>src/preview_cli.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/src/main.rs"><code>src/main.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/src/preview_cli.rs"><code>src/preview_cli.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/98d8982521188b3be572d342594f12def7090ff5"><code>98d898252118</code></a> · Tabterm 0.1.19</footer>
 </main>
 </div>
 </body>

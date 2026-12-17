@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="tabterm --write-docs">
 <title>Preview · Tabterm docs</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 </head>
@@ -13,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.18</span>
+<span class="version">0.1.19</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -93,16 +95,16 @@ The <strong>Cmd+O</strong> is clickable.</li>
 <li><strong>Rendered | Source</strong> (for Markdown, HTML, XML, JSON and SVG), then the kind of file and
 its size (and a picture's size in pixels).</li>
 <li>A green line naming what draws the file (<code>built-in</code>, <code>web</code>, <code>Quick Look</code>...), and, when
-one way failed and the next was tried, why. At its right, for text: <strong>Edit</strong>, <strong>Wrap</strong>
-and <strong>Line #</strong>.</li>
+one way failed and the next was tried, why. At its right: <strong>Edit</strong> for any file you can
+edit (below), Rendered or not, and <strong>Wrap</strong> and <strong>Line #</strong> while the pane shows text.</li>
 <li>The file's name.</li>
 </ol>
 <h3 id="how-each-kind-is-shown">How each kind is shown</h3>
 <div class="table-wrap"><table><thead><tr><th>Kind</th><th>Shown by</th><th>Falls back to</th></tr></thead><tbody>
 <tr><td>Text and code</td><td>Tabterm itself, coloured by language</td><td>—</td></tr>
-<tr><td>Pictures (PNG, JPEG, GIF, BMP...)</td><td>Tabterm itself, fitted to the pane</td><td>Quick Look, then the info card</td></tr>
+<tr><td>Pictures (PNG, JPEG, WebP, BMP)</td><td>Tabterm itself, fitted to the pane</td><td>Quick Look, then the info card</td></tr>
 <tr><td>Markdown, HTML, XML, JSON, SVG</td><td>The system's web engine, <strong>Rendered</strong></td><td>Quick Look, then the coloured source</td></tr>
-<tr><td>WebP/AVIF/HEIC, video, PDF</td><td>The web engine</td><td>Quick Look, then the info card</td></tr>
+<tr><td>Other pictures (GIF, TIFF, HEIC/HEIF, AVIF, ICO), video, PDF</td><td>The web engine</td><td>Quick Look, then the info card</td></tr>
 <tr><td>Sound</td><td>Quick Look</td><td>The web engine, then the info card</td></tr>
 <tr><td>Word, Excel, Keynote, archives, fonts...</td><td>Quick Look</td><td>The info card</td></tr>
 </tbody></table></div>
@@ -175,7 +177,7 @@ byte-order mark are kept; a symbolic link is followed.</p>
 <p><strong>Files it won't edit,</strong> with the reason shown under the header: larger than 5 MB, not
 UTF-8 text, read-only for you, or not a plain file.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/06-preview.md"><code>docs/user/06-preview.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/docs/user/06-preview.md"><code>docs/user/06-preview.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/98d8982521188b3be572d342594f12def7090ff5"><code>98d898252118</code></a> · Tabterm 0.1.19</footer>
 </main>
 </div>
 </body>

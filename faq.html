@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="tabterm --write-docs">
 <title>Questions and answers · Tabterm docs</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 </head>
@@ -13,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.18</span>
+<span class="version">0.1.19</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -61,8 +63,10 @@ Intel Macs, Windows or ARM Linux yet (<a href="install.html">Install</a>).</p>
 <p><strong>Does it cost anything or need an account?</strong>
 No account. Tabterm runs on your computer and doesn't sign in anywhere.</p>
 <p><strong>Can I split a tab into several terminals?</strong>
-Not in Tabterm itself. Use a zellij tab and split it with zellij
-(<a href="zellij.html">zellij tabs</a>).</p>
+Yes: <strong>Cmd+D</strong> splits it side by side, <strong>Opt+Shift+Cmd+D</strong> one above the other (Linux
+<strong>Ctrl+Alt+Shift+V</strong> / <strong>Ctrl+Alt+Shift+H</strong>). See <em>Split panes</em> in
+<a href="tabs-and-groups.html">Tabs and groups</a>. A zellij tab can also split itself with zellij's own
+keys (<a href="zellij.html">zellij tabs</a>).</p>
 <p><strong>Can I open a second window?</strong>
 No, Tabterm has one window for now. Use tabs and groups instead.</p>
 <p><strong>Where are the settings?</strong>
@@ -87,8 +91,8 @@ the tab reattaches.</p>
 You can rename it, but not clear it: an empty name keeps the old one. Closing the tab and
 opening a new one in the same folder gives an unnamed tab.</p>
 <p><strong>Why does a tab show a grey ring instead of a green check?</strong>
-Your shell doesn't tell Tabterm whether commands worked. See
-<a href="shell-integration.html">Shell integration</a>.</p>
+Your shell doesn't tell Tabterm whether commands worked. fish, zsh and bash do (Tabterm sets
+zsh and bash up for it); other shells don't. See <a href="shell-integration.html">Shell integration</a>.</p>
 <p><strong>Does <code>preview</code> work over ssh?</strong>
 No. <code>preview</code> only works in a tab on the computer running Tabterm. The terminal itself works
 fine over <code>ssh</code>.</p>
@@ -110,7 +114,7 @@ your tabs and Scratchpad too, delete the settings folder
 <p><strong>Where do I report a bug or ask for a feature?</strong>
 See <a href="testing-guide.html#how-to-report-a-problem">How to report a problem</a>.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/15-faq.md"><code>docs/user/15-faq.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/docs/user/15-faq.md"><code>docs/user/15-faq.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/98d8982521188b3be572d342594f12def7090ff5"><code>98d898252118</code></a> · Tabterm 0.1.19</footer>
 </main>
 </div>
 </body>

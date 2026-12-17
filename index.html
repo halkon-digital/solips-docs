@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="tabterm --write-docs">
 <title>Welcome to Tabterm · Tabterm docs</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 </head>
@@ -13,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.18</span>
+<span class="version">0.1.19</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -64,7 +66,8 @@ Tabterm. Closed tabs go to a <em>Recently closed</em> list, where one click brin
 <li><strong>A preview pane.</strong> Show a file next to the terminal: Markdown, web pages, JSON, pictures,
 PDFs, video, code with colours. Edit plain text right there.</li>
 <li><strong>Signs on each tab.</strong> A tab shows when a long command finished (a green check or a red
-mark), when its program rang the bell, and when new output came in while you were away.</li>
+mark), when its program rang the bell or is waiting for you, and when new output came in
+while you were away. On macOS the Dock icon counts the tabs waiting for you.</li>
 <li><strong>zellij built in.</strong> If you use the zellij terminal multiplexer, each tab can be its own
 zellij session that survives a restart.</li>
 </ul>
@@ -87,7 +90,7 @@ and the guides give you each one to copy.</p>
 <tr><td><a href="panes.html">The side pane</a></td><td>Showing, docking, floating and maximizing the pane</td></tr>
 <tr><td><a href="preview.html">Preview</a></td><td>Showing and editing files in the pane</td></tr>
 <tr><td><a href="file-picker-and-search.html">File picker and tab search</a></td><td>Finding files and tabs from the keyboard</td></tr>
-<tr><td><a href="shell-integration.html">Shell integration</a></td><td>What your shell must send for the tab signs</td></tr>
+<tr><td><a href="shell-integration.html">Shell integration</a></td><td>How fish, zsh and bash tell Tabterm whether a command worked</td></tr>
 <tr><td><a href="zellij.html">zellij</a></td><td>Tabs that are zellij sessions</td></tr>
 <tr><td><a href="notes-scratchpad.html">Scratchpad</a></td><td>A notepad in the side pane</td></tr>
 <tr><td><a href="copy-paste-links.html">Copy, paste and links</a></td><td>Selecting text, pasting, clicking links</td></tr>
@@ -108,7 +111,10 @@ and the guides give you each one to copy.</p>
 <p>The guides write macOS keys first and the Linux key after it, for example <strong>Cmd+T</strong>
 (Linux: <strong>Ctrl+Shift+T</strong>). On a Mac, <strong>Opt</strong> is the Option key (⌥). Tabterm never takes a
 plain Ctrl+letter or Alt+letter for itself: those always reach your shell and the programs
-in the tab.</p>
+in the tab. The only exceptions are while the file picker, tab search or the group editor is
+open, when nothing reaches the shell anyway: on Linux their text boxes take the usual keys
+such as Ctrl+A and Ctrl+V; Ctrl+P and Ctrl+N move in the picker's and tab search's lists; and
+Ctrl+H shows hidden files in the picker.</p>
 <h2 id="in-these-docs">In these docs</h2>
 <h3 id="guides">Guides</h3>
 <ul>
@@ -142,7 +148,7 @@ in the tab.</p>
 <li><a href="reference/quick-reference.html">Quick reference</a>: the keys and behaviour on one page</li>
 </ul>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/00-welcome.md"><code>docs/user/00-welcome.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/docs/user/00-welcome.md"><code>docs/user/00-welcome.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/98d8982521188b3be572d342594f12def7090ff5"><code>98d898252118</code></a> · Tabterm 0.1.19</footer>
 </main>
 </div>
 </body>

@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="tabterm --write-docs">
 <title>Environment variables · Tabterm docs</title>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../style.css">
 <script src="../theme.js"></script>
 </head>
@@ -13,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="../index.html">Tabterm</a>
-<span class="version">0.1.18</span>
+<span class="version">0.1.19</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -56,7 +58,8 @@
 <div class="table-wrap"><table><thead><tr><th>Variable</th><th>What it does</th></tr></thead><tbody>
 <tr><td><code>TABTERM_LOG</code></td><td>How much Tabterm logs: <code>error</code>, <code>warn</code>, <code>info</code> (the default), <code>debug</code>, <code>trace</code> or <code>off</code>. Where the log goes: <a href="quick-reference.html#logs">quick reference</a>.</td></tr>
 <tr><td><code>TABTERM_CONFIG_DIR</code></td><td>The folder Tabterm keeps its session and Scratchpad in, instead of the usual one (<a href="settings.html#where">Settings</a>).</td></tr>
-<tr><td><code>SHELL</code></td><td>The shell a new tab starts, as a login shell (<code>-l</code>); zsh when it isn't set (PowerShell on Windows). zellij tabs start through it too.</td></tr>
+<tr><td><code>SHELL</code></td><td>The shell a new tab starts, as a login shell (<code>-l</code>); zsh when it isn't set (PowerShell on Windows). zellij tabs start through it too. zsh and bash also get Tabterm's command marks (the Shell integration guide).</td></tr>
+<tr><td><code>TABTERM_SHELL_INTEGRATION</code></td><td><code>0</code> (or <code>off</code>, <code>false</code>, <code>no</code>): zsh and bash tabs start without Tabterm's command marks, exactly as before.</td></tr>
 </tbody></table></div>
 <h2 id="set-in-every-tab">Set in every tab</h2>
 <p>Every program in a tab finds these in its environment.</p>
@@ -68,8 +71,17 @@
 <tr><td><code>TABTERM_SOCKET</code></td><td>a socket's path</td><td>Where the <code>preview</code> command reaches the Tabterm that started the tab.</td></tr>
 <tr><td><code>PATH</code></td><td>yours, with a folder first</td><td>The first folder holds the <code>preview</code> command.</td></tr>
 </tbody></table></div>
+<h2 id="set-only-while-zsh-or-bash-starts">Set only while zsh or bash starts</h2>
+<p>So that a zsh or bash tab reads Tabterm's command-mark script as well as all your own start-up files (the Shell integration guide), the shell starts with these. Tabterm's script puts your own values back, and removes its own, before any file of yours runs: nothing started in the tab sees them.</p>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Shell</th><th>Value</th></tr></thead><tbody>
+<tr><td><code>ZDOTDIR</code></td><td>zsh</td><td>Tabterm's folder of scripts; yours (or none) again before your <code>.zshenv</code> runs</td></tr>
+<tr><td><code>TABTERM_ZSH_ZDOTDIR</code></td><td>zsh</td><td>your own <code>ZDOTDIR</code>, when you have one</td></tr>
+<tr><td><code>ENV</code></td><td>bash 4 or later</td><td>Tabterm's script; yours (or none) again before your files run</td></tr>
+<tr><td><code>TABTERM_BASH_ENV</code></td><td>bash 4 or later</td><td>your own <code>ENV</code>, when you have one</td></tr>
+<tr><td><code>TABTERM_BASH_INJECT</code></td><td>bash</td><td>how bash was started: <code>posix</code> or <code>login</code></td></tr>
+</tbody></table></div>
 
-<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/src/logging.rs"><code>src/logging.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/src/session.rs"><code>src/session.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/src/terminal.rs"><code>src/terminal.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/src/ipc.rs"><code>src/ipc.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/src/mux.rs"><code>src/mux.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/src/logging.rs"><code>src/logging.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/src/session.rs"><code>src/session.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/src/terminal.rs"><code>src/terminal.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/src/ipc.rs"><code>src/ipc.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/src/mux.rs"><code>src/mux.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/src/shell_integration.rs"><code>src/shell_integration.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/98d8982521188b3be572d342594f12def7090ff5"><code>98d898252118</code></a> · Tabterm 0.1.19</footer>
 </main>
 </div>
 </body>

@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="tabterm --write-docs">
 <title>Troubleshooting · Tabterm docs</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 </head>
@@ -13,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.18</span>
+<span class="version">0.1.19</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -66,8 +68,9 @@ Tabterm isn't notarised yet. In Applications, right-click Tabterm, choose <stron
 <strong>Open</strong> again. You only need to do this once. See <a href="install.html#macos-apple-silicon">Install</a>.</p>
 <p><strong><code>tabterm: command not found</code> on a Mac.</strong> The app doesn't put <code>tabterm</code> on your <code>PATH</code>. Use
 the full path: <code>/Applications/Tabterm.app/Contents/MacOS/tabterm</code>.</p>
-<p><strong><code>tabterm: no GUI session: can't reach the window server … or LaunchServices …</code></strong> (macOS,
-exit code 69). Tabterm was started somewhere macOS doesn't let it open a window: a sandboxed
+<p><strong><code>tabterm: no GUI session: can't reach …</code></strong> (macOS, exit code 69). The message names what
+it couldn't reach: the window server, LaunchServices, or both. Tabterm was started somewhere
+macOS doesn't let it open a window: a sandboxed
 shell (such as <code>sandbox-exec</code>, or an AI agent's command tool) or a session outside your desktop
 login, such as SSH. It stops before trying, rather than crashing. Start it from the Dock, Finder
 or a terminal in your desktop session. <code>--version</code> and <code>--help</code> still work there.</p>
@@ -105,7 +108,8 @@ the keyboard. Click the terminal; if that's not enough, hide the pane with its <
 <p><strong>I typed and nothing reached the shell.</strong> The pane has the keys. Click the terminal.</p>
 <h2 id="tab-signs">Tab signs</h2>
 <p><strong>No green ✓ or red ! after commands, only a grey ring.</strong> Your shell doesn't send command
-marks. fish 4 does; zsh and bash need a few lines in their start-up file
+marks. fish 4 does by itself, and Tabterm adds them to zsh and bash; other shells don't send
+them. Check that <code>TABTERM_SHELL_INTEGRATION</code> isn't <code>0</code> in Tabterm's environment
 (<a href="shell-integration.html">Shell integration</a>).</p>
 <p><strong>No sign at all after a quick command.</strong> Commands that take under a second never get a sign.</p>
 <p><strong>In a zellij tab, no ✓ after a command that worked.</strong> zellij reports success only for
@@ -116,8 +120,10 @@ use Reattach."</strong> Install zellij, and make sure your <strong>login</strong
 fish, outside <code>status is-interactive</code> blocks; for zsh, in <code>~/.zprofile</code> or <code>~/.zshenv</code>; for
 bash, in <code>~/.bash_profile</code> or <code>~/.profile</code>). Then press <strong>Reattach</strong>.</p>
 <p><strong>New tabs are shells, but I have zellij.</strong> Tabterm uses zellij by default only from version
-0.46.1. Check with <code>zellij --version</code>. Or choose <strong>zellij session</strong> under NEW TABS OPEN AS
-(right-click an empty part of the tab list).</p>
+0.46.1. Check with <code>zellij --version</code>. It also gives up on its zellij check when your login
+shell takes longer than 500 milliseconds to answer, and then opens shells
+(<a href="zellij.html#how-tabterm-finds-zellij">How Tabterm finds zellij</a>). Either way, choose
+<strong>zellij session</strong> under NEW TABS OPEN AS (right-click an empty part of the tab list).</p>
 <p><strong>I want plain shells, not zellij.</strong> Right-click an empty part of the tab list and choose
 <strong>shell</strong> under NEW TABS OPEN AS.</p>
 <p><strong><code>zellij ls</code> doesn't list Tabterm's sessions.</strong> You probably set <code>ZELLIJ_SOCKET_DIR</code> only for
@@ -132,7 +138,7 @@ Use <strong>Ctrl+Shift+C</strong> and <strong>Ctrl+Shift+V</strong> (<a href="co
 <h2 id="still-stuck">Still stuck</h2>
 <p>Send a report as described in the <a href="testing-guide.html#how-to-report-a-problem">testing guide</a>.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/13-troubleshooting.md"><code>docs/user/13-troubleshooting.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/docs/user/13-troubleshooting.md"><code>docs/user/13-troubleshooting.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/98d8982521188b3be572d342594f12def7090ff5"><code>98d898252118</code></a> · Tabterm 0.1.19</footer>
 </main>
 </div>
 </body>
