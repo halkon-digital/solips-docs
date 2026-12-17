@@ -107,7 +107,7 @@ and <strong>replaces it</strong> at the next save. Keep a copy before you edit i
 <h2 id="other-places-tabterm-uses">Other places Tabterm uses</h2>
 <div class="table-wrap"><table><thead><tr><th>Place</th><th>What it is</th></tr></thead><tbody>
 <tr><td><code>&lt;cache&gt;/tabterm/bin/preview</code></td><td>A link to Tabterm itself, put first on each tab's <code>PATH</code> so the <code>preview</code> command works</td></tr>
-<tr><td><code>&lt;cache&gt;/tabterm/pipe-&lt;number&gt;</code>, <code>typed-&lt;number&gt;</code></td><td>Temporary files for piped input and previews (<code>&lt;number&gt;</code> is Tabterm's process id)</td></tr>
+<tr><td><code>&lt;cache&gt;/tabterm/pipe-&lt;number&gt;/</code>, <code>typed-&lt;number&gt;/</code></td><td>Folders of temporary files for piped input and previews (<code>&lt;number&gt;</code> is Tabterm's process id)</td></tr>
 <tr><td><code>$TMPDIR/tabterm-&lt;uid&gt;/preview.sock</code></td><td>The socket the <code>preview</code> command talks to (falls back to <code>/tmp/tabterm-&lt;uid&gt;/</code> when the path would be too long)</td></tr>
 </tbody></table></div>
 <p><code>&lt;cache&gt;</code> is <code>~/Library/Caches</code> on macOS and <code>~/.cache</code> on Linux. A second Tabterm running at
@@ -143,7 +143,7 @@ zsh, which has its own <code>log</code> command.</p>
 </code></pre>
 <p>(On macOS use the full path shown above.)</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/12-settings-and-files.md"><code>docs/user/12-settings-and-files.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/5716dad3aa92291f94ee6362b54620c9b1fb04f0/docs/user/12-settings-and-files.md"><code>docs/user/12-settings-and-files.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/5716dad3aa92291f94ee6362b54620c9b1fb04f0"><code>5716dad3aa92</code></a> · Tabterm 0.1.18</footer>
 </main>
 </div>
 </body>

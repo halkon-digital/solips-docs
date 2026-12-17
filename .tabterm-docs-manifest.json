@@ -2,7 +2,7 @@
   "generator": "tabterm --write-docs (src/docs.rs)",
   "format": 1,
   "version": "0.1.18",
-  "commit": "ccdb6a773026ecf920220514a47c571f73bbebf3",
+  "commit": "5716dad3aa92291f94ee6362b54620c9b1fb04f0",
   "files": [
     ".nojekyll",
     "copy-paste-links.html",

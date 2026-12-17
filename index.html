@@ -64,7 +64,8 @@ Tabterm. Closed tabs go to a <em>Recently closed</em> list, where one click brin
 <li><strong>A preview pane.</strong> Show a file next to the terminal: Markdown, web pages, JSON, pictures,
 PDFs, video, code with colours. Edit plain text right there.</li>
 <li><strong>Signs on each tab.</strong> A tab shows when a long command finished (a green check or a red
-mark), when its program rang the bell, and when new output came in while you were away.</li>
+mark), when its program rang the bell or is waiting for you, and when new output came in
+while you were away. On macOS the Dock icon counts the tabs waiting for you.</li>
 <li><strong>zellij built in.</strong> If you use the zellij terminal multiplexer, each tab can be its own
 zellij session that survives a restart.</li>
 </ul>
@@ -108,7 +109,10 @@ and the guides give you each one to copy.</p>
 <p>The guides write macOS keys first and the Linux key after it, for example <strong>Cmd+T</strong>
 (Linux: <strong>Ctrl+Shift+T</strong>). On a Mac, <strong>Opt</strong> is the Option key (⌥). Tabterm never takes a
 plain Ctrl+letter or Alt+letter for itself: those always reach your shell and the programs
-in the tab.</p>
+in the tab. The only exceptions are while the file picker, tab search or the group editor is
+open, when nothing reaches the shell anyway: on Linux their text boxes take the usual keys
+such as Ctrl+A and Ctrl+V; Ctrl+P and Ctrl+N move in the picker's and tab search's lists; and
+Ctrl+H shows hidden files in the picker.</p>
 <h2 id="in-these-docs">In these docs</h2>
 <h3 id="guides">Guides</h3>
 <ul>
@@ -142,7 +146,7 @@ in the tab.</p>
 <li><a href="reference/quick-reference.html">Quick reference</a>: the keys and behaviour on one page</li>
 </ul>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/00-welcome.md"><code>docs/user/00-welcome.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/5716dad3aa92291f94ee6362b54620c9b1fb04f0/docs/user/00-welcome.md"><code>docs/user/00-welcome.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/5716dad3aa92291f94ee6362b54620c9b1fb04f0"><code>5716dad3aa92</code></a> · Tabterm 0.1.18</footer>
 </main>
 </div>
 </body>

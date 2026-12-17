@@ -52,7 +52,7 @@
 </nav>
 <main id="main">
 <h1 id="features">Features</h1>
-<p>Everything Tabterm does beyond a plain terminal, one line each, from its behaviour sheet (<code>mechanics.json</code>), 86 lines. Tabterm's tests check them against the code (all but a few that can't be tested automatically), so the list matches this version. The <a href="../index.html">guides</a> explain them; the <a href="keyboard.html">keyboard shortcuts</a> list every key.</p>
+<p>Everything Tabterm does beyond a plain terminal, one line each, from its behaviour sheet (<code>mechanics.json</code>), 94 lines. Tabterm's tests check them against the code (all but a few that can't be tested automatically), so the list matches this version. The <a href="../index.html">guides</a> explain them; the <a href="keyboard.html">keyboard shortcuts</a> list every key.</p>
 <div class="table-wrap"><table><thead><tr><th>Feature</th><th>Key or value</th></tr></thead><tbody>
 <tr><td>Cmd+K clears scrollback like macOS Terminal</td><td>yes</td></tr>
 <tr><td>Never lose work when a window or tab is closed</td><td>yes</td></tr>
@@ -125,6 +125,7 @@
 <tr><td>A tab list keeps its length while the pointer is on it, so a group collapsed at its scrolled end stays under the pointer</td><td>yes</td></tr>
 <tr><td>With the tabs on top, a dragged chip takes a wider chip's place only once it would still be under the pointer</td><td>yes</td></tr>
 <tr><td>A tab dragged into a group outlines the group's header in the drop line's colour and thickness</td><td>yes</td></tr>
+<tr><td>Dragging a group's header moves the whole group, its tabs in their order, past tabs and past other groups whole, never into the pinned tabs; it shows the header's ghost and the drop line, and the new order is kept in the session</td><td>yes</td></tr>
 <tr><td>Group colours to choose from</td><td>9</td></tr>
 <tr><td>A group's tabs are indented by</td><td>10 px</td></tr>
 <tr><td>Group colour stripe width</td><td>3 px</td></tr>
@@ -140,9 +141,16 @@
 <tr><td>Hover card gap from the tab bar</td><td>6 px</td></tr>
 <tr><td>Lines of output on the hover card</td><td>5</td></tr>
 <tr><td>The hover card reads its tab's memory again while it shows, every</td><td>2 s</td></tr>
+<tr><td>A tab splits into panes, each its own terminal of the focused pane's kind (a new zellij session or a shell) in its folder: side by side or stacked, nested, the dividers dragged to resize, the panes without the keys dimmed; kept in the session and in Recently closed</td><td>Cmd+D side by side, Opt+Shift+Cmd+D stacked (Ctrl+Alt+Shift+V and Ctrl+Alt+Shift+H off macOS)</td></tr>
+<tr><td>Cmd+] / Cmd+[ and the other next and previous keys walk every pane of every tab that shows, tabs in order and each tab's panes in reading order, wrapping; backwards into a split tab lands on its last pane; a maximized tab is one stop</td><td>yes</td></tr>
+<tr><td>Go to the split pane beside the focused one, the one sharing the most of its edge; nothing at the tab's edge</td><td>Opt+Cmd+arrows (Ctrl+Shift+arrows off macOS)</td></tr>
+<tr><td>The focused split pane fills the tab, and the same key shows the split again</td><td>Opt+Cmd+Enter (Ctrl+Alt+Shift+Enter off macOS)</td></tr>
+<tr><td>Cmd+W closes the focused split pane (asking first when a program runs in it), and the tab with its last pane; the tab's × and its menu close the whole tab</td><td>yes</td></tr>
+<tr><td>Least width or height a dragged split divider leaves a pane</td><td>60 px</td></tr>
+<tr><td>A split tab's badge and new-output dot are its panes' together, most urgent first; the app icon counts it once and sees a finish under another pane's bell</td><td>yes</td></tr>
 </tbody></table></div>
 
-<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/mechanics.json"><code>mechanics.json</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/5716dad3aa92291f94ee6362b54620c9b1fb04f0/mechanics.json"><code>mechanics.json</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/5716dad3aa92291f94ee6362b54620c9b1fb04f0"><code>5716dad3aa92</code></a> · Tabterm 0.1.18</footer>
 </main>
 </div>
 </body>

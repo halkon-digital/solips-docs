@@ -83,16 +83,19 @@ make run
 <tr><td><code>make test-system</code></td><td>adds <code>--features system-tests</code></td><td>Also run tests with real shells, zellij, tmux, fish and sockets</td></tr>
 <tr><td><code>make test-all</code></td><td>adds <code>desktop-tests</code> too</td><td>Also Quick Look, web views and windows; on your Mac only</td></tr>
 <tr><td><code>make lint</code></td><td><code>cargo clippy --locked --all-targets</code></td><td>Lint, as CI does</td></tr>
+<tr><td><code>make docs DOCS_PATH=&lt;folder&gt;</code></td><td><code>tabterm --write-docs &lt;folder&gt;</code></td><td>Build this documentation site into a folder, as CI does; a broken link fails it</td></tr>
 <tr><td><code>make package-macos</code></td><td><code>scripts/package-macos.sh</code></td><td>Build the <code>.dmg</code> into <code>dist/</code> (macOS only)</td></tr>
 <tr><td><code>make package-deb</code></td><td><code>cargo deb --locked --output dist/</code></td><td>Build the <code>.deb</code> (Linux only; needs <code>cargo install cargo-deb --version 3.8.0 --locked</code> and <code>dpkg-dev</code>)</td></tr>
+<tr><td><code>make icons</code></td><td><code>scripts/icons.py generate</code></td><td>Remake the app icon's Linux and Windows sizes (also the running window's icon) after replacing <code>assets/icon/tabterm.png</code> (macOS only)</td></tr>
 <tr><td><code>make release-steps</code></td><td>prints text</td><td>Explain how CI versions and releases, and the next version</td></tr>
 </tbody></table></div>
 <p><code>make test-system</code> needs zellij, fish 4, tmux, zsh, bash and perl on your <code>PATH</code>; a test fails
 by name when one is missing.</p>
 <p>Two cautions:</p>
 <ul>
-<li><strong>Never run <code>cargo clean</code>.</strong> All worktrees share one build folder; cleaning empties it for
-all of them. There is no <code>make clean</code> on purpose.</li>
+<li><strong>Never run <code>cargo clean</code>.</strong> All worktrees share one build folder (the <code>build-dir</code> in your
+own <code>~/.cargo/config.toml</code>, as CONTRIBUTING.md says); cleaning empties it for all of them.
+There is no <code>make clean</code> on purpose.</li>
 <li><strong><code>make fmt</code> rewrites many files</strong> (the code isn't rustfmt-clean yet). Keep it to its own
 pull request.</li>
 </ul>
@@ -147,7 +150,7 @@ shorter list, see the <a href="reference/features.html">features reference</a>.<
 <li><code>src/theme.rs</code>: every built-in value (colours, sizes, timings) and both platforms' keys.</li>
 </ul>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/16-developer-start.md"><code>docs/user/16-developer-start.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/5716dad3aa92291f94ee6362b54620c9b1fb04f0/docs/user/16-developer-start.md"><code>docs/user/16-developer-start.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/5716dad3aa92291f94ee6362b54620c9b1fb04f0"><code>5716dad3aa92</code></a> · Tabterm 0.1.18</footer>
 </main>
 </div>
 </body>

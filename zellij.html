@@ -54,11 +54,14 @@
 <h1 id="zellij-tabs">zellij tabs</h1>
 <p><a href="https://zellij.dev">zellij</a> is a separate program that keeps terminal sessions running in the
 background and splits one terminal into panes. Tabterm can open each tab as its own <strong>zellij
-session</strong>. That gives you two things a plain shell tab can't:</p>
+session</strong>. That gives you:</p>
 <ul>
-<li><strong>Split panes</strong> inside a tab (Tabterm itself has no split panes).</li>
-<li><strong>Sessions that outlive Tabterm.</strong> Quit Tabterm, start it again, and each zellij tab
-reattaches to its session with your programs still running.</li>
+<li><strong>zellij's own panes</strong> inside a tab, with its keys and layouts. (Tabterm splits tabs too,
+with <strong>Cmd+D</strong>: then each pane of a zellij tab is a zellij session of its own. See <em>Split
+panes</em> in <a href="tabs-and-groups.html">Tabs and groups</a>.)</li>
+<li><strong>Sessions that outlive Tabterm</strong>, which a plain shell tab can't give you. Quit Tabterm,
+start it again, and each zellij tab reattaches to its session with your programs still
+running.</li>
 </ul>
 <p>zellij is optional. Without it, every tab is a plain shell.</p>
 <h2 id="which-kind-a-new-tab-is">Which kind a new tab is</h2>
@@ -166,7 +169,7 @@ folder and your own <code>zellij ls</code> won't list them. Set it for login she
 from the front pane's folder.</li>
 </ul>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/09-zellij.md"><code>docs/user/09-zellij.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/5716dad3aa92291f94ee6362b54620c9b1fb04f0/docs/user/09-zellij.md"><code>docs/user/09-zellij.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/5716dad3aa92291f94ee6362b54620c9b1fb04f0"><code>5716dad3aa92</code></a> · Tabterm 0.1.18</footer>
 </main>
 </div>
 </body>

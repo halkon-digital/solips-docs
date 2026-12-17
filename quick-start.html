@@ -103,18 +103,20 @@ there. Tabs you closed recently are listed too; Enter reopens one. Escape closes
 <h2 id="6-close-a-tab-and-get-it-back">6. Close a tab, and get it back</h2>
 <p>Press <strong>Cmd+W</strong> (Linux: <strong>Ctrl+Shift+W</strong>), or hover a tab and click its <strong>×</strong>, or click it
 with the middle mouse button.</p>
-<p>If a program is still running in the tab (say <code>top</code>), Tabterm asks first. Otherwise it
-closes at once.</p>
-<p>Closed tabs are never thrown away: they appear under <strong>RECENTLY CLOSED</strong> at the foot of the
-tab list. Click one to bring it back, with its folder and its text, or press
+<p>If a program is still running in the tab (say <code>top</code>), Tabterm asks first, and it always asks
+before closing a pinned tab. Otherwise it closes at once.</p>
+<p>Closed tabs appear under <strong>RECENTLY CLOSED</strong> at the foot of the tab list (Tabterm keeps the
+newest 20). Click one to bring it back, with its folder and its text, or press
 <strong>Cmd+Shift+T</strong> (Linux: <strong>Ctrl+Alt+Shift+T</strong>) to reopen the last one. Closing your very
 last tab opens a fresh one, so the window never disappears.</p>
 <h2 id="7-quit-and-come-back">7. Quit, and come back</h2>
 <p>Close the window to quit. If a program is still running in a tab, Tabterm lists it and asks
-<strong>Quit anyway</strong>; otherwise it just quits.</p>
+<strong>Quit anyway</strong>. If you have unsaved changes to a file you're editing in the pane, it asks you
+to save or discard them first. Otherwise it just quits.</p>
 <p>Open Tabterm again: your tabs come back in the same order, in the same folders, with their
 earlier text shown dimmed above a fresh prompt. The programs that were running don't come
-back (a terminal can't restore a running program), but everything you saw does.</p>
+back (a terminal can't restore a running program), but everything you saw does. zellij tabs
+are the exception: they reattach to their sessions, which kept running.</p>
 <h2 id="where-next">Where next</h2>
 <ul>
 <li><a href="first-run.html">First run</a>: what Tabterm does the first time, and the zellij choice.</li>
@@ -123,7 +125,7 @@ back (a terminal can't restore a running program), but everything you saw does.<
 <li><a href="reference/keyboard.html">Keyboard shortcuts</a>: the full list.</li>
 </ul>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/02-quick-start.md"><code>docs/user/02-quick-start.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/5716dad3aa92291f94ee6362b54620c9b1fb04f0/docs/user/02-quick-start.md"><code>docs/user/02-quick-start.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/5716dad3aa92291f94ee6362b54620c9b1fb04f0"><code>5716dad3aa92</code></a> · Tabterm 0.1.18</footer>
 </main>
 </div>
 </body>

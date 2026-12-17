@@ -57,10 +57,10 @@
 <h2 id="tabs">Tabs</h2>
 <div class="table-wrap"><table><thead><tr><th>Action</th><th>macOS</th><th>Linux and Windows</th></tr></thead><tbody>
 <tr><td>New tab</td><td><code>Cmd+T</code></td><td><code>Ctrl+Shift+T</code></td></tr>
-<tr><td>Close the tab (it goes to Recently closed); with the preview pane clicked, close the pane</td><td><code>Cmd+W</code> or <code>Shift+Cmd+W</code></td><td><code>Ctrl+Shift+W</code></td></tr>
+<tr><td>Close the split pane, or the tab with its last pane (it goes to Recently closed); with the preview pane clicked, close the preview pane</td><td><code>Cmd+W</code> or <code>Shift+Cmd+W</code></td><td><code>Ctrl+Shift+W</code></td></tr>
 <tr><td>Reopen the last closed tab</td><td><code>Shift+Cmd+T</code></td><td><code>Ctrl+Alt+Shift+T</code></td></tr>
-<tr><td>Next tab (wraps; skips tabs hidden in a collapsed group)</td><td><code>Cmd+]</code> or <code>Shift+Cmd+]</code> or <code>Ctrl+Tab</code></td><td><code>Ctrl+Shift+]</code> or <code>Ctrl+Tab</code></td></tr>
-<tr><td>Previous tab (wraps; skips tabs hidden in a collapsed group)</td><td><code>Cmd+[</code> or <code>Shift+Cmd+[</code> or <code>Ctrl+Shift+Tab</code></td><td><code>Ctrl+Shift+[</code> or <code>Ctrl+Shift+Tab</code></td></tr>
+<tr><td>Next tab or split pane: every pane of every tab in turn (wraps; skips tabs hidden in a collapsed group)</td><td><code>Cmd+]</code> or <code>Shift+Cmd+]</code> or <code>Ctrl+Tab</code></td><td><code>Ctrl+Shift+]</code> or <code>Ctrl+Tab</code></td></tr>
+<tr><td>Previous tab or split pane: into a split tab, its last pane (wraps; skips tabs hidden in a collapsed group)</td><td><code>Cmd+[</code> or <code>Shift+Cmd+[</code> or <code>Ctrl+Shift+Tab</code></td><td><code>Ctrl+Shift+[</code> or <code>Ctrl+Shift+Tab</code></td></tr>
 <tr><td>Go to the tab at that place (pinned tabs first)</td><td><code>Cmd+1–8</code></td><td><code>Alt+1–8</code></td></tr>
 <tr><td>Go to the last tab</td><td><code>Cmd+9</code></td><td><code>Alt+9</code></td></tr>
 <tr><td>Rename the tab</td><td><code>F2</code></td><td><code>F2</code></td></tr>
@@ -75,6 +75,16 @@
 <tr><td>Go to the next tab whose bell rang or whose command finished</td><td><code>Shift+Cmd+J</code></td><td><code>Ctrl+Shift+J</code></td></tr>
 <tr><td>New zellij-session tab</td><td><code>Opt+Cmd+Z</code></td><td><code>Ctrl+Alt+Shift+Z</code></td></tr>
 <tr><td>New plain shell tab</td><td><code>Opt+Cmd+S</code></td><td><code>Ctrl+Alt+Shift+S</code></td></tr>
+</tbody></table></div>
+<h2 id="split-panes">Split panes</h2>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>macOS</th><th>Linux and Windows</th></tr></thead><tbody>
+<tr><td>Split the pane side by side: a new pane on the right running what it runs (a new zellij session, or a shell) in its folder</td><td><code>Cmd+D</code></td><td><code>Ctrl+Alt+Shift+V</code></td></tr>
+<tr><td>Split the pane stacked: a new pane below running what it runs (a new zellij session, or a shell) in its folder</td><td><code>Opt+Shift+Cmd+D</code></td><td><code>Ctrl+Alt+Shift+H</code></td></tr>
+<tr><td>Go to the split pane on the left</td><td><code>Opt+Cmd+←</code></td><td><code>Ctrl+Shift+←</code></td></tr>
+<tr><td>Go to the split pane on the right</td><td><code>Opt+Cmd+→</code></td><td><code>Ctrl+Shift+→</code></td></tr>
+<tr><td>Go to the split pane above</td><td><code>Opt+Cmd+↑</code></td><td><code>Ctrl+Shift+↑</code></td></tr>
+<tr><td>Go to the split pane below</td><td><code>Opt+Cmd+↓</code></td><td><code>Ctrl+Shift+↓</code></td></tr>
+<tr><td>Maximize the split pane over the whole tab, or show the split again</td><td><code>Opt+Cmd+Enter</code></td><td><code>Ctrl+Alt+Shift+Enter</code></td></tr>
 </tbody></table></div>
 <h2 id="tab-bar">Tab bar</h2>
 <div class="table-wrap"><table><thead><tr><th>Action</th><th>macOS</th><th>Linux and Windows</th></tr></thead><tbody>
@@ -112,7 +122,7 @@
 <tr><td>In the file picker or tab search: move down the list</td><td><code>Ctrl+N</code></td><td><code>Ctrl+N</code></td></tr>
 </tbody></table></div>
 
-<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/src/theme.rs"><code>src/theme.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/src/keys.rs"><code>src/keys.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/5716dad3aa92291f94ee6362b54620c9b1fb04f0/src/theme.rs"><code>src/theme.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/5716dad3aa92291f94ee6362b54620c9b1fb04f0/src/keys.rs"><code>src/keys.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/5716dad3aa92291f94ee6362b54620c9b1fb04f0"><code>5716dad3aa92</code></a> · Tabterm 0.1.18</footer>
 </main>
 </div>
 </body>

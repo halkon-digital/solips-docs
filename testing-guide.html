@@ -65,6 +65,11 @@ the foot of the tab list, or <code>tabterm --version</code>.</li>
 settings folder (<a href="settings-and-files.html#the-settings-folder">Settings and files</a>).</li>
 </ol>
 <p>Keys below are for macOS; Linux keys are in the <a href="reference/keyboard.html">keyboard reference</a>.</p>
+<p>If zellij is installed, new tabs may open as zellij sessions
+(<a href="first-run.html#zellij-or-a-plain-shell">First run</a>). Tabterm doesn't see the programs
+running inside zellij, so a zellij tab doesn't ask before closing or quitting (unless it is
+pinned) and shows no running dot. Do the <strong>Tabs</strong>, <strong>Signs</strong> and <strong>Quit</strong> items in plain shell
+tabs: open them with <strong>Opt+Cmd+S</strong>.</p>
 <h2 id="checklist">Checklist</h2>
 <p>Tick each one off as you go. "Expect" says what should happen.</p>
 <h3 id="tabs">Tabs</h3>
@@ -102,7 +107,39 @@ last lines.</li>
 <li><input disabled="" type="checkbox"/>
 <strong>Fold it</strong>: click the group's header. Expect its tabs hidden, then shown again.</li>
 <li><input disabled="" type="checkbox"/>
+<strong>Move it</strong>: drag the group's header past another tab. Expect the whole group to move,
+its tabs in their order, and to stay there after you quit and start Tabterm again.</li>
+<li><input disabled="" type="checkbox"/>
 <strong>Close the group</strong> and reopen it from <strong>Closed groups</strong> at the foot of the list.</li>
+</ul>
+<h3 id="split-panes">Split panes</h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+<strong>Split</strong>: Cmd+D, then Opt+Shift+Cmd+D (Linux Ctrl+Alt+Shift+V, then Ctrl+Alt+Shift+H).
+Expect the tab split side by side, then its right half split top and bottom, each new pane
+in the same folder with the keys. In a zellij tab, expect each new pane to be a new zellij
+session.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>The pane beside</strong>: Opt+Cmd+arrows (Linux Ctrl+Shift+arrows), then click a pane. Expect
+the keys to move each time and the other panes dimmed.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Next and previous</strong>: with three tabs and the middle one split in two, start on the
+first tab and press Cmd+] four times. Expect the 2nd tab's left pane, its right pane, the
+3rd tab, then the 1st tab again. Press Cmd+[ from the 3rd tab: expect the 2nd tab's right
+pane. Try Ctrl+Tab / Ctrl+Shift+Tab too.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Resize</strong>: drag the line between two panes. Expect both programs to redraw at their new
+size (run <code>htop</code> or <code>vim</code> in one).</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Fill the tab</strong>: Opt+Cmd+Enter, then again. Expect one pane with a green outline, then
+all the panes back.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Close a pane</strong>: Cmd+W in a pane at its prompt (closes at once), and in one running
+<code>sleep 60</code> (asks first). Expect the neighbour to grow; Cmd+Shift+T brings the closed pane
+back as a tab.</li>
+<li><input disabled="" type="checkbox"/>
+<strong>Come back</strong>: quit with a split tab and start Tabterm again. Expect the same panes in
+the same places, each with its old output.</li>
 </ul>
 <h3 id="signs">Signs</h3>
 <ul>
@@ -202,7 +239,7 @@ file contents. Look it over before sending if that matters to you.</p>
 <p>Also good to report: anything slow, anything that looked odd, any word you didn't
 understand, and anything you expected to find but couldn't.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/14-testing-guide.md"><code>docs/user/14-testing-guide.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/5716dad3aa92291f94ee6362b54620c9b1fb04f0/docs/user/14-testing-guide.md"><code>docs/user/14-testing-guide.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/5716dad3aa92291f94ee6362b54620c9b1fb04f0"><code>5716dad3aa92</code></a> · Tabterm 0.1.18</footer>
 </main>
 </div>
 </body>

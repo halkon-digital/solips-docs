@@ -66,8 +66,9 @@ Tabterm isn't notarised yet. In Applications, right-click Tabterm, choose <stron
 <strong>Open</strong> again. You only need to do this once. See <a href="install.html#macos-apple-silicon">Install</a>.</p>
 <p><strong><code>tabterm: command not found</code> on a Mac.</strong> The app doesn't put <code>tabterm</code> on your <code>PATH</code>. Use
 the full path: <code>/Applications/Tabterm.app/Contents/MacOS/tabterm</code>.</p>
-<p><strong><code>tabterm: no GUI session: can't reach the window server … or LaunchServices …</code></strong> (macOS,
-exit code 69). Tabterm was started somewhere macOS doesn't let it open a window: a sandboxed
+<p><strong><code>tabterm: no GUI session: can't reach …</code></strong> (macOS, exit code 69). The message names what
+it couldn't reach: the window server, LaunchServices, or both. Tabterm was started somewhere
+macOS doesn't let it open a window: a sandboxed
 shell (such as <code>sandbox-exec</code>, or an AI agent's command tool) or a session outside your desktop
 login, such as SSH. It stops before trying, rather than crashing. Start it from the Dock, Finder
 or a terminal in your desktop session. <code>--version</code> and <code>--help</code> still work there.</p>
@@ -132,7 +133,7 @@ Use <strong>Ctrl+Shift+C</strong> and <strong>Ctrl+Shift+V</strong> (<a href="co
 <h2 id="still-stuck">Still stuck</h2>
 <p>Send a report as described in the <a href="testing-guide.html#how-to-report-a-problem">testing guide</a>.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ccdb6a773026ecf920220514a47c571f73bbebf3/docs/user/13-troubleshooting.md"><code>docs/user/13-troubleshooting.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ccdb6a773026ecf920220514a47c571f73bbebf3"><code>ccdb6a773026</code></a> · Tabterm 0.1.18</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/5716dad3aa92291f94ee6362b54620c9b1fb04f0/docs/user/13-troubleshooting.md"><code>docs/user/13-troubleshooting.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/5716dad3aa92291f94ee6362b54620c9b1fb04f0"><code>5716dad3aa92</code></a> · Tabterm 0.1.18</footer>
 </main>
 </div>
 </body>
