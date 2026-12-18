@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.19</span>
+<span class="version">0.1.21</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -128,6 +128,18 @@ shell takes longer than 500 milliseconds to answer, and then opens shells
 <strong>shell</strong> under NEW TABS OPEN AS.</p>
 <p><strong><code>zellij ls</code> doesn't list Tabterm's sessions.</strong> You probably set <code>ZELLIJ_SOCKET_DIR</code> only for
 interactive shells. Set it for login shells too (<a href="zellij.html#limits">zellij tabs</a>).</p>
+<h2 id="symbols-and-emoji">Symbols and emoji</h2>
+<p><strong>A character shows as an empty box.</strong> No font Tabterm uses has it. The terminal draws with
+Hack, and a character Hack lacks with your system's fonts: on macOS Menlo, STIX Two Math and
+Apple Symbols, then Hiragino Sans GB and Apple SD Gothic Neo for Chinese, Japanese and Korean;
+on Linux DejaVu Sans Mono, Noto Sans Mono, the Noto Sans Symbols fonts, FreeMono, Symbola and
+Noto Sans CJK, where installed. Emoji come from fonts built into Tabterm. The log names each
+character no font has: <code>no font has '…' (U+…); it is drawn as a box</code>.</p>
+<p><strong>Emoji are black and white.</strong> Tabterm draws emoji with one-colour fonts, in the text's colour.
+Skin tones and emoji joined with a zero-width joiner (👨‍💻) show as their separate parts.</p>
+<p><strong>A blank line where a program printed something.</strong> Zero-width characters (U+200B and the
+joiners) take no space and draw nothing, as in other terminals. Tabterm never prints them as
+<code>&lt;U+200B&gt;</code>.</p>
 <h2 id="keys">Keys</h2>
 <p><strong>A key does something in Tabterm that I wanted my program to get.</strong> Tabterm takes Ctrl+Tab,
 Ctrl+Shift+Tab and F2 on every system, and Alt+1 to Alt+9 on Linux. Everything else with a
@@ -138,7 +150,7 @@ Use <strong>Ctrl+Shift+C</strong> and <strong>Ctrl+Shift+V</strong> (<a href="co
 <h2 id="still-stuck">Still stuck</h2>
 <p>Send a report as described in the <a href="testing-guide.html#how-to-report-a-problem">testing guide</a>.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/docs/user/13-troubleshooting.md"><code>docs/user/13-troubleshooting.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/98d8982521188b3be572d342594f12def7090ff5"><code>98d898252118</code></a> · Tabterm 0.1.19</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/78c5ab1446058a0a7bbaa80cba06d67c368cedef/docs/user/13-troubleshooting.md"><code>docs/user/13-troubleshooting.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/78c5ab1446058a0a7bbaa80cba06d67c368cedef"><code>78c5ab144605</code></a> · Tabterm 0.1.21</footer>
 </main>
 </div>
 </body>

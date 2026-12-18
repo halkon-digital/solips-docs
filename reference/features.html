@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="../index.html">Tabterm</a>
-<span class="version">0.1.19</span>
+<span class="version">0.1.21</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -54,7 +54,7 @@
 </nav>
 <main id="main">
 <h1 id="features">Features</h1>
-<p>Everything Tabterm does beyond a plain terminal, one line each, from its behaviour sheet (<code>mechanics.json</code>), 95 lines. Tabterm's tests check them against the code (all but a few that can't be tested automatically), so the list matches this version. The <a href="../index.html">guides</a> explain them; the <a href="keyboard.html">keyboard shortcuts</a> list every key.</p>
+<p>Everything Tabterm does beyond a plain terminal, one line each, from its behaviour sheet (<code>mechanics.json</code>), 96 lines. Tabterm's tests check them against the code (all but a few that can't be tested automatically), so the list matches this version. The <a href="../index.html">guides</a> explain them; the <a href="keyboard.html">keyboard shortcuts</a> list every key.</p>
 <div class="table-wrap"><table><thead><tr><th>Feature</th><th>Key or value</th></tr></thead><tbody>
 <tr><td>Cmd+K clears scrollback like macOS Terminal</td><td>yes</td></tr>
 <tr><td>Never lose work when a window or tab is closed</td><td>yes</td></tr>
@@ -88,6 +88,7 @@
 <tr><td>Terminal links open only http, https and files on this computer; other OSC 8 schemes (mailto, ssh...) are shown in the tooltip but never opened, and a file:// link to another host is no link</td><td>yes</td></tr>
 <tr><td>Longest OSC 8 link address read; a longer one is no link</td><td>2083 bytes</td></tr>
 <tr><td>Longest OSC 8 link id read; a longer one makes the link no link</td><td>250 bytes</td></tr>
+<tr><td>Every paste into the terminal (the paste key; a middle click pasting the primary selection on Linux, Shift+middle-click past a program reading the mouse; plain Ctrl+V off macOS reaching the program as ^V, also with only a picture on the clipboard) is marked as a paste when the program asks, and jumps to the bottom and clears the selection, as typing does</td><td>yes</td></tr>
 <tr><td>Tab rows mark activity: program running, new output, bell, command finished ok or failed</td><td>yes</td></tr>
 <tr><td>Go to the next tab whose bell rang or command finished</td><td>Cmd+Shift+J (Ctrl+Shift+J off macOS)</td></tr>
 <tr><td>A finished command is marked when it ran at least</td><td>1 s</td></tr>
@@ -153,7 +154,7 @@
 <tr><td>A split tab's badge and new-output dot are its panes' together, most urgent first; the app icon counts it once and sees a finish under another pane's bell</td><td>yes</td></tr>
 </tbody></table></div>
 
-<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/mechanics.json"><code>mechanics.json</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/98d8982521188b3be572d342594f12def7090ff5"><code>98d898252118</code></a> · Tabterm 0.1.19</footer>
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/78c5ab1446058a0a7bbaa80cba06d67c368cedef/mechanics.json"><code>mechanics.json</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/78c5ab1446058a0a7bbaa80cba06d67c368cedef"><code>78c5ab144605</code></a> · Tabterm 0.1.21</footer>
 </main>
 </div>
 </body>

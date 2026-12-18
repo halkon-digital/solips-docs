@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.19</span>
+<span class="version">0.1.21</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -69,8 +69,17 @@ running command).</p>
 <h2 id="paste">Paste</h2>
 <p><strong>Cmd+V</strong> on macOS, <strong>Ctrl+Shift+V</strong> on Linux. On Linux plain <strong>Ctrl+V</strong> goes to the program,
 not the clipboard.</p>
+<p>That holds when the clipboard has only a picture on it, such as a screenshot: plain <strong>Ctrl+V</strong>
+still reaches the program, so a program that reads pictures from the clipboard itself (Claude
+Code, for one) can paste it. With nothing at all on the clipboard, Ctrl+V does nothing.</p>
+<p><strong>Middle click (Linux).</strong> Text you select is also put in the <em>primary selection</em>, as in every
+Linux terminal, and a middle click in the terminal pastes it. In a program that uses the mouse
+(vim, tmux, zellij) the middle click goes to the program instead; hold <strong>Shift</strong> while you
+middle-click to paste anyway.</p>
 <p>When the program in the tab asks for it ("bracketed paste", which most shells and editors
 turn on), the pasted text is marked as a paste, so the program can tell it from typing.</p>
+<p>Pasting, however you do it, jumps back to the bottom of the terminal, where the program
+answers, and clears the selection, just as typing does.</p>
 <h2 id="scroll-back">Scroll back</h2>
 <p>Each tab keeps the last <strong>2,000 lines</strong> of output. Scroll with the mouse wheel or trackpad,
 or with these keys:</p>
@@ -120,7 +129,7 @@ link; other clicks go to the program as before.</li>
 <p>In a text preview, select with the mouse (double-click a word, triple-click a line) and press
 the copy key, or right-click and choose <strong>Copy</strong>. See <a href="preview.html">The preview</a>.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/98d8982521188b3be572d342594f12def7090ff5/docs/user/11-copy-paste-links.md"><code>docs/user/11-copy-paste-links.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/98d8982521188b3be572d342594f12def7090ff5"><code>98d898252118</code></a> · Tabterm 0.1.19</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/78c5ab1446058a0a7bbaa80cba06d67c368cedef/docs/user/11-copy-paste-links.md"><code>docs/user/11-copy-paste-links.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/78c5ab1446058a0a7bbaa80cba06d67c368cedef"><code>78c5ab144605</code></a> · Tabterm 0.1.21</footer>
 </main>
 </div>
 </body>
