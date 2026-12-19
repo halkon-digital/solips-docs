@@ -1,8 +1,8 @@
 {
   "generator": "tabterm --write-docs (src/docs.rs)",
   "format": 1,
-  "version": "0.1.23",
-  "commit": "4eb7c405e09b8c881412f0ac1f8668bd875d1b11",
+  "version": "0.1.24",
+  "commit": "8609a17e9ed73d12d385d2c9a75b1055e529e927",
   "files": [
     ".nojekyll",
     "apple-touch-icon.png",

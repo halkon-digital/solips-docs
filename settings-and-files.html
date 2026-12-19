@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.23</span>
+<span class="version">0.1.24</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -55,7 +55,8 @@
 <main id="main">
 <h1 id="settings-and-files">Settings and files</h1>
 <p>Tabterm has <strong>no settings file and no settings window</strong>. The few choices it has (tabs on top
-or on the side, new tabs as zellij or shell, wrap and line numbers in the preview...) are made
+or on the side, new tabs as zellij or shell, the terminal font, wrap and line numbers in the
+preview...) are made
 from its menus and keys, and saved with your session. The values it is built with (colours,
 fonts, timings) are listed in the <a href="reference/settings.html">settings reference</a>.</p>
 <h2 id="the-settings-folder">The settings folder</h2>
@@ -102,6 +103,32 @@ on hover when folded.</li>
 programs (only their output).</p>
 <p>The file is plain JSON. You can read it, but edit it only while Tabterm is closed: Tabterm
 rewrites it every 5 seconds.</p>
+<h2 id="picking-an-installed-font">Picking an installed font</h2>
+<p>The terminal can draw with any monospace font installed on your computer, such as
+<a href="https://github.com/Twixes/SF-Mono-Powerline">SF Mono Powerline</a>:</p>
+<ol>
+<li>Install the font the usual way for your system (Font Book on macOS, a double-click and
+<strong>Install</strong> on Windows, your font folder or package manager on Linux).</li>
+<li>In Tabterm, right-click the empty part of the tab list (with tabs on top, open the <strong>▾</strong> at
+the right end of the strip) and choose
+<strong>Appearance ▸ Font ▸</strong>, then the font's name. The installed monospace fonts are listed by
+name, below <strong>Monospace (system)</strong> and <strong>Hack (built in)</strong>.</li>
+</ol>
+<p>The text changes at once, and the choice is saved in <code>session.json</code> (as <code>terminal_font</code>), so it
+is the same after a restart. Tabterm takes the font's upright, regular face; it reads <code>.ttf</code>,
+<code>.otf</code> and <code>.ttc</code> files.</p>
+<p>Tabterm looks in the standard font folders:</p>
+<div class="table-wrap"><table><thead><tr><th>System</th><th>Folders</th></tr></thead><tbody>
+<tr><td>macOS</td><td><code>~/Library/Fonts</code>, <code>/Library/Fonts</code>, <code>/System/Library/Fonts</code></td></tr>
+<tr><td>Linux</td><td><code>~/.local/share/fonts</code> (or <code>$XDG_DATA_HOME/fonts</code>), <code>~/.fonts</code>, and <code>fonts</code> in each of <code>$XDG_DATA_DIRS</code> (<code>/usr/local/share/fonts</code>, <code>/usr/share/fonts</code>); fontconfig's list too</td></tr>
+<tr><td>Windows</td><td>Your own fonts (<code>%LOCALAPPDATA%\Microsoft\Windows\Fonts</code>), then <code>%WINDIR%\Fonts</code></td></tr>
+</tbody></table></div>
+<p>Characters the font lacks still draw: Hack and the fallback fonts stay behind it
+(<a href="troubleshooting.html#symbols-and-emoji">Symbols and emoji</a>). A Powerline font's symbols
+(the branch mark and the arrows of a Powerline prompt) come from the font itself, each in its
+own cell.</p>
+<p>If the font is later removed, the terminal draws with Hack until it is back; your choice is
+kept, and the log says <code>terminal font "…" is not installed on this computer</code>.</p>
 <h2 id="starting-fresh">Starting fresh</h2>
 <p>To start as if for the first time, keeping your old session:</p>
 <ol>
@@ -154,7 +181,7 @@ zsh, which has its own <code>log</code> command.</p>
 </code></pre>
 <p>(On macOS use the full path shown above.)</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/4eb7c405e09b8c881412f0ac1f8668bd875d1b11/docs/user/12-settings-and-files.md"><code>docs/user/12-settings-and-files.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/4eb7c405e09b8c881412f0ac1f8668bd875d1b11"><code>4eb7c405e09b</code></a> · Tabterm 0.1.23</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/8609a17e9ed73d12d385d2c9a75b1055e529e927/docs/user/12-settings-and-files.md"><code>docs/user/12-settings-and-files.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/8609a17e9ed73d12d385d2c9a75b1055e529e927"><code>8609a17e9ed7</code></a> · Tabterm 0.1.24</footer>
 </main>
 </div>
 </body>
