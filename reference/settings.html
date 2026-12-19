@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="../index.html">Tabterm</a>
-<span class="version">0.1.22</span>
+<span class="version">0.1.23</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -85,6 +85,20 @@
 <tr><td><code>new_tabs</code></td><td>What new tabs open as, <code>shell</code> or <code>zellij</code>, once the person chose; absent: never chosen, so a zellij session when a usable zellij is installed, else the shell.</td></tr>
 <tr><td><code>preview_wrap</code></td><td>Text previews wrap long lines at the pane's width; absent: the default, on.</td></tr>
 <tr><td><code>preview_line_numbers</code></td><td>Text previews show line numbers; absent: the default, off.</td></tr>
+<tr><td><code>terminal_theme</code></td><td>The terminal's colours, a <code>theme::TERM_THEMES</code> name, once the person chose; absent or unknown: the default.</td></tr>
+<tr><td><code>terminal_font</code></td><td>The terminal font's family, once the person chose: <code>Monospace</code> (the system's), <code>Hack</code> (bundled) or an installed family; absent: the system's Monospace.</td></tr>
+<tr><td><code>terminal_font_size</code></td><td>The terminal font's size in points, once the person chose; absent: 11.</td></tr>
+<tr><td><code>ask_before_quit</code></td><td><code>false</code> once the person turned off the question before quitting while programs run; absent: it asks.</td></tr>
+<tr><td><code>new_tabs_in_home</code></td><td><code>false</code> once the person chose that new tabs open in the active tab's folder; absent: in the home folder.</td></tr>
+<tr><td><code>window</code></td><td>Where the window was and how big: <code>[x, y, width, height]</code> in points (position: the outer frame's top-left; size: the inside). It opens there again.</td></tr>
+<tr><td><code>window_maximized</code></td><td>The window was maximized when Tabterm closed: it opens maximized.</td></tr>
+<tr><td><code>text_highlight</code></td><td><code>true</code> once the person turned on colour by context; absent: off.</td></tr>
+<tr><td><code>highlight_palette</code></td><td>The colour by context palette, once chosen; absent: Nord.</td></tr>
+<tr><td><code>highlight_numbers</code></td><td><code>true</code> once numbers and times are coloured too; absent: plain.</td></tr>
+<tr><td><code>highlight_contrast</code></td><td>How strongly colour by context stands out, once chosen; absent: high.</td></tr>
+<tr><td><code>look_style</code></td><td>The tab bar's and terminal's spacing, once chosen; absent: classic.</td></tr>
+<tr><td><code>terminal_background</code></td><td>The terminal background picked instead of the theme's, if any.</td></tr>
+<tr><td><code>shell_tabs_folder_only</code></td><td>A shell tab is named after its folder alone ("~", not "fish | ~"), once turned on.</td></tr>
 </tbody></table></div>
 <h3 id="each-tab">Each tab</h3>
 <p>The entries of <code>tabs</code> and <code>recently_closed</code>.</p>
@@ -97,6 +111,8 @@
 <tr><td><code>group</code></td><td>The group the tab is in, by its <code>id</code> in <code>groups</code>; older files have none.</td></tr>
 <tr><td><code>zellij</code></td><td>The zellij session the tab attaches to: relaunching or reopening the tab attaches to it again. Older files have none.</td></tr>
 <tr><td><code>split</code></td><td>A tab split into panes: <code>layout</code>, a tree whose <code>pane</code> leaves number the panes in reading order (0 is the pane this entry's own fields describe) and whose <code>split</code> nodes give their direction (<code>side_by_side</code> or <code>stacked</code>) and the first part's share (<code>ratio</code>); <code>panes</code>, the other panes (their <code>title</code>, <code>cwd</code>, <code>history</code> and <code>zellij</code>); <code>focused</code>, the pane with the keys; <code>maximized</code>, whether it filled the tab. Absent: one pane. An older Tabterm reads only the first pane.</td></tr>
+<tr><td><code>claude</code></td><td>The Claude Code conversation the tab's first pane resumed from the Sessions menu: reopened or restored, it runs <code>claude --resume &lt;id&gt;</code> again.</td></tr>
+<tr><td><code>codex</code></td><td>As <code>claude</code>, for a Codex conversation (Sessions ▸ Codex): it runs <code>codex resume &lt;id&gt;</code> again.</td></tr>
 </tbody></table></div>
 <h2 id="built-in-values">Built-in values</h2>
 <p>These can't be changed yet. Tabterm's look and behaviour start from Wave Terminal's (its vertical tabs and terminal), measured value by value: 142 values, which Tabterm's tests check against the code (all but a few that can't be tested automatically). Where Tabterm does something else on purpose, both are shown.</p>
@@ -133,7 +149,7 @@
 <tr><td>Rename on double-click</td><td>true</td><td>same</td></tr>
 <tr><td>Rename select-all delay</td><td>50 ms</td><td>same</td></tr>
 <tr><td>Pinned tabs supported</td><td>true</td><td>false</td></tr>
-<tr><td>Default new tab name</td><td>none: the title the program in front sets, else &lt;program&gt; | &lt;folder&gt;, until renamed</td><td>T&lt;highest N + 1&gt; (T1 first)</td></tr>
+<tr><td>Default new tab name</td><td>none: the title the program in front sets, else &lt;program&gt; | &lt;folder&gt; (a shell: the folder alone, with a prompt icon), until renamed</td><td>T&lt;highest N + 1&gt; (T1 first)</td></tr>
 <tr><td>New tab appended at end</td><td>true</td><td>same</td></tr>
 </tbody></table></div>
 <h3 id="tab-colors">Tab colors</h3>
@@ -264,7 +280,7 @@
 <tr><td>Durable sessions default</td><td>false</td><td>same</td></tr>
 </tbody></table></div>
 
-<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/96219623e0d5e4df2c7d8ee490e54b9acd69e83e/src/session.rs"><code>src/session.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/96219623e0d5e4df2c7d8ee490e54b9acd69e83e/src/theme.rs"><code>src/theme.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/96219623e0d5e4df2c7d8ee490e54b9acd69e83e/src/ipc.rs"><code>src/ipc.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/96219623e0d5e4df2c7d8ee490e54b9acd69e83e/src/shell_integration.rs"><code>src/shell_integration.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/96219623e0d5e4df2c7d8ee490e54b9acd69e83e/mechanics.json"><code>mechanics.json</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/96219623e0d5e4df2c7d8ee490e54b9acd69e83e"><code>96219623e0d5</code></a> · Tabterm 0.1.22</footer>
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/4eb7c405e09b8c881412f0ac1f8668bd875d1b11/src/session.rs"><code>src/session.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/4eb7c405e09b8c881412f0ac1f8668bd875d1b11/src/theme.rs"><code>src/theme.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/4eb7c405e09b8c881412f0ac1f8668bd875d1b11/src/ipc.rs"><code>src/ipc.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/4eb7c405e09b8c881412f0ac1f8668bd875d1b11/src/shell_integration.rs"><code>src/shell_integration.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/4eb7c405e09b8c881412f0ac1f8668bd875d1b11/mechanics.json"><code>mechanics.json</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/4eb7c405e09b8c881412f0ac1f8668bd875d1b11"><code>4eb7c405e09b</code></a> · Tabterm 0.1.23</footer>
 </main>
 </div>
 </body>
