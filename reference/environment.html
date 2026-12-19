@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="../index.html">Tabterm</a>
-<span class="version">0.1.21</span>
+<span class="version">0.1.22</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -58,7 +58,7 @@
 <div class="table-wrap"><table><thead><tr><th>Variable</th><th>What it does</th></tr></thead><tbody>
 <tr><td><code>TABTERM_LOG</code></td><td>How much Tabterm logs: <code>error</code>, <code>warn</code>, <code>info</code> (the default), <code>debug</code>, <code>trace</code> or <code>off</code>. Where the log goes: <a href="quick-reference.html#logs">quick reference</a>.</td></tr>
 <tr><td><code>TABTERM_CONFIG_DIR</code></td><td>The folder Tabterm keeps its session and Scratchpad in, instead of the usual one (<a href="settings.html#where">Settings</a>).</td></tr>
-<tr><td><code>SHELL</code></td><td>The shell a new tab starts, as a login shell (<code>-l</code>); zsh when it isn't set (PowerShell on Windows). zellij tabs start through it too. zsh and bash also get Tabterm's command marks (the Shell integration guide).</td></tr>
+<tr><td><code>SHELL</code></td><td>The shell a new tab starts, as a login shell (<code>-l</code>); zsh when it isn't set. zellij tabs start through it too. zsh and bash also get Tabterm's command marks (the Shell integration guide). On Windows only a <code>SHELL</code> that names a program that is there counts (Git Bash's own <code>/usr/bin/bash</code> doesn't); otherwise a tab starts PowerShell 7 (<code>pwsh.exe</code>), else Windows PowerShell, else <code>%COMSPEC%</code> (cmd.exe), with no <code>-l</code>.</td></tr>
 <tr><td><code>TABTERM_SHELL_INTEGRATION</code></td><td><code>0</code> (or <code>off</code>, <code>false</code>, <code>no</code>): zsh and bash tabs start without Tabterm's command marks, exactly as before.</td></tr>
 </tbody></table></div>
 <h2 id="set-in-every-tab">Set in every tab</h2>
@@ -81,7 +81,7 @@
 <tr><td><code>TABTERM_BASH_INJECT</code></td><td>bash</td><td>how bash was started: <code>posix</code> or <code>login</code></td></tr>
 </tbody></table></div>
 
-<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/78c5ab1446058a0a7bbaa80cba06d67c368cedef/src/logging.rs"><code>src/logging.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/78c5ab1446058a0a7bbaa80cba06d67c368cedef/src/session.rs"><code>src/session.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/78c5ab1446058a0a7bbaa80cba06d67c368cedef/src/terminal.rs"><code>src/terminal.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/78c5ab1446058a0a7bbaa80cba06d67c368cedef/src/ipc.rs"><code>src/ipc.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/78c5ab1446058a0a7bbaa80cba06d67c368cedef/src/mux.rs"><code>src/mux.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/78c5ab1446058a0a7bbaa80cba06d67c368cedef/src/shell_integration.rs"><code>src/shell_integration.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/78c5ab1446058a0a7bbaa80cba06d67c368cedef"><code>78c5ab144605</code></a> · Tabterm 0.1.21</footer>
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/96219623e0d5e4df2c7d8ee490e54b9acd69e83e/src/logging.rs"><code>src/logging.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/96219623e0d5e4df2c7d8ee490e54b9acd69e83e/src/session.rs"><code>src/session.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/96219623e0d5e4df2c7d8ee490e54b9acd69e83e/src/terminal.rs"><code>src/terminal.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/96219623e0d5e4df2c7d8ee490e54b9acd69e83e/src/ipc.rs"><code>src/ipc.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/96219623e0d5e4df2c7d8ee490e54b9acd69e83e/src/mux.rs"><code>src/mux.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/96219623e0d5e4df2c7d8ee490e54b9acd69e83e/src/shell_integration.rs"><code>src/shell_integration.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/96219623e0d5e4df2c7d8ee490e54b9acd69e83e"><code>96219623e0d5</code></a> · Tabterm 0.1.22</footer>
 </main>
 </div>
 </body>
