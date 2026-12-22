@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.26</span>
+<span class="version">0.1.27</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -49,6 +49,7 @@
 <li><a href="reference/features.html">Features</a></li>
 <li><a href="reference/preview-types.html">Preview file types</a></li>
 <li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/program-status.html">Program status</a></li>
 <li><a href="reference/quick-reference.html">Quick reference</a></li>
 </ul>
 </nav>
@@ -74,7 +75,7 @@ This is handy for trying things without touching your real session:</p>
 </code></pre>
 <h3 id="whats-in-it">What's in it</h3>
 <div class="table-wrap"><table><thead><tr><th>File</th><th>What it holds</th><th>When it's written</th></tr></thead><tbody>
-<tr><td><code>session.json</code></td><td>Your tabs and everything about the window (below)</td><td>Every 5 seconds and when you quit</td></tr>
+<tr><td><code>session.json</code></td><td>Your tabs and everything about the window (below)</td><td>Within 5 seconds of a change (output in a tab, a key, a click) and when you quit; never while nothing happens</td></tr>
 <tr><td><code>notes.txt</code></td><td>The <a href="notes-scratchpad.html">Scratchpad</a> text</td><td>Within 5 seconds of a change and when you quit</td></tr>
 </tbody></table></div>
 <p>Both are written safely (to a temporary file that then replaces the old one), so a crash
@@ -102,7 +103,7 @@ on hover when folded.</li>
 <p>It does <strong>not</strong> remember the previewed file (the pane comes back empty), the running
 programs (only their output).</p>
 <p>The file is plain JSON. You can read it, but edit it only while Tabterm is closed: Tabterm
-rewrites it every 5 seconds.</p>
+rewrites it within 5 seconds of any change.</p>
 <h2 id="picking-an-installed-font">Picking an installed font</h2>
 <p>The terminal can draw with any monospace font installed on your computer, such as
 <a href="https://github.com/Twixes/SF-Mono-Powerline">SF Mono Powerline</a>:</p>
@@ -181,7 +182,7 @@ zsh, which has its own <code>log</code> command.</p>
 </code></pre>
 <p>(On macOS use the full path shown above.)</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/a4b403f9dd97a7f6b3ca548744a412f87991ef4e/docs/user/12-settings-and-files.md"><code>docs/user/12-settings-and-files.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/a4b403f9dd97a7f6b3ca548744a412f87991ef4e"><code>a4b403f9dd97</code></a> · Tabterm 0.1.26</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/bed732faee5d9cd2555eeedcb6f0163e137fc35c/docs/user/12-settings-and-files.md"><code>docs/user/12-settings-and-files.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/bed732faee5d9cd2555eeedcb6f0163e137fc35c"><code>bed732faee5d</code></a> · Tabterm 0.1.27</footer>
 </main>
 </div>
 </body>

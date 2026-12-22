@@ -1,8 +1,8 @@
 {
   "generator": "tabterm --write-docs (src/docs.rs)",
   "format": 1,
-  "version": "0.1.26",
-  "commit": "a4b403f9dd97a7f6b3ca548744a412f87991ef4e",
+  "version": "0.1.27",
+  "commit": "bed732faee5d9cd2555eeedcb6f0163e137fc35c",
   "files": [
     ".nojekyll",
     "apple-touch-icon.png",
@@ -32,6 +32,7 @@
     "reference/features.html",
     "reference/keyboard.html",
     "reference/preview-types.html",
+    "reference/program-status.html",
     "reference/quick-reference.html",
     "reference/settings.html",
     "reference/terminal-sequences.html",

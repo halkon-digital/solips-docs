@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="../index.html">Tabterm</a>
-<span class="version">0.1.26</span>
+<span class="version">0.1.27</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -49,12 +49,13 @@
 <li><a href="features.html" aria-current="page">Features</a></li>
 <li><a href="preview-types.html">Preview file types</a></li>
 <li><a href="terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="program-status.html">Program status</a></li>
 <li><a href="quick-reference.html">Quick reference</a></li>
 </ul>
 </nav>
 <main id="main">
 <h1 id="features">Features</h1>
-<p>Everything Tabterm does beyond a plain terminal, one line each, from its behaviour sheet (<code>mechanics.json</code>), 96 lines. Tabterm's tests check them against the code (all but a few that can't be tested automatically), so the list matches this version. The <a href="../index.html">guides</a> explain them; the <a href="keyboard.html">keyboard shortcuts</a> list every key.</p>
+<p>Everything Tabterm does beyond a plain terminal, one line each, from its behaviour sheet (<code>mechanics.json</code>), 97 lines. Tabterm's tests check them against the code (all but a few that can't be tested automatically), so the list matches this version. The <a href="../index.html">guides</a> explain them; the <a href="keyboard.html">keyboard shortcuts</a> list every key.</p>
 <div class="table-wrap"><table><thead><tr><th>Feature</th><th>Key or value</th></tr></thead><tbody>
 <tr><td>Cmd+K clears scrollback like macOS Terminal</td><td>yes</td></tr>
 <tr><td>Never lose work when a window or tab is closed</td><td>yes</td></tr>
@@ -95,9 +96,10 @@
 <tr><td>Output right after leaving a tab is not new output, for</td><td>0.3 s</td></tr>
 <tr><td>Output right after a tab's shell starts is not new output, until the tab is first shown, for</td><td>5 s</td></tr>
 <tr><td>Only output that changes the text a background tab shows counts as new output (not queries, probes, a hidden cursor or recolouring)</td><td>yes</td></tr>
-<tr><td>After a command starts, who is in front is looked at again this often until the program has the terminal</td><td>0.05 s</td></tr>
+<tr><td>A command runs from the shell's start mark (with its command line) to its end mark: the running dot and the agent's mark need no second look at who is in front (ADR-0001)</td><td>yes</td></tr>
 <tr><td>A zellij or tmux client in front counts as the shell for the running and finished marks</td><td>yes</td></tr>
 <tr><td>Programs report their status with OSC 7501 (answered query; needs you, failed, done, working marks on the tab; zellij reports its unseen panes)</td><td>yes</td></tr>
+<tr><td>A coding agent's tab mark (Claude Code, Codex) is known from its own status report and shows working and finished only as it reports them; its screen redrawing never makes a check (ADR-0001)</td><td>yes</td></tr>
 <tr><td>The app icon's badge counts the tabs where a program waits for you, else shows one mark while a tab has a finished mark you haven't seen, and clears as those tab marks do (macOS Dock; not yet on Windows and Linux)</td><td>yes</td></tr>
 <tr><td>A tab's folder follows OSC 7 from this computer (zellij's focused pane, fish) over the shell process's unchanged folder, for its title, duplicate, new tab and the saved session</td><td>yes</td></tr>
 <tr><td>A program that turns on focus reporting (DEC mode 1004) hears CSI I / CSI O when its tab is shown or hidden and when the window gains or loses focus</td><td>yes</td></tr>
@@ -154,7 +156,7 @@
 <tr><td>A split tab's badge and new-output dot are its panes' together, most urgent first; the app icon counts it once and sees a finish under another pane's bell</td><td>yes</td></tr>
 </tbody></table></div>
 
-<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/a4b403f9dd97a7f6b3ca548744a412f87991ef4e/mechanics.json"><code>mechanics.json</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/a4b403f9dd97a7f6b3ca548744a412f87991ef4e"><code>a4b403f9dd97</code></a> · Tabterm 0.1.26</footer>
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/bed732faee5d9cd2555eeedcb6f0163e137fc35c/mechanics.json"><code>mechanics.json</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/bed732faee5d9cd2555eeedcb6f0163e137fc35c"><code>bed732faee5d</code></a> · Tabterm 0.1.27</footer>
 </main>
 </div>
 </body>

@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.26</span>
+<span class="version">0.1.27</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -49,6 +49,7 @@
 <li><a href="reference/features.html">Features</a></li>
 <li><a href="reference/preview-types.html">Preview file types</a></li>
 <li><a href="reference/terminal-sequences.html">Terminal sequences</a></li>
+<li><a href="reference/program-status.html">Program status</a></li>
 <li><a href="reference/quick-reference.html">Quick reference</a></li>
 </ul>
 </nav>
@@ -110,9 +111,9 @@ you gave it with <code>/rename</code>, else Claude Code's own title, else its fi
 see how long ago it was used. Clicking one opens a new tab, named after the conversation, in
 that folder running <code>claude --resume &lt;id&gt;</code> through your shell (zsh, bash, fish, PowerShell or
 the Windows command prompt), as if you had typed it there; when Claude Code exits, the tab
-stays as a shell. If Claude Code asks whether you trust the folder, the tab answers <strong>Yes, I
-trust this folder</strong> for you: the conversation already ran there. It answers only while that
-question is on the screen, once, and leaves it to you if the question has gone.
+stays as a shell. If Claude Code asks whether you trust the folder, the question is yours to
+answer: Tabterm never answers a program's questions for you. When Claude Code reports that it
+waits for you, the tab shows the amber <strong>?</strong>.
 Claude Code keeps conversations per folder, so a tab in another folder lists that folder's.</p>
 <p>Every tab remembers the conversation of the Claude Code running in it, however it was started:
 from this menu or typed at the prompt, in a plain tab or in a zellij pane. Claude Code says
@@ -140,7 +141,7 @@ tried yet.)</p>
 opens a new tab running <code>codex resume &lt;id&gt;</code> through your shell. A plain tab running Codex,
 however it was started, remembers its conversation too (Tabterm reads which conversation file
 Codex holds open), and resumes it when reopened or restored. Codex keeps its own trust
-answer per folder, so Tabterm doesn't answer for it.</p>
+answer per folder; any question it asks is yours to answer, as with Claude Code.</p>
 <h2 id="switching-tabs">Switching tabs</h2>
 <div class="table-wrap"><table><thead><tr><th>Keys</th><th>Goes to</th></tr></thead><tbody>
 <tr><td><strong>Cmd+1</strong> … <strong>Cmd+8</strong> (Linux <strong>Alt+1</strong> … <strong>Alt+8</strong>)</td><td>the 1st … 8th tab</td></tr>
@@ -381,10 +382,20 @@ one shows, the most urgent:</p>
 <tr><td>red circle with <strong>!</strong></td><td>A command that ran at least 1 second failed</td></tr>
 <tr><td>green <strong>✓</strong></td><td>A command that ran at least 1 second finished fine</td></tr>
 <tr><td>grey ring</td><td>A command ended, but the shell didn't say how (<a href="shell-integration.html">Shell integration</a>)</td></tr>
-<tr><td>green dot</td><td>A program is running in the tab now (shows on the current tab too)</td></tr>
+<tr><td>green dot</td><td>A command is running in the tab now (shows on the current tab too): from the moment your shell says it started until it says it ended, or, with a shell that says nothing, while a program other than the shell has the terminal</td></tr>
+<tr><td>Claude's spark or Codex's cloud</td><td>Claude Code or Codex runs in the tab, in place of the green dot: a turning <strong>spinner</strong> beside it while it says it's working, a green <strong>✓</strong> once it says it finished</td></tr>
 </tbody></table></div>
 <p>A separate <strong>dot at the right</strong> of the row means new output appeared while you were in
-another tab.</p>
+another tab. Output that changes nothing you can read (a hidden cursor, a question to the
+terminal) doesn't count.</p>
+<p>Claude Code (2.1.295 or later) and Codex tell the terminal themselves whether they are
+working, waiting for you or done, and the tab shows exactly that. An agent that sits idle
+gets no ✓, however much its screen changes; the ✓ comes only when it says it finished a turn,
+and goes when you look at the tab. An older version that doesn't report shows the spinner
+while its screen changes and never a ✓. A command typed as <code>claude</code> or <code>codex</code> gets its mark
+from the command line your shell sends (<a href="shell-integration.html">Shell integration</a>), whatever
+its process is called. <a href="reference/program-status.html">Program status</a> lists the programs
+Tabterm knows and what each reports.</p>
 <p>Looking at the tab clears its signs, with two exceptions: the green running dot stays while
 the program runs, and the amber <strong>?</strong> stays until the program says it's done or your shell
 shows its prompt again. Quick commands such as <code>ls</code> or <code>cd</code> leave no sign. A program can also
@@ -438,7 +449,7 @@ collapsed</strong> in the strip's <strong>▾</strong> menu.</li>
 </ul>
 <p>With tabs on top, Cmd+B turns each tab into a small icon chip instead.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/a4b403f9dd97a7f6b3ca548744a412f87991ef4e/docs/user/04-tabs-and-groups.md"><code>docs/user/04-tabs-and-groups.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/a4b403f9dd97a7f6b3ca548744a412f87991ef4e"><code>a4b403f9dd97</code></a> · Tabterm 0.1.26</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/bed732faee5d9cd2555eeedcb6f0163e137fc35c/docs/user/04-tabs-and-groups.md"><code>docs/user/04-tabs-and-groups.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/bed732faee5d9cd2555eeedcb6f0163e137fc35c"><code>bed732faee5d</code></a> · Tabterm 0.1.27</footer>
 </main>
 </div>
 </body>
