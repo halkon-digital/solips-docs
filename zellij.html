@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.25</span>
+<span class="version">0.1.26</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -130,6 +130,18 @@ terminal says what happened, for about 8 seconds:</p>
 <tr><td>Zellij session <em>name</em> was gone, so a new one was started.</td><td>It had ended; you have a fresh one with the same name</td></tr>
 <tr><td>Resurrected zellij session <em>name</em>: its commands wait behind Press ENTER.</td><td>zellij brought back an ended session; press Enter in the pane to rerun each command</td></tr>
 </tbody></table></div>
+<h3 id="a-command-waiting-after-a-restart">A command waiting after a restart</h3>
+<p>After a restart (or any time zellij resurrects a session), each pane that was running a
+command, such as <code>make run</code>, shows "Waiting to run: …" instead of running it again. In
+that pane:</p>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>What happens</th></tr></thead><tbody>
+<tr><td><strong>Enter</strong></td><td>The command runs again</td></tr>
+<tr><td><strong>Esc</strong> or <strong>Ctrl+C</strong></td><td>The command doesn't run: the pane stays, at a shell prompt in the command's folder</td></tr>
+</tbody></table></div>
+<p>zellij itself closes the pane on Ctrl+C there (and ends the session when it was the session's
+only pane), so Tabterm sends Esc for it. Ctrl+C works as usual everywhere else, including once
+the command runs. This needs zellij 0.46.1 or later (Tabterm learns that the pane waits from
+zellij's pane details).</p>
 <p>Note: Tabterm doesn't save a zellij tab's screen history; zellij draws its panes again when
 it reattaches.</p>
 <h2 id="pane-details">Pane details</h2>
@@ -179,7 +191,7 @@ folder and your own <code>zellij ls</code> won't list them. Set it for login she
 from the front pane's folder.</li>
 </ul>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/c6a7450598d5032a525615bd49ff8946cf7416b8/docs/user/09-zellij.md"><code>docs/user/09-zellij.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/c6a7450598d5032a525615bd49ff8946cf7416b8"><code>c6a7450598d5</code></a> · Tabterm 0.1.25</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/a4b403f9dd97a7f6b3ca548744a412f87991ef4e/docs/user/09-zellij.md"><code>docs/user/09-zellij.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/a4b403f9dd97a7f6b3ca548744a412f87991ef4e"><code>a4b403f9dd97</code></a> · Tabterm 0.1.26</footer>
 </main>
 </div>
 </body>
