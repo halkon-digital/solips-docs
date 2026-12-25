@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.28</span>
+<span class="version">0.1.30</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -69,10 +69,9 @@ settings folder (<a href="settings-and-files.html#the-settings-folder">Settings 
 </ol>
 <p>Keys below are for macOS; Linux keys are in the <a href="reference/keyboard.html">keyboard reference</a>.</p>
 <p>If zellij is installed, new tabs may open as zellij sessions
-(<a href="first-run.html#zellij-or-a-plain-shell">First run</a>). Tabterm doesn't see the programs
-running inside zellij, so a zellij tab doesn't ask before closing or quitting (unless it is
-pinned) and shows no running dot. Do the <strong>Tabs</strong>, <strong>Signs</strong> and <strong>Quit</strong> items in plain shell
-tabs: open them with <strong>Opt+Cmd+S</strong>.</p>
+(<a href="first-run.html#zellij-or-a-plain-shell">First run</a>). A zellij tab asks before closing
+while one of its panes runs a program, but it shows no running dot and isn't listed when you
+quit. Do the <strong>Signs</strong> and <strong>Quit</strong> items in plain shell tabs: open them with <strong>Opt+Cmd+S</strong>.</p>
 <h2 id="checklist">Checklist</h2>
 <p>Tick each one off as you go. "Expect" says what should happen.</p>
 <h3 id="tabs">Tabs</h3>
@@ -89,7 +88,9 @@ after you <code>cd</code> elsewhere.</li>
 <li><input disabled="" type="checkbox"/>
 <strong>Close and reopen</strong>: Cmd+W, then Cmd+Shift+T. Expect the tab back with its output.</li>
 <li><input disabled="" type="checkbox"/>
-<strong>Close a busy tab</strong>: run <code>sleep 60</code>, then Cmd+W. Expect a question first.</li>
+<strong>Close a busy tab</strong>: run <code>sleep 60</code>, then Cmd+W. Expect a question first. In a zellij
+tab too: the question names the program and says the session keeps running. At a bare
+prompt the tab closes at once.</li>
 <li><input disabled="" type="checkbox"/>
 <strong>Pin</strong>: right-click a tab, <strong>Pin tab</strong>. Expect it at the top with a pin, and a question
 when you try to close it.</li>
@@ -246,7 +247,7 @@ file contents. Look it over before sending if that matters to you.</p>
 <p>Also good to report: anything slow, anything that looked odd, any word you didn't
 understand, and anything you expected to find but couldn't.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/54eae95ce55de1bd6a14b756a1bb6249f22bae4d/docs/user/14-testing-guide.md"><code>docs/user/14-testing-guide.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/54eae95ce55de1bd6a14b756a1bb6249f22bae4d"><code>54eae95ce55d</code></a> · Tabterm 0.1.28</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/9ea564e5aa14dfe3578e334c46314fa42fd0b5db/docs/user/14-testing-guide.md"><code>docs/user/14-testing-guide.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/9ea564e5aa14dfe3578e334c46314fa42fd0b5db"><code>9ea564e5aa14</code></a> · Tabterm 0.1.30</footer>
 </main>
 </div>
 </body>

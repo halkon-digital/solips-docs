@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.28</span>
+<span class="version">0.1.30</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -109,6 +109,31 @@ but always in either case, capital letters too.</li>
 <li>Each row shows the tab's name and folder, with its sign and new-output dot.</li>
 <li>Under <strong>RECENTLY CLOSED</strong>, matching closed tabs are listed too.</li>
 </ul>
+<h3 id="tabs-are-listed-by-status">Tabs are listed by status</h3>
+<p>Open tabs are listed in four groups, whether you have typed or not, so the list doubles as a
+to-do list of your tabs:</p>
+<ol>
+<li><strong>Needs attention</strong>: a program waits for you (<strong>?</strong>), or the bell rang.</li>
+<li><strong>Finished</strong>: a command finished (✓), failed (<strong>!</strong>) or ended (grey ring), or a coding agent
+finished. A failed command is here, not under needs attention: it has ended, and nothing
+is waiting for you.</li>
+<li><strong>Working</strong>: something runs (the dot), or a coding agent works (its spinner).</li>
+<li><strong>Everything else</strong>: no sign, an idle coding agent, or only new output.</li>
+</ol>
+<p>Within a group, the most recent comes first:</p>
+<ul>
+<li><strong>Needs attention</strong>: the tab that asked for you last.</li>
+<li><strong>Finished</strong>: the tab that finished last.</li>
+<li><strong>Working</strong>: the tab that started last, or last printed something while you were elsewhere.</li>
+<li><strong>Everything else</strong>: your current tab, then the tab you used last, and so on. Tabs you
+haven't opened since Tabterm started keep their order in the tab bar.</li>
+</ul>
+<p>When you type, tabs that don't match aren't listed. In each group, tabs whose name, folder or
+program contains what you typed come first, then tabs that only have its letters in order;
+each of those is again most recent first. A tab split into panes goes by the sign its row shows
+(the most urgent of its panes). When the list opens, your current tab is highlighted wherever it is
+listed. If a tab's status changes while the list is open, the list sorts again and the
+highlight stays on the same tab.</p>
 <div class="table-wrap"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody>
 <tr><td>↑ / ↓, Ctrl+P / Ctrl+N</td><td>Move</td></tr>
 <tr><td><strong>Enter</strong></td><td>Go to the tab (reopen it, for a closed one)</td></tr>
@@ -118,7 +143,7 @@ but always in either case, capital letters too.</li>
 <p>Hovering a row shows an <strong>×</strong> that closes that tab. A tab inside a folded group is unfolded
 when you go to it.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/54eae95ce55de1bd6a14b756a1bb6249f22bae4d/docs/user/07-file-picker-and-search.md"><code>docs/user/07-file-picker-and-search.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/54eae95ce55de1bd6a14b756a1bb6249f22bae4d"><code>54eae95ce55d</code></a> · Tabterm 0.1.28</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/9ea564e5aa14dfe3578e334c46314fa42fd0b5db/docs/user/07-file-picker-and-search.md"><code>docs/user/07-file-picker-and-search.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/9ea564e5aa14dfe3578e334c46314fa42fd0b5db"><code>9ea564e5aa14</code></a> · Tabterm 0.1.30</footer>
 </main>
 </div>
 </body>

@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.28</span>
+<span class="version">0.1.30</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -114,8 +114,15 @@ example <code>projects-4kq9</code>; a tab in your home folder gets <code>home-�
 already shows. The name is saved with the tab.</p>
 <h2 id="closing-reattaching-and-killing">Closing, reattaching and killing</h2>
 <ul>
-<li><strong>Closing a zellij tab detaches</strong> from the session: it keeps running, nothing is asked, and
-the tab goes to <strong>Recently closed</strong> as "… (zellij <em>name</em>)". Reopening it reattaches.</li>
+<li><strong>Closing a zellij tab detaches</strong> from the session: it keeps running, with everything in its
+panes, and the tab goes to <strong>Recently closed</strong> as "… (zellij <em>name</em>)". Reopening it
+reattaches.</li>
+<li><strong>Tabterm asks first</strong> when a pane of the session runs a program other than its shell (say
+<code>vim</code> or a build): "Close this tab? It is still running vim in zellij session <em>name</em>." With
+zellij older than 0.46.1, or in the first moment after the tab starts, Tabterm can't see the
+panes yet, so it asks too. A session whose panes all sit at a shell prompt closes at once.
+This holds for Cmd+W, the ×, the tab menu, tab search, <strong>Close other tabs</strong>, <strong>Close tabs
+below</strong>, closing or deleting a group, and Cmd+W on a split pane.</li>
 <li><strong>When zellij ends inside the tab</strong> (you detach, quit zellij, or the session is killed) the
 tab stays open with a message, "Detached from zellij session <em>name</em>." or "Zellij session
 <em>name</em> ended.", and two buttons: <strong>Reattach</strong> (or press Enter) and <strong>Close tab</strong>.
@@ -192,7 +199,7 @@ folder and your own <code>zellij ls</code> won't list them. Set it for login she
 from the front pane's folder.</li>
 </ul>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/54eae95ce55de1bd6a14b756a1bb6249f22bae4d/docs/user/09-zellij.md"><code>docs/user/09-zellij.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/54eae95ce55de1bd6a14b756a1bb6249f22bae4d"><code>54eae95ce55d</code></a> · Tabterm 0.1.28</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/9ea564e5aa14dfe3578e334c46314fa42fd0b5db/docs/user/09-zellij.md"><code>docs/user/09-zellij.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/9ea564e5aa14dfe3578e334c46314fa42fd0b5db"><code>9ea564e5aa14</code></a> · Tabterm 0.1.30</footer>
 </main>
 </div>
 </body>

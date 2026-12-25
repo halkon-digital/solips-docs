@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.28</span>
+<span class="version">0.1.30</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -71,12 +71,9 @@ Debian calls <code>amd64</code>):</p>
 <tr><td><code>tabterm-&lt;version&gt;-linux-x86_64.tar.gz</code></td><td>Any other Linux, installed by hand (Arch Linux, for example)</td></tr>
 <tr><td><code>tabterm-&lt;version&gt;-windows-x64.msi</code></td><td>Windows on a 64-bit Intel or AMD PC: the installer</td></tr>
 <tr><td><code>tabterm-&lt;version&gt;-windows-x64.zip</code></td><td>The same, without installing (no administrator rights needed)</td></tr>
-<tr><td><code>tabterm-&lt;version&gt;-windows-arm64.msi</code></td><td>Windows on an ARM PC (Snapdragon and the like): the installer</td></tr>
-<tr><td><code>tabterm-&lt;version&gt;-windows-arm64.zip</code></td><td>The same, without installing</td></tr>
 <tr><td><code>SHA256SUMS</code></td><td>Checksums, to check a download wasn't damaged</td></tr>
 </tbody></table></div>
-<p>There is no build for Intel Macs or ARM Linux in the releases yet. (The ARM Linux packages,
-<code>arm64</code>/<code>aarch64</code> in their names, are ready and come with a release once they are turned on.)</p>
+<p>There is no build for Intel Macs, ARM Linux or Windows on ARM.</p>
 <p>Now and then a release is missing one system's files (macOS, Linux or Windows), because they
 failed their tests that time; the release's notes then start with "Not in this release" and say
 which. Take that system's files from an earlier release that has them, or wait for the next one.</p>
@@ -177,12 +174,11 @@ and icon, and tab completion for bash, zsh and fish), under <code>usr/</code>. U
 <p>On <strong>Arch Linux</strong> this is the way for now. A <code>tabterm-bin</code> package for the Arch User Repository
 is made with every release, but it isn't published there yet.</p>
 <h2 id="windows">Windows</h2>
-<p>Tabterm needs Windows 10 (version 1809 or later) or Windows 11. Pick <code>x64</code> for an Intel or AMD
-PC and <code>arm64</code> for an ARM PC (<strong>Settings → System → About</strong> shows "x64-based processor" or
-"ARM-based processor").</p>
+<p>Tabterm needs Windows 10 (version 1809 or later) or Windows 11 on a 64-bit Intel or AMD PC
+(<strong>Settings → System → About</strong> shows "x64-based processor").</p>
 <h3 id="with-the-installer-msi">With the installer (.msi)</h3>
 <ol>
-<li>Download <code>tabterm-&lt;version&gt;-windows-x64.msi</code> (or <code>-arm64.msi</code>) from
+<li>Download <code>tabterm-&lt;version&gt;-windows-x64.msi</code> from
 <a href="https://github.com/halkon-digital/solips/releases/latest">https://github.com/halkon-digital/solips/releases/latest</a>.</li>
 <li>Open it. If <strong>Windows protected your PC</strong> appears, click <strong>More info</strong>, then <strong>Run anyway</strong>.
 Tabterm isn't signed with a code-signing certificate yet, so SmartScreen warns about it.</li>
@@ -194,12 +190,12 @@ installing, since the installer puts it on <code>PATH</code>.</li>
 <p>It installs to <code>C:\Program Files\Tabterm</code>. To remove it: <strong>Settings → Apps → Installed apps →
 Tabterm → Uninstall</strong>. A newer <code>.msi</code> installs over an older one.</p>
 <h3 id="without-installing-zip">Without installing (.zip)</h3>
-<p>Download <code>tabterm-&lt;version&gt;-windows-x64.zip</code> (or <code>-arm64.zip</code>), right-click it, choose
+<p>Download <code>tabterm-&lt;version&gt;-windows-x64.zip</code>, right-click it, choose
 <strong>Extract All</strong>, and run <code>tabterm.exe</code> from the <code>Tabterm</code> folder inside. No administrator
 rights are needed; there is no Start menu entry, and <code>tabterm</code> isn't on <code>PATH</code> unless you add
 the folder yourself. SmartScreen may warn the first time, as above. To remove it, delete the
 folder.</p>
-<p>With <code>gh</code> instead of the browser: <code>gh release download --repo halkon-digital/solips --pattern '*windows-x64.msi'</code> (or <code>*.zip</code>, or <code>arm64</code>).</p>
+<p>With <code>gh</code> instead of the browser: <code>gh release download --repo halkon-digital/solips --pattern '*windows-x64.msi'</code> (or <code>'*windows-x64.zip'</code>).</p>
 <h3 id="on-windows">On Windows</h3>
 <ul>
 <li><strong>The shell</strong>: a new tab starts PowerShell 7 (<code>pwsh</code>) when it's installed, else Windows
@@ -245,7 +241,7 @@ groups and Scratchpad are kept in your own folders, not in the app, so they stay
 <h2 id="building-it-yourself">Building it yourself</h2>
 <p>To build from the source code instead, see <a href="developer-start.html">Developer start</a>.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/54eae95ce55de1bd6a14b756a1bb6249f22bae4d/docs/user/01-install.md"><code>docs/user/01-install.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/54eae95ce55de1bd6a14b756a1bb6249f22bae4d"><code>54eae95ce55d</code></a> · Tabterm 0.1.28</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/9ea564e5aa14dfe3578e334c46314fa42fd0b5db/docs/user/01-install.md"><code>docs/user/01-install.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/9ea564e5aa14dfe3578e334c46314fa42fd0b5db"><code>9ea564e5aa14</code></a> · Tabterm 0.1.30</footer>
 </main>
 </div>
 </body>

@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="../index.html">Tabterm</a>
-<span class="version">0.1.28</span>
+<span class="version">0.1.30</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -118,7 +118,7 @@
 <li>The other kind is always at hand: <code>Opt+Cmd+S</code> (<code>Ctrl+Alt+Shift+S</code> on Linux and Windows) or <strong>New shell tab</strong> opens a plain shell, <code>Opt+Cmd+Z</code> (<code>Ctrl+Alt+Shift+Z</code>) or <strong>New zellij tab</strong> a zellij session, from a tab's right-click menu, the <code>▾</code> menu or a right-click on <code>+</code></li>
 <li>A zellij tab runs its own session in the tab's folder. It starts through your login shell (<code>$SHELL -l</code>), so zellij is found on your <code>PATH</code>; the session is named after the folder (like <code>projects-k3x9</code>)</li>
 <li>The session is saved with the tab: when TabTerm starts again the tab reattaches to it, and says so when it had to start a new one or bring an ended one back</li>
-<li><code>Cmd+W</code> only detaches: the session keeps running and the tab goes to <em>Recently closed</em> (as <em>zellij NAME</em>), where reopening it reattaches. When you detach or quit zellij inside the tab, the tab stays with <strong>Reattach</strong> (<code>Enter</code>) and <strong>Close tab</strong></li>
+<li><code>Cmd+W</code> only detaches: the session keeps running and the tab goes to <em>Recently closed</em> (as <em>zellij NAME</em>), where reopening it reattaches. It asks first when a pane of the session runs a program other than its shell (or, before zellij 0.46.1, always). When you detach or quit zellij inside the tab, the tab stays with <strong>Reattach</strong> (<code>Enter</code>) and <strong>Close tab</strong></li>
 <li><strong>Kill zellij session…</strong> in the tab's menu ends the session for good, after asking</li>
 <li>With zellij 0.46.1 or later, the tab's hover card lists its panes with their command, folder and how the last command ended, tab search finds them, and the tab's title and folder follow the pane in front</li>
 </ul>
@@ -137,7 +137,7 @@
 <li>Windows: stderr only, for now</li>
 </ul>
 
-<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/54eae95ce55de1bd6a14b756a1bb6249f22bae4d/src/markdown.rs"><code>src/markdown.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/54eae95ce55de1bd6a14b756a1bb6249f22bae4d"><code>54eae95ce55d</code></a> · Tabterm 0.1.28</footer>
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/9ea564e5aa14dfe3578e334c46314fa42fd0b5db/src/markdown.rs"><code>src/markdown.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/9ea564e5aa14dfe3578e334c46314fa42fd0b5db"><code>9ea564e5aa14</code></a> · Tabterm 0.1.30</footer>
 </main>
 </div>
 </body>

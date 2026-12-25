@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.28</span>
+<span class="version">0.1.30</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -127,6 +127,17 @@ shell takes longer than 500 milliseconds to answer, and then opens shells
 <strong>zellij session</strong> under NEW TABS OPEN AS (right-click an empty part of the tab list).</p>
 <p><strong>I want plain shells, not zellij.</strong> Right-click an empty part of the tab list and choose
 <strong>shell</strong> under NEW TABS OPEN AS.</p>
+<p><strong>On a Mac, a program in a zellij tab can't reach other machines on your network</strong>, failing for
+example with <code>No route to host</code>, while the same program works in a shell tab. macOS decides a
+zellij pane's <strong>Local Network</strong> access by the Tabterm build that started the session. Earlier
+upgrades gave each build a new identity, so sessions started before them lost the access.
+Packaged Tabterm now keeps one identity across upgrades, but a session that is already blocked
+stays blocked: <strong>recreate it once</strong>. Recreating a session <strong>ends every program running in it</strong>,
+so save your work and stop what you can first. Then right-click the tab, choose <strong>Kill zellij
+session…</strong>, and open a new zellij tab (Opt+Cmd+Z). Each pane of a split zellij tab has a
+session of its own, and <strong>Kill zellij session…</strong> acts on the pane that has the keys: repeat it
+for each blocked pane. Also check that Tabterm is switched on under System Settings ▸ Privacy &amp;
+Security ▸ Local Network.</p>
 <p><strong><code>zellij ls</code> doesn't list Tabterm's sessions.</strong> You probably set <code>ZELLIJ_SOCKET_DIR</code> only for
 interactive shells. Set it for login shells too (<a href="zellij.html#limits">zellij tabs</a>).</p>
 <h2 id="symbols-and-emoji">Symbols and emoji</h2>
@@ -152,7 +163,7 @@ Use <strong>Ctrl+Shift+C</strong> and <strong>Ctrl+Shift+V</strong> (<a href="co
 <h2 id="still-stuck">Still stuck</h2>
 <p>Send a report as described in the <a href="testing-guide.html#how-to-report-a-problem">testing guide</a>.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/54eae95ce55de1bd6a14b756a1bb6249f22bae4d/docs/user/13-troubleshooting.md"><code>docs/user/13-troubleshooting.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/54eae95ce55de1bd6a14b756a1bb6249f22bae4d"><code>54eae95ce55d</code></a> · Tabterm 0.1.28</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/9ea564e5aa14dfe3578e334c46314fa42fd0b5db/docs/user/13-troubleshooting.md"><code>docs/user/13-troubleshooting.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/9ea564e5aa14dfe3578e334c46314fa42fd0b5db"><code>9ea564e5aa14</code></a> · Tabterm 0.1.30</footer>
 </main>
 </div>
 </body>

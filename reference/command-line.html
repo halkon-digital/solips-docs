@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="../index.html">Tabterm</a>
-<span class="version">0.1.28</span>
+<span class="version">0.1.30</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -92,6 +92,7 @@ Works in any TabTerm tab, also inside zellij or tmux. Over ssh it does not work 
 <tr><td><code>--tabs &lt;n&gt;</code></td><td>for measurements</td><td>Open n tabs at start, each running <code>-e</code>'s program.</td></tr>
 <tr><td><code>--frame-stats</code></td><td>for measurements</td><td>Print frame timings to stderr on exit: every frame's time, the first frame's and the startup's (from the program's start to the end of the first frame's egui pass), and the terminal's share of each frame.</td></tr>
 <tr><td><code>--key-latency &lt;n&gt;</code></td><td>for measurements</td><td>With <code>--frame-stats</code> (which it turns on), type n keys into the first tab, one at a time from 1.5 s after the start, and print the time from each key to the end of the frame that shows its echo.</td></tr>
+<tr><td><code>--switch-latency &lt;n&gt;</code></td><td>for measurements</td><td>Like <code>--key-latency</code>, but each key is Ctrl+Tab (the next tab), timed to the end of the frame that shows the next tab (<code>n</code> is kept in <code>key_latency</code>).</td></tr>
 <tr><td><code>--socket &lt;path&gt;</code></td><td>for tests</td><td>Listen for the <code>preview</code> command here, and keep the <code>preview</code> link and piped input in folders beside it, instead of the per-user places.</td></tr>
 <tr><td><code>--screenshot-delay &lt;secs&gt;</code></td><td>for tests</td><td>Take the screenshot no sooner than this.</td></tr>
 <tr><td><code>--picker &lt;folder&gt;</code></td><td>for screenshots</td><td>Open the file picker on this folder.</td></tr>
@@ -102,11 +103,13 @@ Works in any TabTerm tab, also inside zellij or tmux. Over ssh it does not work 
 <tr><td><code>--tab-bar-width &lt;px&gt;</code></td><td>for screenshots with <code>-e</code></td><td>The tab bar's width at start, kept inside 110-280 px.</td></tr>
 <tr><td><code>--tab-bar-orientation vertical|horizontal</code></td><td>for screenshots</td><td>Tabs on the side or on top at start.</td></tr>
 <tr><td><code>--tab-menu &lt;n&gt;</code></td><td>for screenshots</td><td>Open the nth tab's right-click menu (1-based).</td></tr>
+<tr><td><code>--close-tab &lt;n&gt;</code></td><td>for screenshots</td><td>Close the nth tab (1-based) as Cmd+W would, once <code>--screenshot-delay</code> has passed, so the shot shows its question if it asks.</td></tr>
 <tr><td><code>--tab-hover-card &lt;n&gt;</code></td><td>for screenshots</td><td>Show the nth tab's hover card (1-based) without hovering it.</td></tr>
 <tr><td><code>--hover-link &lt;col&gt;,&lt;row&gt;</code></td><td>for screenshots</td><td>The terminal's cell at that column and row (0-based) is shown as hovered with Cmd/Ctrl held: its link underlined, with its tooltip.</td></tr>
 <tr><td><code>--tab-bar-collapsed</code></td><td>for screenshots</td><td>Start with the tab bar collapsed to icons.</td></tr>
 <tr><td><code>--tab-bar-peek</code></td><td>for screenshots</td><td>With the bar collapsed, show the whole list over the terminal as hovering it does.</td></tr>
 <tr><td><code>--group-editor</code></td><td>for screenshots</td><td>Open the group editor on the first tab group.</td></tr>
+<tr><td><code>--tab-search</code></td><td>for screenshots and measurements with <code>-e</code></td><td>Open tab search at start.</td></tr>
 <tr><td><code>--minimized</code></td><td>for tests</td><td>Minimize the window at start, so a check can see that a measurement run still finishes while its window isn't shown.</td></tr>
 <tr><td><code>--preview-wrap on|off</code>, <code>--preview-line-numbers on|off</code></td><td>for screenshots</td><td>Text previews' word wrap and line numbers at start, over the session's.</td></tr>
 <tr><td><code>--preview-edit</code></td><td>for screenshots</td><td>Edit the <code>--preview</code> file in the pane at start.</td></tr>
@@ -118,7 +121,7 @@ Works in any TabTerm tab, also inside zellij or tmux. Over ssh it does not work 
 <tr><td><code>--write-completions &lt;folder&gt;</code></td><td>for packaging</td><td>Write the bash, zsh and fish completions there and quit, opening no window. The Linux packages install them.</td></tr>
 </tbody></table></div>
 
-<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/54eae95ce55de1bd6a14b756a1bb6249f22bae4d/src/main.rs"><code>src/main.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/54eae95ce55de1bd6a14b756a1bb6249f22bae4d/src/preview_cli.rs"><code>src/preview_cli.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/54eae95ce55de1bd6a14b756a1bb6249f22bae4d"><code>54eae95ce55d</code></a> · Tabterm 0.1.28</footer>
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/9ea564e5aa14dfe3578e334c46314fa42fd0b5db/src/main.rs"><code>src/main.rs</code></a>, <a href="https://github.com/halkon-digital/solips/blob/9ea564e5aa14dfe3578e334c46314fa42fd0b5db/src/preview_cli.rs"><code>src/preview_cli.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/9ea564e5aa14dfe3578e334c46314fa42fd0b5db"><code>9ea564e5aa14</code></a> · Tabterm 0.1.30</footer>
 </main>
 </div>
 </body>
