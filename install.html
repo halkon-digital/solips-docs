@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.33</span>
+<span class="version">0.1.34</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -61,21 +61,25 @@ version (0.1.15, 0.1.16...), so the newest release is always the one to test.</p
 <p>The repository is private: you need a GitHub account that has been given access. If the
 link below shows "404 — page not found", you are not signed in or don't have access yet;
 ask the person who invited you.</p>
-<p>Each release has these files. The Linux ones are for a 64-bit Intel or AMD PC (<code>x86_64</code>, which
-Debian calls <code>amd64</code>):</p>
+<p>Each release has these files. The Linux ones come for a 64-bit Intel or AMD PC (<code>x86_64</code>, which
+Debian calls <code>amd64</code>) and for 64-bit ARM (<code>aarch64</code>, which Debian calls <code>arm64</code>); <code>uname -m</code> says
+which you have:</p>
 <div class="table-wrap"><table><thead><tr><th>File</th><th>For</th></tr></thead><tbody>
 <tr><td><code>tabterm-&lt;version&gt;-macos-arm64.dmg</code></td><td>Macs with Apple silicon (M1 and later)</td></tr>
-<tr><td><code>tabterm_&lt;version&gt;-1_amd64.deb</code></td><td>Debian</td></tr>
+<tr><td><code>tabterm_&lt;version&gt;-1_amd64.deb</code></td><td>Debian, Intel or AMD</td></tr>
+<tr><td><code>tabterm_&lt;version&gt;-1_arm64.deb</code></td><td>Debian, ARM</td></tr>
 <tr><td><code>tabterm-&lt;version&gt;-linux-x86_64.tar.gz</code></td><td>Arch Linux</td></tr>
+<tr><td><code>tabterm-&lt;version&gt;-linux-aarch64.tar.gz</code></td><td>Arch Linux ARM</td></tr>
 <tr><td><code>tabterm-&lt;version&gt;-windows-x64.msi</code></td><td>Windows on a 64-bit Intel or AMD PC: the installer</td></tr>
 <tr><td><code>tabterm-&lt;version&gt;-windows-x64.zip</code></td><td>The same, without installing (no administrator rights needed)</td></tr>
 <tr><td><code>SHA256SUMS</code></td><td>Checksums, to check a download wasn't damaged</td></tr>
 </tbody></table></div>
-<p>There is no build for Intel Macs, ARM Linux or Windows on ARM.</p>
+<p>There is no build for Intel Macs, 32-bit ARM Linux or Windows on ARM. The ARM Linux packages
+are built and tested by emulation, not on an ARM computer.</p>
 <p>Now and then a release is missing one system's files (macOS, Linux or Windows), because they
 failed their tests that time; the release's notes then start with "Not in this release" and say
 which. Take that system's files from an earlier release that has them, or wait for the next one.</p>
-<p>The Linux packages are for Debian 12 or newer and Arch Linux. Both need glibc 2.35 or later,
+<p>The Linux packages are for Debian 12 or newer, Arch Linux and Arch Linux ARM. Both need glibc 2.35 or later,
 GTK 3 and WebKitGTK 4.1 (the library the preview pane shows web pages with).</p>
 <h2 id="macos-apple-silicon">macOS (Apple silicon)</h2>
 <p>Tabterm needs macOS 11 (Big Sur) or later.</p>
@@ -96,7 +100,8 @@ that, open it like any other app (Launchpad, Spotlight, the Dock).</p>
 <pre><code class="language-sh">gh release download --repo halkon-digital/solips --pattern '*.dmg'
 </code></pre>
 <h2 id="debian">Debian</h2>
-<p>The <code>.deb</code> is tested on clean installs of Debian 12 and 13.</p>
+<p>The <code>.deb</code> is tested on clean installs of Debian 12 and 13. On ARM, use <code>arm64</code> where the steps
+below say <code>amd64</code>.</p>
 <ol>
 <li>
 <p>Download the <code>.deb</code> from
@@ -122,7 +127,8 @@ graphics libraries). Run this in the folder you downloaded to, using the real fi
 <h2 id="arch-linux">Arch Linux</h2>
 <p>The <code>.tar.gz</code> holds the same files the <code>.deb</code> installs (the program, its menu entry and icon, and
 tab completion for bash, zsh and fish), under <code>usr/</code>. It is tested on a clean install of Arch
-Linux.</p>
+Linux (<code>x86_64</code>) and Arch Linux ARM (<code>aarch64</code>). On ARM, use <code>aarch64</code> where the steps below say
+<code>x86_64</code>.</p>
 <p>Download the <code>.tar.gz</code> from the release page, or with <code>gh</code>:</p>
 <pre><code class="language-sh">gh release download --repo halkon-digital/solips --pattern '*-linux-x86_64.tar.gz'
 </code></pre>
@@ -133,7 +139,7 @@ Linux.</p>
 <pre><code class="language-sh">sudo cp -r usr/. /usr/local/
 </code></pre>
 <p>The <code>INSTALL.md</code> inside the archive says how to remove it again. A <code>tabterm-bin</code> package for the
-Arch User Repository is made with every release, but it isn't published there yet.</p>
+Arch User Repository (<code>x86_64</code> only) is made with every release, but it isn't published there yet.</p>
 <h2 id="windows">Windows</h2>
 <p>Tabterm needs Windows 10 (version 1809 or later) or Windows 11 on a 64-bit Intel or AMD PC
 (<strong>Settings → System → About</strong> shows "x64-based processor").</p>
@@ -201,7 +207,7 @@ in the app, so they stay (<a href="settings-and-files.html">Settings and files</
 <h2 id="building-it-yourself">Building it yourself</h2>
 <p>To build from the source code instead, see <a href="developer-start.html">Developer start</a>.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/4051933aa815aeed376fb5881258738258762675/docs/user/01-install.md"><code>docs/user/01-install.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/4051933aa815aeed376fb5881258738258762675"><code>4051933aa815</code></a> · Tabterm 0.1.33</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/b38a61909ddfc4d59c34570eb1ede72a64c7818e/docs/user/01-install.md"><code>docs/user/01-install.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/b38a61909ddfc4d59c34570eb1ede72a64c7818e"><code>b38a61909ddf</code></a> · Tabterm 0.1.34</footer>
 </main>
 </div>
 </body>
