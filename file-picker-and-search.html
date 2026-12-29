@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.31</span>
+<span class="version">0.1.33</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -100,7 +100,8 @@ in the pane.</p>
 500 best matches, then <em>…and N more — keep typing to narrow</em>.</p>
 <h2 id="tab-search">Tab search</h2>
 <p>Press <strong>Cmd+Shift+A</strong> (Linux <strong>Ctrl+Shift+A</strong>). A list opens over the top of the tab list
-(under the left end of the strip, with tabs on top), with your current tab highlighted.</p>
+(under the left end of the strip, with tabs on top), with its top row highlighted: the tab
+that most needs you (see below), so <strong>Enter</strong> takes you straight there.</p>
 <ul>
 <li>Type to filter by a tab's <strong>name, folder or program</strong>; for zellij tabs also the session's
 name and its panes' commands and folders. Letters match in order, as in the file picker,
@@ -109,30 +110,38 @@ but always in either case, capital letters too.</li>
 <li>Each row shows the tab's name and folder, with its sign and new-output dot.</li>
 <li>Under <strong>RECENTLY CLOSED</strong>, matching closed tabs are listed too.</li>
 </ul>
-<h3 id="tabs-are-listed-by-status">Tabs are listed by status</h3>
+<h3 id="tabs-are-listed-by-what-needs-you-most">Tabs are listed by what needs you most</h3>
 <p>Open tabs are listed in four groups, whether you have typed or not, so the list doubles as a
 to-do list of your tabs:</p>
 <ol>
-<li><strong>Needs attention</strong>: a program waits for you (<strong>?</strong>), or the bell rang.</li>
-<li><strong>Finished</strong>: a command finished (✓), failed (<strong>!</strong>) or ended (grey ring), or a coding agent
-finished. A failed command is here, not under needs attention: it has ended, and nothing
-is waiting for you.</li>
-<li><strong>Working</strong>: something runs (the dot), or a coding agent works (its spinner).</li>
-<li><strong>Everything else</strong>: no sign, an idle coding agent, or only new output.</li>
+<li><strong>Needs an answer</strong>: a program waits for you (<strong>?</strong>), such as a permission or a question,
+or the bell rang.</li>
+<li><strong>Done, not yet seen</strong>: a command finished (✓), failed (<strong>!</strong>) or ended (grey ring), or a
+coding agent finished its turn. These signs go away when you look at the tab, so this group
+is what you haven't seen yet. A failed command is here, not under needs an answer: it has
+ended, and nothing is waiting for you.</li>
+<li><strong>Recent activity</strong>: something runs (the dot), a coding agent works (its spinner), or
+something happened in the tab in the 5 minutes before you opened the list: it printed
+while you were elsewhere, or a command started or finished there.</li>
+<li><strong>Everything else</strong>: no sign and nothing lately, or an idle coding agent.</li>
 </ol>
 <p>Within a group, the most recent comes first:</p>
 <ul>
-<li><strong>Needs attention</strong>: the tab that asked for you last.</li>
-<li><strong>Finished</strong>: the tab that finished last.</li>
-<li><strong>Working</strong>: the tab that started last, or last printed something while you were elsewhere.</li>
-<li><strong>Everything else</strong>: your current tab, then the tab you used last, and so on. Tabs you
-haven't opened since Tabterm started keep their order in the tab bar.</li>
+<li><strong>Needs an answer</strong>: the tab that asked for you last.</li>
+<li><strong>Done</strong>: the tab that finished last.</li>
+<li><strong>Recent activity</strong>: the tab where something happened last.</li>
+<li><strong>Everything else</strong>: your current tab, then the tab you used or that printed last, and so
+on. Tabs you haven't opened since Tabterm started keep their order in the tab bar.</li>
 </ul>
+<p>Your current tab is never under recent activity, even when something runs in it: you are
+already there. Switching away from a tab is not activity in it. "The 5 minutes" counts back
+from when the list opened: tabs don't move between groups just because time passes while the
+list is open.</p>
 <p>When you type, tabs that don't match aren't listed. In each group, tabs whose name, folder or
 program contains what you typed come first, then tabs that only have its letters in order;
 each of those is again most recent first. A tab split into panes goes by the sign its row shows
-(the most urgent of its panes). When the list opens, your current tab is highlighted wherever it is
-listed. If a tab's status changes while the list is open, the list sorts again and the
+(the most urgent of its panes). When the list opens, and each time you type, the top row is
+highlighted. If a tab's status changes while the list is open, the list sorts again and the
 highlight stays on the same tab.</p>
 <div class="table-wrap"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody>
 <tr><td>↑ / ↓, Ctrl+P / Ctrl+N</td><td>Move</td></tr>
@@ -143,7 +152,7 @@ highlight stays on the same tab.</p>
 <p>Hovering a row shows an <strong>×</strong> that closes that tab. A tab inside a folded group is unfolded
 when you go to it.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ab20bded67e99f95c7845e91b6be3cc228859bd1/docs/user/07-file-picker-and-search.md"><code>docs/user/07-file-picker-and-search.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ab20bded67e99f95c7845e91b6be3cc228859bd1"><code>ab20bded67e9</code></a> · Tabterm 0.1.31</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/4051933aa815aeed376fb5881258738258762675/docs/user/07-file-picker-and-search.md"><code>docs/user/07-file-picker-and-search.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/4051933aa815aeed376fb5881258738258762675"><code>4051933aa815</code></a> · Tabterm 0.1.33</footer>
 </main>
 </div>
 </body>

@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.31</span>
+<span class="version">0.1.33</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -65,10 +65,8 @@ ask the person who invited you.</p>
 Debian calls <code>amd64</code>):</p>
 <div class="table-wrap"><table><thead><tr><th>File</th><th>For</th></tr></thead><tbody>
 <tr><td><code>tabterm-&lt;version&gt;-macos-arm64.dmg</code></td><td>Macs with Apple silicon (M1 and later)</td></tr>
-<tr><td><code>tabterm_&lt;version&gt;-1_amd64.deb</code></td><td>Debian and Ubuntu</td></tr>
-<tr><td><code>tabterm-&lt;version&gt;-1.x86_64.rpm</code></td><td>Fedora, openSUSE, AlmaLinux and Rocky Linux 10</td></tr>
-<tr><td><code>tabterm-&lt;version&gt;-x86_64.AppImage</code></td><td>Any other Linux, without installing</td></tr>
-<tr><td><code>tabterm-&lt;version&gt;-linux-x86_64.tar.gz</code></td><td>Any other Linux, installed by hand (Arch Linux, for example)</td></tr>
+<tr><td><code>tabterm_&lt;version&gt;-1_amd64.deb</code></td><td>Debian</td></tr>
+<tr><td><code>tabterm-&lt;version&gt;-linux-x86_64.tar.gz</code></td><td>Arch Linux</td></tr>
 <tr><td><code>tabterm-&lt;version&gt;-windows-x64.msi</code></td><td>Windows on a 64-bit Intel or AMD PC: the installer</td></tr>
 <tr><td><code>tabterm-&lt;version&gt;-windows-x64.zip</code></td><td>The same, without installing (no administrator rights needed)</td></tr>
 <tr><td><code>SHA256SUMS</code></td><td>Checksums, to check a download wasn't damaged</td></tr>
@@ -77,10 +75,8 @@ Debian calls <code>amd64</code>):</p>
 <p>Now and then a release is missing one system's files (macOS, Linux or Windows), because they
 failed their tests that time; the release's notes then start with "Not in this release" and say
 which. Take that system's files from an earlier release that has them, or wait for the next one.</p>
-<p>Every Linux package needs glibc 2.35 or later, GTK 3 and WebKitGTK 4.1 (the library the preview
-pane shows web pages with): Debian 12, Ubuntu 22.04, RHEL 10 or newer, or a current Fedora,
-openSUSE Tumbleweed or Arch Linux. RHEL, AlmaLinux and Rocky Linux 9 are too old: their glibc is
-2.34 and they have no WebKitGTK 4.1.</p>
+<p>The Linux packages are for Debian 12 or newer and Arch Linux. Both need glibc 2.35 or later,
+GTK 3 and WebKitGTK 4.1 (the library the preview pane shows web pages with).</p>
 <h2 id="macos-apple-silicon">macOS (Apple silicon)</h2>
 <p>Tabterm needs macOS 11 (Big Sur) or later.</p>
 <ol>
@@ -99,8 +95,8 @@ that, open it like any other app (Launchpad, Spotlight, the Dock).</p>
 <code>.dmg</code> into the current folder:</p>
 <pre><code class="language-sh">gh release download --repo halkon-digital/solips --pattern '*.dmg'
 </code></pre>
-<h2 id="debian-or-ubuntu">Debian or Ubuntu</h2>
-<p>The <code>.deb</code> is tested on clean installs of Debian 12 and 13 and Ubuntu 22.04 and 24.04.</p>
+<h2 id="debian">Debian</h2>
+<p>The <code>.deb</code> is tested on clean installs of Debian 12 and 13.</p>
 <ol>
 <li>
 <p>Download the <code>.deb</code> from
@@ -119,60 +115,25 @@ graphics libraries). Run this in the folder you downloaded to, using the real fi
 </li>
 </ol>
 <p>To remove it later: <code>sudo apt remove tabterm</code>.</p>
-<h2 id="fedora-opensuse-almalinux-or-rocky-linux">Fedora, openSUSE, AlmaLinux or Rocky Linux</h2>
-<p>The <code>.rpm</code> is tested on clean installs of the current Fedora, openSUSE Tumbleweed,
-AlmaLinux 10 and Rocky Linux 10.</p>
-<ol>
-<li>
-<p>Download the <code>.rpm</code> from the release page, or with
-<code>gh</code>:</p>
-<pre><code class="language-sh">gh release download --repo halkon-digital/solips --pattern '*.x86_64.rpm'
+<p>The libraries <code>apt</code> installs for it, which you only need to install yourself if you use the
+<code>.tar.gz</code> on Debian instead:</p>
+<pre><code class="language-sh">sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0 libegl1 libgl1 libxkbcommon-x11-0 libxcursor1 libxrandr2 libxi6
 </code></pre>
-</li>
-<li>
-<p>Install it, which also installs what it needs. Use the real file name:</p>
-<ul>
-<li>Fedora: <code>sudo dnf install ./tabterm-0.1.15-1.x86_64.rpm</code></li>
-<li>openSUSE: <code>sudo zypper install --allow-unsigned-rpm ./tabterm-0.1.15-1.x86_64.rpm</code></li>
-<li>AlmaLinux or Rocky Linux 10: WebKitGTK comes from EPEL, so turn it on first, then install:
-<code>sudo dnf install epel-release</code>, then <code>sudo dnf install ./tabterm-0.1.15-1.x86_64.rpm</code>.
-(On Red Hat Enterprise Linux itself, EPEL is set up as its own documentation says.)</li>
-</ul>
-</li>
-<li>
-<p>Start <strong>Tabterm</strong> from your applications menu, or type <code>tabterm</code> in any terminal.</p>
-</li>
-</ol>
-<p>The package isn't signed yet, which is why openSUSE needs <code>--allow-unsigned-rpm</code>. To remove it
-later: <code>sudo dnf remove tabterm</code> or <code>sudo zypper remove tabterm</code>.</p>
-<h2 id="any-other-linux-the-appimage">Any other Linux: the AppImage</h2>
-<p>The AppImage is one file that runs without installing. It doesn't carry GTK or WebKitGTK (they
-would have to match your system's graphics drivers), so install those first with your
-system's package manager, one of:</p>
-<pre><code class="language-sh"># Debian 12 or later, Ubuntu 22.04 or later
-sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0 libegl1 libgl1 libxkbcommon-x11-0 libxcursor1 libxrandr2 libxi6
-# Fedora
-sudo dnf install webkit2gtk4.1 gtk3 libglvnd-egl libglvnd-glx libxkbcommon-x11 libXcursor libXrandr libXi
-# openSUSE Tumbleweed
-sudo zypper install libwebkit2gtk-4_1-0 libgtk-3-0 libglvnd libxkbcommon-x11-0 libXcursor1 libXrandr2 libXi6
-# Arch Linux
-sudo pacman -S --needed webkit2gtk-4.1 gtk3 libglvnd libxkbcommon-x11 libxcursor libxrandr libxi
+<h2 id="arch-linux">Arch Linux</h2>
+<p>The <code>.tar.gz</code> holds the same files the <code>.deb</code> installs (the program, its menu entry and icon, and
+tab completion for bash, zsh and fish), under <code>usr/</code>. It is tested on a clean install of Arch
+Linux.</p>
+<p>Download the <code>.tar.gz</code> from the release page, or with <code>gh</code>:</p>
+<pre><code class="language-sh">gh release download --repo halkon-digital/solips --pattern '*-linux-x86_64.tar.gz'
 </code></pre>
-<p>Then download the AppImage, make it runnable and start it:</p>
-<pre><code class="language-sh">chmod +x tabterm-0.1.15-x86_64.AppImage
-./tabterm-0.1.15-x86_64.AppImage
+<p>Install what Tabterm needs:</p>
+<pre><code class="language-sh">sudo pacman -S --needed webkit2gtk-4.1 gtk3 libglvnd libxkbcommon-x11 libxcursor libxrandr libxi
 </code></pre>
-<p>If it says FUSE is missing, start it with <code>--appimage-extract-and-run</code> after the file name
-(it then unpacks itself to a temporary folder each time). The AppImage doesn't add Tabterm to your applications menu;
-the packages above and the archive below do. It is tested on Ubuntu 22.04, Debian 12, the current
-Fedora and openSUSE Tumbleweed.</p>
-<h2 id="any-other-linux-the-archive">Any other Linux: the archive</h2>
-<p>The <code>.tar.gz</code> holds the same files the <code>.deb</code> and <code>.rpm</code> install (the program, its menu entry
-and icon, and tab completion for bash, zsh and fish), under <code>usr/</code>. Unpack it and follow the
-<code>INSTALL.md</code> inside: install the same libraries as for the AppImage, then
-<code>sudo cp -r usr/. /usr/local/</code>.</p>
-<p>On <strong>Arch Linux</strong> this is the way for now. A <code>tabterm-bin</code> package for the Arch User Repository
-is made with every release, but it isn't published there yet.</p>
+<p>Then unpack the archive, go into the folder it makes and copy its files:</p>
+<pre><code class="language-sh">sudo cp -r usr/. /usr/local/
+</code></pre>
+<p>The <code>INSTALL.md</code> inside the archive says how to remove it again. A <code>tabterm-bin</code> package for the
+Arch User Repository is made with every release, but it isn't published there yet.</p>
 <h2 id="windows">Windows</h2>
 <p>Tabterm needs Windows 10 (version 1809 or later) or Windows 11 on a 64-bit Intel or AMD PC
 (<strong>Settings → System → About</strong> shows "x64-based processor").</p>
@@ -234,14 +195,13 @@ name and version.</li>
 </ul>
 <h2 id="updating">Updating</h2>
 <p>Install the newer release the same way, over the old one: drag the new Tabterm onto
-Applications and replace it (macOS); <code>sudo apt install</code> the new <code>.deb</code>, or <code>dnf</code>/<code>zypper install</code>
-the new <code>.rpm</code>; replace the AppImage file; or copy the new archive's <code>usr/</code> over the old (Linux). Your tabs,
-groups and Scratchpad are kept in your own folders, not in the app, so they stay
-(<a href="settings-and-files.html">Settings and files</a>).</p>
+Applications and replace it (macOS); <code>sudo apt install</code> the new <code>.deb</code>, or copy the new archive's
+<code>usr/</code> over the old (Linux). Your tabs, groups and Scratchpad are kept in your own folders, not
+in the app, so they stay (<a href="settings-and-files.html">Settings and files</a>).</p>
 <h2 id="building-it-yourself">Building it yourself</h2>
 <p>To build from the source code instead, see <a href="developer-start.html">Developer start</a>.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ab20bded67e99f95c7845e91b6be3cc228859bd1/docs/user/01-install.md"><code>docs/user/01-install.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ab20bded67e99f95c7845e91b6be3cc228859bd1"><code>ab20bded67e9</code></a> · Tabterm 0.1.31</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/4051933aa815aeed376fb5881258738258762675/docs/user/01-install.md"><code>docs/user/01-install.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/4051933aa815aeed376fb5881258738258762675"><code>4051933aa815</code></a> · Tabterm 0.1.33</footer>
 </main>
 </div>
 </body>

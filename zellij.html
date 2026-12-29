@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.31</span>
+<span class="version">0.1.33</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -165,22 +165,30 @@ folder, and <code>✓</code> or <code>✗ exit N</code> for how its last command
 <h2 id="signs-on-a-zellij-tab">Signs on a zellij tab</h2>
 <ul>
 <li>
+<p>With zellij 0.46.1 or later, the <strong>pane in front</strong> shows as a plain tab does: the green
+<strong>running dot</strong> while a command runs in it, then the <strong>✓</strong>, or the red <strong>!</strong> with the exit
+status, once it ends (commands of a second or more, in a tab you aren't looking at). This
+comes from what the shell in the pane tells zellij: fish does by itself; zsh and bash
+inside zellij give no exit status, so the tab shows a grey ring when the program ends. A
+command the shell runs by itself (a builtin such as <code>echo</code>, a loop) shows nothing.</p>
+</li>
+<li>
 <p>A <strong>failed command</strong> in a pane you aren't looking at turns the tab red (zellij reports it).</p>
 </li>
 <li>
 <p>A <strong>bell</strong> inside zellij reaches the tab.</p>
 </li>
 <li>
-<p>The green <strong>✓</strong> for a command that worked comes only from zellij, and only for commands
-that ran at least 10 seconds (zellij's <code>done_threshold_secs</code>). To get it for shorter ones,
-add this to zellij's own <code>config.kdl</code>:</p>
+<p>In the other panes, the green <strong>✓</strong> for a command that worked comes only from zellij, and
+only for commands that ran at least 10 seconds (zellij's <code>done_threshold_secs</code>). To get it
+for shorter ones, add this to zellij's own <code>config.kdl</code>:</p>
 <pre><code class="language-kdl">attention {
     done_threshold_secs 1
 }
 </code></pre>
 </li>
 <li>
-<p>zellij itself never shows the green running dot.</p>
+<p>zellij itself, in front with only shells at their prompt, never shows the green running dot.</p>
 </li>
 </ul>
 <h2 id="keys">Keys</h2>
@@ -199,7 +207,7 @@ folder and your own <code>zellij ls</code> won't list them. Set it for login she
 from the front pane's folder.</li>
 </ul>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/ab20bded67e99f95c7845e91b6be3cc228859bd1/docs/user/09-zellij.md"><code>docs/user/09-zellij.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/ab20bded67e99f95c7845e91b6be3cc228859bd1"><code>ab20bded67e9</code></a> · Tabterm 0.1.31</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/4051933aa815aeed376fb5881258738258762675/docs/user/09-zellij.md"><code>docs/user/09-zellij.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/4051933aa815aeed376fb5881258738258762675"><code>4051933aa815</code></a> · Tabterm 0.1.33</footer>
 </main>
 </div>
 </body>
