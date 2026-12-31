@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.36</span>
+<span class="version">0.1.37</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -178,6 +178,7 @@ is alone in its group takes the group along.</p>
 <tr><td>Restart</td><td>Stops what runs and starts a new shell in the same folder; the old text stays, dimmed (asks first if a program is running). On a zellij tab it reads <strong>Reattach</strong></td></tr>
 <tr><td>Copy folder path</td><td>Copies the tab's folder to the clipboard</td></tr>
 <tr><td>Pin tab / Unpin tab</td><td>See <em>Pinned tabs</em></td></tr>
+<tr><td>Move into tab ▸</td><td>Lists the other tabs; pick one and this tab, with all its panes, moves into it (see <em>Moving panes and tabs</em>)</td></tr>
 <tr><td>Add to new group / Move to new group, Add to group ▸, Remove from group</td><td>See <em>Groups</em></td></tr>
 <tr><td>Close tab</td><td>Closes it (Cmd+W)</td></tr>
 <tr><td>Close other tabs</td><td>Closes all but this one and the pinned ones (Opt+Cmd+W; Linux Ctrl+Alt+Shift+W)</td></tr>
@@ -261,6 +262,8 @@ pane is a terminal of its own.</p>
 <tr><td><strong>Opt+Cmd+← → ↑ ↓</strong></td><td><strong>Ctrl+Shift+← → ↑ ↓</strong></td><td>goes to the pane beside</td></tr>
 <tr><td><strong>Opt+Cmd+Enter</strong></td><td><strong>Ctrl+Alt+Shift+Enter</strong></td><td>fills the tab with the pane that has the keys, and back</td></tr>
 <tr><td><strong>Cmd+W</strong>, <strong>Cmd+Shift+W</strong></td><td><strong>Ctrl+Shift+W</strong></td><td>closes the pane that has the keys</td></tr>
+<tr><td><strong>Opt+Shift+Cmd+O</strong></td><td><strong>Ctrl+Alt+Shift+O</strong></td><td>moves the pane that has the keys to a new tab</td></tr>
+<tr><td><strong>Opt+Shift+Cmd+I</strong></td><td><strong>Ctrl+Alt+Shift+I</strong></td><td>moves the tab into the tab above it</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>A new pane</strong> takes half of the pane you split, on the right or below, and gets the keys.
@@ -287,6 +290,24 @@ session…</strong> act on that pane too. The tab's signs (below) are all its pa
 a bell in any pane shows on the tab, and <strong>Cmd+Shift+J</strong> goes to the pane that needs you.</li>
 <li>Split tabs are saved: when Tabterm starts again each pane comes back in its place, with its
 folder and text (a zellij pane reattaches to its session).</li>
+</ul>
+<h3 id="moving-panes-and-tabs">Moving panes and tabs</h3>
+<p>What runs in a pane keeps running when it moves: nothing starts again, and its signs, its
+zellij session and its Claude Code or Codex conversation go with it.</p>
+<ul>
+<li><strong>A pane to a tab of its own:</strong> right-click a split pane → <strong>Move to new tab</strong>, or press
+<strong>Opt+Shift+Cmd+O</strong> (Linux <strong>Ctrl+Alt+Shift+O</strong>) for the pane that has the keys. It becomes
+a new tab right after its tab, pinned or in the same group as that tab, and comes to the
+front. The panes left behind grow into its space. A tab with one pane has no such item: it
+is a tab of its own already.</li>
+<li><strong>A tab into another tab:</strong> right-click a tab → <strong>Move into tab ▸</strong> and pick the tab. The
+tab, with all its panes laid out as they were, lands on the right half of the picked tab's
+pane that has the keys, and keeps the keys. <strong>Opt+Shift+Cmd+I</strong> (Linux
+<strong>Ctrl+Alt+Shift+I</strong>) moves the current tab into the tab above it (the first tab: into the
+one below). The moved tab is gone afterwards, not in Recently closed: nothing was closed.
+The tab it went into keeps its own name, pin and group.</li>
+<li>In a program that reads the mouse (vim, htop), a right-click goes to the program; hold
+<strong>Shift</strong> while right-clicking to get the pane's menu.</li>
 </ul>
 <p>The side pane (previews and the Scratchpad, <a href="panes.html">The side pane</a>) is something else:
 one per window, beside or over every tab.</p>
@@ -462,7 +483,7 @@ collapsed</strong> in the strip's <strong>▾</strong> menu.</li>
 </ul>
 <p>With tabs on top, Cmd+B turns each tab into a small icon chip instead.</p>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/05ee2bcbe100997759d08e7a32210bd48e71b91c/docs/user/04-tabs-and-groups.md"><code>docs/user/04-tabs-and-groups.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/05ee2bcbe100997759d08e7a32210bd48e71b91c"><code>05ee2bcbe100</code></a> · Tabterm 0.1.36</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/c0de8225ed86e2f9c7e028c823ad9b63f0679610/docs/user/04-tabs-and-groups.md"><code>docs/user/04-tabs-and-groups.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/c0de8225ed86e2f9c7e028c823ad9b63f0679610"><code>c0de8225ed86</code></a> · Tabterm 0.1.37</footer>
 </main>
 </div>
 </body>
