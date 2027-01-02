@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="../index.html">Tabterm</a>
-<span class="version">0.1.37</span>
+<span class="version">0.1.38</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -115,7 +115,7 @@
 </ul>
 <h2 id="zellij-tabs">Zellij tabs</h2>
 <ul>
-<li>When zellij 0.46.1 or later is installed, new tabs (<code>Cmd+T</code>, <code>+</code>, <em>New tab below</em>, a fresh start) open as zellij sessions; without it they stay plain shells. To switch back, pick <strong>shell</strong> under <em>New tabs open as</em> in the <code>▾</code> menu or the menu on the empty part of the tab bar; TabTerm keeps the choice. <em>Duplicate</em> keeps the tab's own kind, and saved tabs reopen as they were</li>
+<li>When zellij 0.46.1 or later is installed, new tabs (<code>Cmd+T</code>, <code>+</code>, <em>New tab below</em>, a fresh start) open as zellij sessions; without it they stay plain shells. To switch back, pick <strong>shell</strong> under <em>New tabs open as</em> in the <code>▾</code> menu or the menu on the empty part of the tab bar; TabTerm keeps the choice in its settings file, <code>config.toml</code> (<code>[tabs] new = "shell"</code>). <em>Duplicate</em> keeps the tab's own kind, and saved tabs reopen as they were</li>
 <li>The other kind is always at hand: <code>Opt+Cmd+S</code> (<code>Ctrl+Alt+Shift+S</code> on Linux and Windows) or <strong>New shell tab</strong> opens a plain shell, <code>Opt+Cmd+Z</code> (<code>Ctrl+Alt+Shift+Z</code>) or <strong>New zellij tab</strong> a zellij session, from a tab's right-click menu, the <code>▾</code> menu or a right-click on <code>+</code></li>
 <li>A zellij tab runs its own session in the tab's folder. It starts through your login shell (<code>$SHELL -l</code>), so zellij is found on your <code>PATH</code>; the session is named after the folder (like <code>projects-k3x9</code>)</li>
 <li>The session is saved with the tab: when TabTerm starts again the tab reattaches to it, and says so when it had to start a new one or bring an ended one back</li>
@@ -138,7 +138,7 @@
 <li>Windows: stderr only, for now</li>
 </ul>
 
-<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/c0de8225ed86e2f9c7e028c823ad9b63f0679610/src/markdown.rs"><code>src/markdown.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/c0de8225ed86e2f9c7e028c823ad9b63f0679610"><code>c0de8225ed86</code></a> · Tabterm 0.1.37</footer>
+<footer class="source">Generated from <a href="https://github.com/halkon-digital/solips/blob/e7a3666b92c7a0fb3694e92f65fa822460ad2136/src/markdown.rs"><code>src/markdown.rs</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/e7a3666b92c7a0fb3694e92f65fa822460ad2136"><code>e7a3666b92c7</code></a> · Tabterm 0.1.38</footer>
 </main>
 </div>
 </body>

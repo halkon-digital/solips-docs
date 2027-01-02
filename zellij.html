@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="index.html">Tabterm</a>
-<span class="version">0.1.37</span>
+<span class="version">0.1.38</span>
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>Theme</button>
 </header>
 <div class="layout">
@@ -70,18 +70,35 @@ running.</li>
 <h2 id="which-kind-a-new-tab-is">Which kind a new tab is</h2>
 <div class="table-wrap"><table><thead><tr><th>Your choice</th><th>New tabs open as</th></tr></thead><tbody>
 <tr><td>Never chosen (the start)</td><td>A zellij session if zellij <strong>0.46.1 or later</strong> is installed, else a shell</td></tr>
-<tr><td><strong>zellij session</strong></td><td>A zellij session, unless zellij can't be found</td></tr>
+<tr><td><strong>zellij session</strong></td><td>A zellij session, unless zellij can't be found or it's Windows: then a shell, and a note says so once</td></tr>
 <tr><td><strong>shell</strong></td><td>A shell</td></tr>
 </tbody></table></div>
 <p>To choose, right-click an empty part of the tab list (with tabs on top, open the <strong>▾</strong> at the
 strip's right end) and pick under
-<strong>NEW TABS OPEN AS</strong>. Tabterm remembers the choice.</p>
+<strong>NEW TABS OPEN AS</strong>. Tabterm keeps the choice in its settings file, <code>config.toml</code>, as
+<code>tabs.new</code>; you can also write it there yourself
+(<a href="settings-and-files.html#configtoml">Settings and files</a>).</p>
 <p>The rule covers Cmd+T, <strong>+</strong>, New Tab, New tab below, a new tab in a group, the tab that
 replaces the last one you close, and the first tab of a fresh start. Two exceptions:</p>
 <ul>
 <li><strong>Duplicate</strong> keeps the tab's own kind; a zellij tab's copy gets a new session of its own.</li>
 <li>Restored and reopened tabs keep the kind they had.</li>
 </ul>
+<p><strong>Waiting for zellij.</strong> Tabterm checks zellij when it starts (below), and a new tab opened
+before that check answers waits for it half a second at most. To have every new tab be a
+zellij session even when the check is slow, put this in <code>config.toml</code>:</p>
+<pre><code class="language-toml">[tabs]
+new = "zellij"
+zellij_fallback = "wait"
+</code></pre>
+<p>Then a new tab shows <strong>Starting zellij…</strong> until the check answers, and opens as a zellij
+session. If zellij can't be used after all (not found, or too old), it opens as a plain shell
+and says why in its corner. If the check gets no answer within 20 seconds, the tab attaches
+anyway, as with <code>zellij_fallback = "shell"</code>.</p>
+<p><strong>On Windows</strong> zellij tabs don't work (<a href="install.html#on-windows">Install</a>): Tabterm knows at
+once, so with the settings above a new tab never waits on <strong>Starting zellij…</strong>; it opens as a
+plain shell and says why. Tabterm leaves <code>config.toml</code> as it is, so one file can serve your
+Macs, Linux PCs and Windows PCs alike.</p>
 <p>The other kind is always one key away:</p>
 <div class="table-wrap"><table><thead><tr><th>To open</th><th>macOS</th><th>Linux</th></tr></thead><tbody>
 <tr><td>A zellij tab</td><td>Opt+Cmd+Z</td><td>Ctrl+Alt+Shift+Z</td></tr>
@@ -204,7 +221,8 @@ for shorter ones, add this to zellij's own <code>config.kdl</code>:</p>
 end it in zellij (<code>zellij ls</code>, <code>zellij delete-session &lt;name&gt;</code>).</li>
 <li>csh and tcsh as your login shell are not supported for zellij tabs.</li>
 <li>A login shell that takes longer than 500 milliseconds to start gets no zellij tabs by
-default (<a href="#how-tabterm-finds-zellij">How Tabterm finds zellij</a>).</li>
+default (<a href="#how-tabterm-finds-zellij">How Tabterm finds zellij</a>); <code>zellij_fallback = "wait"</code>
+in <code>config.toml</code> changes that (<a href="#which-kind-a-new-tab-is">Which kind a new tab is</a>).</li>
 <li>If you set <code>ZELLIJ_SOCKET_DIR</code> only for interactive shells (for example in fish's
 <code>config.fish</code> outside <code>status is-login</code>), Tabterm's sessions use zellij's default socket
 folder and your own <code>zellij ls</code> won't list them. Set it for login shells too.</li>
@@ -212,7 +230,7 @@ folder and your own <code>zellij ls</code> won't list them. Set it for login she
 from the front pane's folder.</li>
 </ul>
 
-<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/c0de8225ed86e2f9c7e028c823ad9b63f0679610/docs/user/09-zellij.md"><code>docs/user/09-zellij.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/c0de8225ed86e2f9c7e028c823ad9b63f0679610"><code>c0de8225ed86</code></a> · Tabterm 0.1.37</footer>
+<footer class="source">Written in <a href="https://github.com/halkon-digital/solips/blob/e7a3666b92c7a0fb3694e92f65fa822460ad2136/docs/user/09-zellij.md"><code>docs/user/09-zellij.md</code></a> at solips commit <a href="https://github.com/halkon-digital/solips/commit/e7a3666b92c7a0fb3694e92f65fa822460ad2136"><code>e7a3666b92c7</code></a> · Tabterm 0.1.38</footer>
 </main>
 </div>
 </body>
